@@ -101,3 +101,27 @@ At the completion of synchronization, provide an audit report:
   - Newly Downloaded: [N] (Files: [N], Canvas Pages: [N], Announcements: [N], Read-Only Quizzes: [N], Media Streams: [N])
   - Quizzes Skipped (Required Active Attempt): [N]
 ```
+
+---
+
+## 6. Deterministic Audit Pipeline (`scripts/`)
+
+Run the deterministic audit scripts before writing or spawning subagents:
+
+1. **Remote Canvas Snapshot (Aside Browser REPL)** — crawls all course modules, recursive Canvas pages/subpages until the reachable queue is exhausted (cycle detection; any configured depth or page limit must be reported as incomplete), announcements, and file metadata in read-only mode, flagging interactive quizzes (`interactive_quiz_skipped`) and external URLs without opening quizzes:
+   ```js
+   const src = await fs.readFile('/Users/luca/.aside/u/0/skills/user/canvas-sync-to-obsidian/scripts/canvas_browser_audit.js', 'utf8');
+   const runCanvasAudit = (new Function('fetch', 'fs', 'path', src + '\nreturn runCanvasAudit;'))(fetch, fs, path);
+   await runCanvasAudit({ outPath: '<session_tmp>/canvas-remote-snapshot.json' });
+   ```
+2. **Local Vault + Diff Audit (Python stdlib + `ffprobe`)** — produces provisional candidates, not proof of all four completion gates. Name/size matches do not establish remote content identity; PDF header checks do not prove completeness; wikilink and destination checks are approximate. Panopto compares only the supplied historical inventory, not live catalogues. Verify source hashes, duration, destination and links independently before marking items complete:
+   ```bash
+   python3 /Users/luca/.aside/u/0/skills/user/canvas-sync-to-obsidian/scripts/audit_vault.py \
+     --canvas-snapshot <session_tmp>/canvas-remote-snapshot.json \
+     --panopto-inventory /Users/luca/.aside/u/0/memory/routines/daily-canvas-course-google-drive-sync-to-obsidian-whfmgkjnkat3cgde/inventory/panopto-candidates.json \
+     --out <session_tmp>/audit-report.json
+   ```
+3. **Smoke Test** (run after any change to `scripts/`):
+   ```bash
+   python3 /Users/luca/.aside/u/0/skills/user/canvas-sync-to-obsidian/scripts/smoke_test.py
+   ```
