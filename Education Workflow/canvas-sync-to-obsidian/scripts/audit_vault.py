@@ -401,10 +401,29 @@ def diff_panopto(vault: dict[str, Any], panopto_items: list[dict[str, Any]]) -> 
     return {"verified": verified, "missing": missing, "duration_mismatch": duration_mismatch, "unverified": unverified}
 
 
+def diff_notion(vault: dict[str, Any], snapshot: dict[str, Any]) -> dict[str, Any]:
+    """Match page IDs to source URLs; presence is not content parity."""
+    by_id: dict[str, set[str]] = {}
+    for entry in vault["extracted_urls"]:
+        if entry.get("category") != "notion":
+            continue
+        match = re.search(r"([a-f0-9]{32}|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})(?:[/?#]|$)", entry["url"], re.I)
+        if match:
+            by_id.setdefault(match.group(1).replace("-", "").lower(), set()).add(entry["source"])
+    matched, missing = [], []
+    for page in snapshot.get("pages", []):
+        paths = sorted(by_id.get(page.get("id", "").replace("-", "").lower(), set()))
+        (matched if paths else missing).append({**page, "local_candidates": paths, "content_verified": False})
+    return {"matched_presence_only": matched, "missing_candidates": missing,
+            "errors": snapshot.get("errors", []), "crawl_complete": bool(snapshot.get("complete", False)),
+            "coverage": snapshot.get("coverage", "Unknown")}
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Deterministic audit for Tilburg Obsidian vault and Canvas snapshot.")
     parser.add_argument("--root", type=Path, default=DEFAULT_VAULT_ROOT, help="Vault root directory")
     parser.add_argument("--canvas-snapshot", type=Path, help="JSON snapshot from canvas_browser_audit.js")
+    parser.add_argument("--notion-snapshot", type=Path, help="JSON inventory from notion_browser_audit.js")
     parser.add_argument("--panopto-inventory", type=Path, help="JSON inventory of Panopto sessions")
     parser.add_argument("--out", type=Path, help="Write full JSON report to path")
     parser.add_argument("--no-audio", action="store_true", help="Skip ffprobe audio checks")
@@ -430,6 +449,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.canvas_snapshot:
         snap = json.loads(args.canvas_snapshot.read_text(encoding="utf-8"))
         report["canvas_diff"] = diff_canvas_snapshot(vault, snap)
+
+    if args.notion_snapshot:
+        report["notion_diff"] = diff_notion(vault, json.loads(args.notion_snapshot.read_text(encoding="utf-8")))
 
     if args.panopto_inventory:
         p_data = json.loads(args.panopto_inventory.read_text(encoding="utf-8"))
@@ -459,6 +481,9 @@ def main(argv: list[str] | None = None) -> int:
             "skipped_quizzes": len(cd["skipped_quizzes"]),
             "external_notices": len(cd["external_notices"]),
         }
+    if "notion_diff" in report:
+        nd = report["notion_diff"]
+        summary["notion"] = {"matched_presence_only": len(nd["matched_presence_only"]), "missing_candidates": len(nd["missing_candidates"]), "errors": len(nd["errors"]), "crawl_complete": nd["crawl_complete"]}
     if "panopto_diff" in report:
         pd = report["panopto_diff"]
         summary["panopto"] = {
@@ -475,6 +500,9 @@ def main(argv: list[str] | None = None) -> int:
         if "canvas_diff" in report:
             cd = report["canvas_diff"]
             has_err = has_err or bool(cd["missing_files"] or cd["missing_pages"] or cd["missing_announcements"])
+        if "notion_diff" in report:
+            nd = report["notion_diff"]
+            has_err = has_err or bool(nd["missing_candidates"] or nd["errors"] or not nd["crawl_complete"])
         if "panopto_diff" in report:
             pd = report["panopto_diff"]
             has_err = has_err or bool(pd["missing"] or pd["duration_mismatch"] or pd["unverified"])
