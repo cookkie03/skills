@@ -171,6 +171,13 @@
       "notion_last_edited_time": "2026-11-11T13:27:00.000Z",
       "repository_path": "provider-privacy-analysis/SKILL.md"
     },
+    "github-skills:local:social-analyzer": {
+      "page_id": "4312e441-b0e5-8173-b716-f4779f5ac1c0",
+      "fingerprint": "fb958841c420888f4fcb6ada20c74c79e451720458d98f6b7996681add201c70",
+      "files_hash": "3594600ac9ecf2b21aef0a8de30d4cdee8225c43cb7e95ecca6bd78b02e3ac8a",
+      "notion_last_edited_time": "2026-12-09T00:06:00.000Z",
+      "repository_path": "social-analyzer/SKILL.md"
+    },
     "github-skills:third_party:mattpocock/skills:ask-matt": {
       "page_id": "4152e441-b0e5-8139-a6cb-c46ab3ebabba",
       "fingerprint": "c68719db22e91f7412e19b4e4045ce1e08c9b1e055aeea91bb53966e992cc195",
@@ -1208,5 +1215,5 @@
       "repository_path": "third_party/addyosmani/agent-skills/using-agent-skills/SKILL.md"
     }
   },
-  "last_sync_utc": "2026-12-08T15:51:36Z"
+  "last_sync_utc": "2026-12-09T00:06:26Z"
 }
