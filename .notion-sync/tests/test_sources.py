@@ -11,7 +11,7 @@ from unittest.mock import patch
 SYNC_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SYNC_DIR))
 
-from source_config import parse_sources
+from source_config import parse_sources, source_sync_ids
 import sync_upstreams
 
 
@@ -31,6 +31,17 @@ class ParseSourcesTests(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "expected owner/repo"):
             parse_sources("https://github.com/owner/repository\n")
+
+    def test_disambiguates_duplicate_skill_folder_names_without_changing_unique_ids(self) -> None:
+        ids = source_sync_ids(
+            "third_party:owner/repository",
+            ["graphify", "skills/graphify", "separate-skill"],
+            "repository",
+        )
+
+        self.assertEqual(ids["separate-skill"], "github-skills:third_party:owner/repository:separate-skill")
+        self.assertNotEqual(ids["graphify"], ids["skills/graphify"])
+        self.assertTrue(ids["skills/graphify"].endswith(":skills/graphify"))
 
 
 class RefreshSourceTests(unittest.TestCase):
@@ -77,6 +88,9 @@ class RefreshSourceTests(unittest.TestCase):
                 skill_dir.mkdir(parents=True)
                 (skill_dir / "SKILL.md").write_text(f"# {name}\n", encoding="utf-8")
                 (skill_dir / "reference.txt").write_text(name, encoding="utf-8")
+            fixture_skill = upstream / "testdata" / "golden" / "fixture" / "keep"
+            fixture_skill.mkdir(parents=True)
+            (fixture_skill / "SKILL.md").write_text("# test fixture\n", encoding="utf-8")
             subprocess.run(["git", "add", "."], cwd=upstream, check=True)
             subprocess.run(
                 ["git", "-c", "commit.gpgsign=false", "commit", "-m", "add test skills"],
@@ -88,7 +102,7 @@ class RefreshSourceTests(unittest.TestCase):
                 "id": "third_party:owner/repository",
                 "repository": "repository",
                 "repo": str(upstream),
-                "subpath": "skills",
+                "subpath": "",
                 "skill": "keep",
                 "destination": "third_party/owner/repository",
             }

@@ -15,6 +15,9 @@ from source_config import load_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / ".notion-sync" / "upstreams-manifest.json"
+IGNORED_SKILL_PATH_PARTS = {
+    ".git", "__pycache__", "test", "tests", "testdata", "__tests__",
+}
 
 
 def run(
@@ -106,6 +109,8 @@ def discover_skill_directories(checkout: Path, source: dict) -> list[PurePosixPa
     for raw_path in result.stdout.splitlines():
         skill_file = PurePosixPath(raw_path)
         if skill_file.name.casefold() != "skill.md":
+            continue
+        if any(part.casefold() in IGNORED_SKILL_PATH_PARTS for part in skill_file.parts):
             continue
         skill_dir = skill_file.parent
         directory = skill_dir.as_posix()

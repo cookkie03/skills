@@ -14,12 +14,14 @@ import re
 import sys
 import time
 import zipfile
+from collections import Counter
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
 import requests
 import yaml
+from source_config import source_sync_ids
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -249,6 +251,7 @@ def build_entry(
     source_id: str,
     source_label: str,
     category: str,
+    sync_identity: str | None = None,
 ) -> dict:
     skill_dir = skill_file.parent
     name, description, body = parse_skill(skill_file)
@@ -256,7 +259,7 @@ def build_entry(
     repo_path = skill_file.relative_to(ROOT).as_posix()
     # Folder name is the stable identity: moving a skill between categories
     # updates its page instead of creating a second page.
-    sync_id = f"{MANAGED_PREFIX}{source_id}:{skill_dir.name}"
+    sync_id = f"{MANAGED_PREFIX}{source_id}:{sync_identity or skill_dir.name}"
     github_url = (
         f"https://github.com/{GITHUB_REPOSITORY}/blob/"
         f"{quote(GITHUB_BRANCH, safe='')}/{quote(repo_path, safe='/')}"
@@ -333,6 +336,16 @@ def discover_skills() -> list[dict]:
         )
         if not found:
             fail(f"No skills found under recorded source {source['id']}.")
+        relative_directories = [
+            path.parent.relative_to(source_root).as_posix()
+            for path in found
+        ]
+        repository_name = source["id"].rsplit("/", 1)[-1]
+        sync_ids = source_sync_ids(
+            source["id"],
+            relative_directories,
+            repository_name,
+        )
         for skill_file in found:
             relative = skill_file.relative_to(source_root)
             category = relative.parts[0].replace("-", " ").title() if len(relative.parts) > 1 else "Third Party"
@@ -341,6 +354,7 @@ def discover_skills() -> list[dict]:
                 source["id"],
                 source.get("label", source["id"].removeprefix("third_party:")),
                 category,
+                sync_identity=sync_ids[relative.parent.as_posix()],
             ))
 
     if not entries:
