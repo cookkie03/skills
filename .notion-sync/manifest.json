@@ -5,9 +5,9 @@
   "skills": {
     "github-skills:local:canvas-sync-to-obsidian": {
       "page_id": "4152e441-b0e5-8133-a36f-fe90515dc5df",
-      "fingerprint": "196a8c055593752f50806933ef29e7ce5dd1635d7bd3ecafbc0104a1164c69fb",
-      "files_hash": "944e7f615a8452ebbd8da2e94faec166504149fda4f80ae539e5f1b5b717b593",
-      "notion_last_edited_time": "2026-12-08T15:51:00.000Z",
+      "fingerprint": "d402199b59ab5045219189bdba661d36f1985364d85fb66b6dff1ed4d99b4d82",
+      "files_hash": "e6907328c6d4fa3af6f43761a0d5ae887d5efe591cc98012a983bf4bc61ca076",
+      "notion_last_edited_time": "2026-12-11T16:30:00.000Z",
       "repository_path": "Education Workflow/canvas-sync-to-obsidian/SKILL.md"
     },
     "github-skills:local:lecture-scratchpad": {
@@ -1215,5 +1215,5 @@
       "repository_path": "third_party/addyosmani/agent-skills/using-agent-skills/SKILL.md"
     }
   },
-  "last_sync_utc": "2026-12-09T13:41:19Z"
+  "last_sync_utc": "2026-12-11T16:30:05Z"
 }
