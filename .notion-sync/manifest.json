@@ -178,278 +178,502 @@
       "notion_last_edited_time": "2026-12-09T00:06:00.000Z",
       "repository_path": "social-analyzer/SKILL.md"
     },
+    "github-skills:third_party:kepano/obsidian-skills:defuddle": {
+      "page_id": "4152e441-b0e5-8164-aad3-eac2b7295597",
+      "fingerprint": "b53d5605d2a64e58416cf9ed339c7f6da34737ed023ff38145a659b70c29a09a",
+      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "notion_last_edited_time": "2026-12-11T23:44:00.000Z",
+      "repository_path": "third_party/kepano/obsidian-skills/defuddle/SKILL.md"
+    },
+    "github-skills:third_party:kepano/obsidian-skills:json-canvas": {
+      "page_id": "4152e441-b0e5-81ad-8bdc-db5e5c6cc1ba",
+      "fingerprint": "f4bd71f8bd70fc085ab5aeaf9d0b00112e964454f4438bd7bc35b1a0e85b7b9d",
+      "files_hash": "29e7772386f2f6e1d6d26e71008561016b43b68e5579e1f2afde3e2445fd88ff",
+      "notion_last_edited_time": "2026-12-11T23:44:00.000Z",
+      "repository_path": "third_party/kepano/obsidian-skills/json-canvas/SKILL.md"
+    },
+    "github-skills:third_party:kepano/obsidian-skills:knap": {
+      "page_id": "4162e441-b0e5-8189-9b6e-ff3b28af6ae6",
+      "fingerprint": "fdb7cfa630f2d5fb2943b69b95b8f48e968671314bd64ce6e0531907b82dcd02",
+      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "notion_last_edited_time": "2026-12-11T23:44:00.000Z",
+      "repository_path": "third_party/kepano/obsidian-skills/knap/SKILL.md"
+    },
+    "github-skills:third_party:kepano/obsidian-skills:obsidian-bases": {
+      "page_id": "4152e441-b0e5-8128-9c1a-ecb874fda31f",
+      "fingerprint": "9e7d0e7d27a447311c7e6162b0b210605ad6588cece64029077f11a1430318fd",
+      "files_hash": "5624267617890285db36b3d6ca7fb00bf0d8cbee7f013a21cb06cb93c3dbe86c",
+      "notion_last_edited_time": "2026-12-11T23:44:00.000Z",
+      "repository_path": "third_party/kepano/obsidian-skills/obsidian-bases/SKILL.md"
+    },
+    "github-skills:third_party:kepano/obsidian-skills:obsidian-cli": {
+      "page_id": "4162e441-b0e5-8194-a0fc-fb76fbc6e4ee",
+      "fingerprint": "4665e99a61e3abb677d478567683014071e6be3e61d74257fadb09c5a62a3de0",
+      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "notion_last_edited_time": "2026-12-11T23:44:00.000Z",
+      "repository_path": "third_party/kepano/obsidian-skills/obsidian-cli/SKILL.md"
+    },
+    "github-skills:third_party:kepano/obsidian-skills:obsidian-headless": {
+      "page_id": "4162e441-b0e5-8145-a23f-f6d7c6b8ace9",
+      "fingerprint": "79127b7f47814cbd5818e2d71da9ae145659d704b87847ab1fdc08232ecedf4b",
+      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "notion_last_edited_time": "2026-12-11T23:44:00.000Z",
+      "repository_path": "third_party/kepano/obsidian-skills/obsidian-headless/SKILL.md"
+    },
+    "github-skills:third_party:kepano/obsidian-skills:obsidian-markdown": {
+      "page_id": "4152e441-b0e5-8167-8af2-fd801f908af4",
+      "fingerprint": "7aed675f685e1bed381e7adaad563653af1e10328947ddca2e5f580dd08e2c46",
+      "files_hash": "f86eb62231fdccf8a0fa81a528022160ebe948eaf645a9275559df8eab04106f",
+      "notion_last_edited_time": "2026-12-11T23:44:00.000Z",
+      "repository_path": "third_party/kepano/obsidian-skills/obsidian-markdown/SKILL.md"
+    },
     "github-skills:third_party:mattpocock/skills:ask-matt": {
       "page_id": "4152e441-b0e5-8139-a6cb-c46ab3ebabba",
-      "fingerprint": "c68719db22e91f7412e19b4e4045ce1e08c9b1e055aeea91bb53966e992cc195",
+      "fingerprint": "7dc484205cb47f3f2e11190223769d779e7080327412a89217e3800e19427476",
       "files_hash": "4da942f7728ee39821797cdc279e7b1cb324d4cda90cba8b00286f93af3ee310",
-      "notion_last_edited_time": "2026-11-11T13:27:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:44:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/ask-matt/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:code-review": {
       "page_id": "4152e441-b0e5-817b-ac27-e70cee02a592",
-      "fingerprint": "7f3cddad6023779d6c61994fc53b59da2d4aeee9d11d966bf2ce3e7f5e741073",
+      "fingerprint": "209ad00cdb42fd8f1135215e441dfca4ade708d08c1e8b4071403df02019e733",
       "files_hash": "aefa50398f0b3901451b41c134f3a0d353f1e6f8cea1746306178af5ccf5c597",
-      "notion_last_edited_time": "2026-11-11T13:27:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:44:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/code-review/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:codebase-design": {
       "page_id": "4152e441-b0e5-814b-999d-deace584bb55",
-      "fingerprint": "96ce7c99e877b32e0873b0bef8cf685534e617e3810277049c2d866659650707",
+      "fingerprint": "5d6f83477df3091590103e40c8f428cc88ed0801165c3f18a132475e9657e688",
       "files_hash": "31efbd9c8e4163a8e6157f1972e7477a740b1d4097193d7fdce64b9f9737b6fe",
-      "notion_last_edited_time": "2026-11-11T13:27:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:44:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/codebase-design/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:diagnosing-bugs": {
       "page_id": "4152e441-b0e5-8171-a564-e1b6a87fc452",
-      "fingerprint": "fb4f10445548b3d2d6ad6ed25b76067b32fb35a494fc163786cac3b4b3b96abc",
+      "fingerprint": "b5eaea8bb4a5cbeae811c88991f1140d692088a13e4ffe9fb8aefbdccd31528f",
       "files_hash": "f99d546ed9ba0fb7bc224711d8bc5bfe9745b8c3db623b332102ab21ebbc5f4c",
-      "notion_last_edited_time": "2026-11-11T13:27:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:44:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/diagnosing-bugs/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:domain-modeling": {
       "page_id": "4152e441-b0e5-814c-a77e-c69697db5133",
-      "fingerprint": "a0b6ef71f7478490d13e0f1c594b6d8427b7038f0608aa0743c2ee96616ae0ba",
-      "files_hash": "2da6d5bfd57af49ac54bb269d31a35ad93d61418447b39d9637fe8361ed7848f",
-      "notion_last_edited_time": "2026-11-11T13:27:00.000Z",
+      "fingerprint": "a58e7eb6a82d9f091277f726ae06a07e61154272dd381c8b20056da3903bfb69",
+      "files_hash": "25a40cac89a60abf532ce279f7c77ee709b9b5501aab4f9fa9ffd33e3f4fe8e8",
+      "notion_last_edited_time": "2026-12-11T23:44:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/domain-modeling/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:grill-with-docs": {
       "page_id": "4152e441-b0e5-8187-bd0e-f6d154eb69ba",
-      "fingerprint": "adf40c83676642a48d579da240e698af9d799ef914bb237b91a28707ece15df1",
+      "fingerprint": "c73e2d367a0c4f4074e7225965b982d42f564d85f22f15d7b434c6eb4b23b27a",
       "files_hash": "c0e00be236a2dabda8b098464b34a0f5f207c3e9533861d606a0724046a3711a",
-      "notion_last_edited_time": "2026-11-11T13:27:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:44:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/grill-with-docs/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:implement": {
       "page_id": "4152e441-b0e5-81c3-96d0-f77ff0ba4e2b",
-      "fingerprint": "e716836c62b8d71fff77ab84109e61550339b7e66925ac1a596eae08fdc75100",
+      "fingerprint": "d11d833cf083a864a7219d0b936651a85d9635cc2a6ded43485c7f67f5d4acf6",
       "files_hash": "f884b5781230d83241150326b8f354bc3a7d16680f903bf5bd885bebb0ca7292",
-      "notion_last_edited_time": "2026-11-11T13:27:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:44:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/implement/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:implement-spec": {
       "page_id": "4152e441-b0e5-818b-a14b-fcb5eae0bc41",
-      "fingerprint": "fa95fc450979028ec7584ee6ab0725d0402218dd3b932ef15f2748f7ac051495",
+      "fingerprint": "0c0fcd77fb7443fa2c8a173f3a0ddaa24c0f31d3471392af8d13c928f4337693",
       "files_hash": "a9521827a8a5be81eb2598aa1e3d1d5a848272b865642e5cf4fa4b1df2ec7ff5",
-      "notion_last_edited_time": "2026-11-11T13:27:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:44:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/implement-spec/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:improve-codebase-architecture": {
       "page_id": "4152e441-b0e5-8172-97ac-daa434f2c9ed",
-      "fingerprint": "8b7208a1c82454a04cfe5c334f223171b8db24aec0088c4e44dfdbb495570456",
+      "fingerprint": "deec1c1b2f6bae3635d96c8bd876f850a66da1c34ea9f8a8369ecd7ad6f2ba60",
       "files_hash": "eb09d299d60e2ac0abdb4cecb63d0047dcf402ae1514d4e8c51a7833f57d9d6a",
-      "notion_last_edited_time": "2026-11-11T13:27:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/improve-codebase-architecture/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:pr": {
       "page_id": "4152e441-b0e5-816a-9671-d5affd8dd250",
-      "fingerprint": "e5d9e4935d6c8c2e453e8c39137359544c329f0693b739447e636f7e26790e8e",
+      "fingerprint": "43762bac011c428cb7c6a02dd0ee1460f6c5d7a153b60bd93882c3d91174ce31",
       "files_hash": "7aaeb22a02a76bae84023858a68dca066ab10547c3c14b84a27cade4f4615b9a",
-      "notion_last_edited_time": "2026-11-11T13:27:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/pr/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:prototype": {
       "page_id": "4152e441-b0e5-81d0-9556-e82679872d59",
-      "fingerprint": "004085fb925c8b7814df68a09957880e631d323987a255b5abd1f25ffdbd4555",
+      "fingerprint": "48e2ca1309cae0aeed93d1ffeebfa167892b60690254b2bc38e300e711b2239a",
       "files_hash": "d7948d129d6c249f3868633a6bbbe9584f1a1a9bf13b1250bf45babf18f1ac84",
-      "notion_last_edited_time": "2026-11-11T13:27:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/prototype/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:research": {
       "page_id": "4152e441-b0e5-8165-b5a8-ddb31d329d2b",
-      "fingerprint": "dbe1991d32100c5e6eaa57bfefeeabbb57c46963c601357f194ab0c14e928dea",
+      "fingerprint": "70a94a1696b645db040f5a915e27fcfbbf08fcb14314797bac4b27c3630329d2",
       "files_hash": "a20bd4ec9c9b846f0cde37780a2b3ecb4bc948af6d279fcff02e12cb87373223",
-      "notion_last_edited_time": "2026-11-11T13:27:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/research/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:retro": {
       "page_id": "4152e441-b0e5-815e-a59b-eb5a78a90e52",
-      "fingerprint": "2c2752584b5ae0bfa474a29cbafeb62d286335df3223073e3aac7e2c8ca38745",
+      "fingerprint": "47151f1a9dcc657903b198d1e120f3c5ae8d6903bf18d103ea481529fa2207d7",
       "files_hash": "6700c7994e49c4bc4f3d514237dffff0bfc9dc7c4e1df490b14213ce5fe33ccb",
-      "notion_last_edited_time": "2026-11-11T13:27:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/retro/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:setup-matt-pocock-skills": {
       "page_id": "4152e441-b0e5-814f-8724-cd76d741b848",
-      "fingerprint": "4e953b8a8b5336ee5098ea3b0adc18aa5ac069a865e67f65fc088f69ae44dde3",
-      "files_hash": "57b82ee643ccc610352b2d537057f7ea76b379c1a03c27c1ba82652432c2fbbc",
-      "notion_last_edited_time": "2026-11-11T13:28:00.000Z",
+      "fingerprint": "5b3cea267484b7559c8de5a79a249cdad0979647bcdc7aa58c998733e5ce32a6",
+      "files_hash": "3cf8af788b5dca67a9315c8e1039eb9ad12750940ae2b5e8f636dd21b51bb51b",
+      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/setup-matt-pocock-skills/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:tdd": {
       "page_id": "4152e441-b0e5-81af-84dd-cfe906cfee3c",
-      "fingerprint": "cb2733687d9b9d5f6523cd60b82f19e868980ce2bb38c20d904ed5b1877b3506",
+      "fingerprint": "28f197dff93b9bc8497875f18b1eaabd3954c876156f659d765206fca6b87a17",
       "files_hash": "c11d78197e7f91e216e0993124eff5a4497a1fa610156558c289f313eb0a1296",
-      "notion_last_edited_time": "2026-11-11T13:28:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/tdd/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:to-spec": {
       "page_id": "4152e441-b0e5-8153-a093-e148513493f7",
-      "fingerprint": "5f25b5ab66ba8f8082a2aaf0b2962f1eabc112651c161d60bce776f48b5ba846",
+      "fingerprint": "39bc4b5200abd746b4bcc8bc1eb6d520ae6ef2740413e029f0fc5b7d99cb865f",
       "files_hash": "c8446d4c4d2abdbbdacb34d99ab3a862b22b6157ef7a28a711890692356c4529",
-      "notion_last_edited_time": "2026-11-11T13:28:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/to-spec/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:to-tickets": {
       "page_id": "4152e441-b0e5-8161-b885-ec72360dae3a",
-      "fingerprint": "a7d6a48b3443aef0e9b69802e3aac541c9cbceef12d43eb5016fd8d9c0ae56e6",
+      "fingerprint": "b4fbe61f750208842e5d75f8992521acdd926a09fdae94c0fcff812e612b09dc",
       "files_hash": "b41c4cbd7107505b4d2093ddcd4fcfa87cede3822d4895749b1369bd520e75a3",
-      "notion_last_edited_time": "2026-11-11T13:28:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/to-tickets/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:triage": {
       "page_id": "4152e441-b0e5-81c3-9dd6-de42c1b72d74",
-      "fingerprint": "bbac2b814d8825cd438bfe0e437e43f065b05079b8e2bd076cf43c9234544a21",
+      "fingerprint": "20f4255c544096345a5d1ae680142eb515ac83161947f77ccedba4311ec117a0",
       "files_hash": "09d0e119a8bb5ebdaa9b3d484dc9b6b9cdd80eb4702adec122b8761435092820",
-      "notion_last_edited_time": "2026-11-11T13:28:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/triage/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:wayfinder": {
       "page_id": "4152e441-b0e5-8138-af29-e3e5e65922f5",
-      "fingerprint": "06c8c1201550fbae8b1a99d9316bf366cbf256e16e4e6e35a6bf3f5d961daa99",
+      "fingerprint": "c099f7ebe62a8df3b8fb5ba5eb35b9669892ff00a764de782554626fbffd166c",
       "files_hash": "2513cb37d2a84ed35253157f031a96812d683c17bb4a027d970f88933e8ecbed",
-      "notion_last_edited_time": "2026-11-11T13:28:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/wayfinder/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:wizard": {
       "page_id": "4152e441-b0e5-8129-8d53-d579dec8fa0a",
-      "fingerprint": "b241b09c4b0e6877bab3253c118172cef33d0049619ae1dec2da85a8a871a838",
-      "files_hash": "4e94c0c8ad4fa31eb248bfbe5f760e62ec09ec9c033e175bda798eabba4aa68a",
-      "notion_last_edited_time": "2026-11-11T13:28:00.000Z",
+      "fingerprint": "38b9419b2cd35ae92eae90c9ad505209ab9be560c20ba9db2ff197521ff967d3",
+      "files_hash": "2eb8ba63b0e5098e08448ca9250b0e998e9c3ab857697b2dec0dbc1e000b4ff5",
+      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/wizard/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:chief-of-staff": {
       "page_id": "4162e441-b0e5-816e-9ad5-e0cb2788f12c",
-      "fingerprint": "8fe85089d144ced8a2ddaf134b2dfb6fd10a3ee27585a15d6f482f67df3a936f",
-      "files_hash": "f0313221a8c53e472b9cddfe345515ec9b96963d1a78c5196d6849167ce78ede",
-      "notion_last_edited_time": "2026-11-12T12:34:00.000Z",
+      "fingerprint": "8ba56472bd012ddf55fafe4242de2d23537070a56ba4a411257cce5e0f359b11",
+      "files_hash": "213d1fd4f1f28ce0fc049c8d2114ad74715836e8fbfed75529c4e26dfa717c7a",
+      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
       "repository_path": "third_party/mattpocock/skills/in-progress/chief-of-staff/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:claude-handoff": {
       "page_id": "4162e441-b0e5-8129-996f-eac49e21f50e",
-      "fingerprint": "b83d257d8a0dcef0933bfae66809749f1a7c2e396aa13d10a09111503d52d652",
+      "fingerprint": "eef115495aadf30f98ccbeecd14f76bd57044e9c237d5818d54efd4f886442b2",
       "files_hash": "01a896413b58c8a2f8468663a9fd3a65ffe2c26d5112e9eed714636ec22e9e64",
-      "notion_last_edited_time": "2026-11-12T12:34:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
       "repository_path": "third_party/mattpocock/skills/in-progress/claude-handoff/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:loop-me": {
       "page_id": "4162e441-b0e5-81e3-8b96-eaeffd354377",
-      "fingerprint": "137ca2cf00dd57e82cefbe97ca5c3cc72eec9b3bdbd881c2b1d4b86b2f45e069",
+      "fingerprint": "72c9f1c87ab9309fd9b3221cc079eb25bf4335e5c4e06360481516945f4dd0bf",
       "files_hash": "39bd0403848e94b6dda3aeda95f246218ae42f2537000616a693cb1edf1d3bbb",
-      "notion_last_edited_time": "2026-11-12T12:34:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
       "repository_path": "third_party/mattpocock/skills/in-progress/loop-me/SKILL.md"
+    },
+    "github-skills:third_party:mattpocock/skills:perfect-docs": {
+      "page_id": "4332e441-b0e5-8190-8965-cece4f071fe6",
+      "fingerprint": "d3821bddf02bb34d623e02576a32d83240a6cdcbc905da6666c56d0ce8eea218",
+      "files_hash": "9d8fbf7a5db2c0eeafb6c213f40bf4a65cfc6db3c28f99f613f5348393359e24",
+      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
+      "repository_path": "third_party/mattpocock/skills/in-progress/perfect-docs/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:setup-ts-deep-modules": {
       "page_id": "4162e441-b0e5-81bc-921c-ff88370efb33",
-      "fingerprint": "5ad19466ea36e91a0a9746c9e3649dcd4692d0d4c88ec34ed10cf45afaab430a",
-      "files_hash": "992acf7b3eea1173ccba6678fbda73a17290c35f59c4323f70668876284e82e2",
-      "notion_last_edited_time": "2026-11-12T12:34:00.000Z",
+      "fingerprint": "e1b54412d029745eb11e6d9e3456d0c5ba713c537408fb1ceba90870f075d17f",
+      "files_hash": "229849c42c538468608755862bdbc032a17172edfb1ff68c925f5cb4ec160526",
+      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
       "repository_path": "third_party/mattpocock/skills/in-progress/setup-ts-deep-modules/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:software-factory": {
       "page_id": "4172e441-b0e5-81a3-863b-c850bc0456e4",
-      "fingerprint": "c78cdcf1a601427e0b1d15550b147d64aa7ba16476b6a22b69ce1ad073a0e94c",
+      "fingerprint": "ef59a46b05a741da78df5fbcd98554fe7cc1d7f087374ff45b603502ea7ecc1a",
       "files_hash": "491f0f69ad688d3877e0de41e5608fa68ae9cf23ffbb24d784514c83df11a46e",
-      "notion_last_edited_time": "2026-11-13T09:54:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
       "repository_path": "third_party/mattpocock/skills/in-progress/software-factory/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:writing-beats": {
       "page_id": "4162e441-b0e5-8173-a10e-c2b3a81e6db0",
-      "fingerprint": "5ac4b84f2af124ee7c08ec876e32b3bdd9bb4c33402e13dffa521f954a72eaae",
+      "fingerprint": "6954d0edcc6b56b2eb0c32a9be0ea8bda2959b8ccc62c1e06fb9d8bcb596a0a7",
       "files_hash": "6180a557258b3b6be9c40d552c830f7ce37307fa4421e76af63a463bae72935f",
-      "notion_last_edited_time": "2026-11-12T12:34:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
       "repository_path": "third_party/mattpocock/skills/in-progress/writing-beats/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:writing-fragments": {
       "page_id": "4162e441-b0e5-81fa-ad15-ec9760e833ab",
-      "fingerprint": "ffd6e1a823b8aa348e80337c61a9b0e6b454992f28de0c6050a7548a9698e8fd",
+      "fingerprint": "bdf108fbbc5c4ebc0ef11c65ec93261e539dda591f3dbe0246ce82065964f701",
       "files_hash": "a892d743f9b21b3c80c511822fd561d408ff5df3c50ded2c7181aeeece56aa1e",
-      "notion_last_edited_time": "2026-11-12T12:34:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
       "repository_path": "third_party/mattpocock/skills/in-progress/writing-fragments/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:writing-shape": {
       "page_id": "4162e441-b0e5-8108-953d-ff756fb38a8b",
-      "fingerprint": "49062d81f25bed6709852c50aa72ad51497206b1489a76345178a7c0eb01c6b0",
+      "fingerprint": "4186a75479839154474899d0f0dd5945f9c77ac6c1a9807d3acfdc202d94ec95",
       "files_hash": "770405243ed36f8f53f8241df93b828e23505071313d35e0d827743c7a8034c3",
-      "notion_last_edited_time": "2026-11-12T12:34:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
       "repository_path": "third_party/mattpocock/skills/in-progress/writing-shape/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:git-guardrails-claude-code": {
       "page_id": "4162e441-b0e5-81f5-8d2b-fec1f7708a44",
-      "fingerprint": "7f50b0400bcb3a90e8ec7ed1c7311c22474d0a05474103d3a2a2604250f9927e",
+      "fingerprint": "942d3e6622c922f70256d696e79fcb99de4cf211d51fc1214f3f1a06b9d1958b",
       "files_hash": "1074e763f5dac618c4da47fd8bf6dd18d2f86f2051c308b1567e7c72be53e81d",
-      "notion_last_edited_time": "2026-11-12T12:34:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
       "repository_path": "third_party/mattpocock/skills/misc/git-guardrails-claude-code/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:migrate-to-shoehorn": {
       "page_id": "4162e441-b0e5-8108-922b-d4182ea81d3b",
-      "fingerprint": "ef991c2a52fcc93c9af15675002df744248c5d340a61767cffc2abfed00acb40",
+      "fingerprint": "e1cc79b01d70ca44891069a7291478d51c6635f8cf206f032eaf4c655a09216d",
       "files_hash": "b32de144f065bdd20e85fa738c4a9cc48f24fe5e504c61792ce672e653a4e7a9",
-      "notion_last_edited_time": "2026-11-12T12:34:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
       "repository_path": "third_party/mattpocock/skills/misc/migrate-to-shoehorn/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:scaffold-exercises": {
       "page_id": "4162e441-b0e5-8174-a49f-ca81d443f000",
-      "fingerprint": "00aa88061f763b3866a548c5d6057c1ab0d26757d1ca0d157f8069a6a7294d71",
+      "fingerprint": "6771aa16285655f4a1479b26868f36b295c313d9da43ac4fdc50aff5d43e960f",
       "files_hash": "1519f89c2b23a4265d48afa12242339f32f129e51e006f73a588a7005852a3ae",
-      "notion_last_edited_time": "2026-11-12T12:34:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
       "repository_path": "third_party/mattpocock/skills/misc/scaffold-exercises/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:setup-pre-commit": {
       "page_id": "4162e441-b0e5-817b-94a9-f74b7a796244",
-      "fingerprint": "79ff0cf0418abd7a4e645526ef33d8dc50d1821a78154d1174ac2a1d51e7e13a",
+      "fingerprint": "d6132904b0979baf352fbd0cfcdb0856fc356762b3f6001520557cdeebdfd4f5",
       "files_hash": "e18d6af3ea48b0530e5d49faebbdaef432162ec503d79a90c7a235efce204902",
-      "notion_last_edited_time": "2026-11-12T12:34:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
       "repository_path": "third_party/mattpocock/skills/misc/setup-pre-commit/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:grill-me": {
       "page_id": "4152e441-b0e5-817b-b4bd-f87904068278",
-      "fingerprint": "b2b5eb14c8facb5f2522816463125c12aace7877717196ee57c60b86559a3b7d",
+      "fingerprint": "bf2a782af5f44ea707a5f5ab035d7c798115c194695b8c56cfd80f2dd297a653",
       "files_hash": "ba63402ef71cb011ba3b3eb37089a2dc16f83e379ce5bde7e4aa6e02175a2b1c",
-      "notion_last_edited_time": "2026-11-11T13:28:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
       "repository_path": "third_party/mattpocock/skills/productivity/grill-me/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:grilling": {
       "page_id": "4152e441-b0e5-8133-b829-cb54ba3e413b",
-      "fingerprint": "795b927ff693d197e4f9d9d56fc9d28f8210375edfae718d0b7aa7ac7e521a24",
+      "fingerprint": "24474e6beb5ad62a797d6dd71cb109db0f2e895c8fd71da532ff7cdca1d5cbb9",
       "files_hash": "c639cf7cf0693919585283a1cbfbfc8b4d42f9042e929f76c78768c83d31c5bf",
-      "notion_last_edited_time": "2026-11-11T13:28:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
       "repository_path": "third_party/mattpocock/skills/productivity/grilling/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:handoff": {
       "page_id": "4152e441-b0e5-81e4-9ab9-f28338fc36c2",
-      "fingerprint": "cd2da7d68743f867e6dde5afc9d7f62b1773d12fd6fa2124921344a78104839c",
+      "fingerprint": "69703334bd5bbc85ac19d769f7fceeaceecb1755f549e4ca294f4b724b6ea02e",
       "files_hash": "87d2dde1edd7cc21d52c374059231afb25a69d930e80956b7cff7c7f72b02b17",
-      "notion_last_edited_time": "2026-11-11T13:28:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
       "repository_path": "third_party/mattpocock/skills/productivity/handoff/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:teach": {
       "page_id": "4152e441-b0e5-8152-9621-ec8ffddf3607",
-      "fingerprint": "5f168390cf3a21c60c3577d2d284c2509d9458a74d9b293c4596805b466d1fab",
-      "files_hash": "c5256fde42d4b71851ca562a16de07cb68f6c41d556f2b448bacedd68fe7bbd1",
-      "notion_last_edited_time": "2026-11-11T13:28:00.000Z",
+      "fingerprint": "6b538e4b26fee9778860ee1bd7ef278a0902720d34800df2b9dd6bab0160f4d2",
+      "files_hash": "03bf7c4f9c4f55327180e1f78fbbba634118d1c3c72286c7e9819584efe30d7f",
+      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
       "repository_path": "third_party/mattpocock/skills/productivity/teach/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:to-questionnaire": {
       "page_id": "4152e441-b0e5-814a-b739-dbb600a133e5",
-      "fingerprint": "39c6bb7821a4c0762471308283b32e7a56ca77d4f63927eb41f15ae0f2248ee3",
+      "fingerprint": "ac02ade65270cb4121861467631b37a366908d1aa92f6ad69219cccfa970e3a7",
       "files_hash": "bcf48443300d1b0d176cb1a7fe576ba014aec69a6abf325ec7498be418ee57aa",
-      "notion_last_edited_time": "2026-11-11T13:28:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
       "repository_path": "third_party/mattpocock/skills/productivity/to-questionnaire/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:wait-what": {
       "page_id": "4152e441-b0e5-81b8-94d6-f24e81e02bf9",
-      "fingerprint": "1dae0446436833499bf36a25fd30e8c47b28d83e038f2a30f9f43281cbc6d1be",
+      "fingerprint": "6c980b811530250533df69574eba98123bc30a4d392266b5fb0bc93ea96b041b",
       "files_hash": "f56ab6f599772c51614f2d0bd8959abdb78d77d98c730dffa448e274931b742d",
-      "notion_last_edited_time": "2026-11-11T13:28:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
       "repository_path": "third_party/mattpocock/skills/productivity/wait-what/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:writing-for-agents": {
       "page_id": "4152e441-b0e5-81f2-8c86-cf28cf38fbf9",
-      "fingerprint": "7249136ffcdc214143b39f3842804c8b02e18cb1f0613a4a291ee131d69a5603",
+      "fingerprint": "62034dc9e85230d07aac3e75e8ab7df199889e54568bb441a051c44f2e6bf78a",
       "files_hash": "8d7545c135b17ef19d3873369c0a5b140200ab57403947a616d6dc5f1bcbb49f",
-      "notion_last_edited_time": "2026-11-11T13:28:00.000Z",
+      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
       "repository_path": "third_party/mattpocock/skills/productivity/writing-for-agents/SKILL.md"
+    },
+    "github-skills:third_party:vercel-labs/skills:find-skills": {
+      "page_id": "4152e441-b0e5-815e-a6fd-ccf8a0aff86d",
+      "fingerprint": "e9239bb46770eb2137519f13e8c7cd4652388f6bf12a2a0fd1de81aa07c622f2",
+      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
+      "repository_path": "third_party/vercel-labs/skills/find-skills/SKILL.md"
+    },
+    "github-skills:third_party:vercel-labs/agent-browser:agent-browser": {
+      "page_id": "4162e441-b0e5-8130-8273-d905cbf5deec",
+      "fingerprint": "e730d350d71446bcca529775bd7f7a4b1f259e40f83f67affa876a5ba63ab885",
+      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
+      "repository_path": "third_party/vercel-labs/agent-browser/agent-browser/SKILL.md"
+    },
+    "github-skills:third_party:vercel-labs/opensrc:opensrc": {
+      "page_id": "4162e441-b0e5-8114-a7f8-d849663e9c35",
+      "fingerprint": "d46424c8afe3f77e8d9b3bc617b306e11077482a297ba81c92358913f690e6b7",
+      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
+      "repository_path": "third_party/vercel-labs/opensrc/opensrc/SKILL.md"
+    },
+    "github-skills:third_party:anthropics/skills:academy-guide": {
+      "page_id": "4162e441-b0e5-81ea-8686-f60d8b9f3bda",
+      "fingerprint": "436c63286b1e0d5fe9f70c675aa6e9fcbd5a38eb2bc0fdc647fb76d9723c2ffa",
+      "files_hash": "57008ec773591cbb0b9b75ae2d10d14703ecad4dfa9caa02a0a03fb3aa3754c5",
+      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
+      "repository_path": "third_party/anthropics/skills/skills/academy-guide/SKILL.md"
+    },
+    "github-skills:third_party:anthropics/skills:algorithmic-art": {
+      "page_id": "4162e441-b0e5-8159-a921-d57859afae1c",
+      "fingerprint": "3a513ed415030767fe28816ca8c91167281151d2991645871566807c96dea937",
+      "files_hash": "d26f51e298e307c2f0f63eb6bc04e3cd34e3923c96547ed54d16e9e4d475ad79",
+      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
+      "repository_path": "third_party/anthropics/skills/skills/algorithmic-art/SKILL.md"
+    },
+    "github-skills:third_party:anthropics/skills:brand-guidelines": {
+      "page_id": "4162e441-b0e5-81ad-974b-fca8d8dbb916",
+      "fingerprint": "b8fff8f8ef90951cb1121ed218d87799e91bb0d074f21a5322e7703be8f075b6",
+      "files_hash": "57008ec773591cbb0b9b75ae2d10d14703ecad4dfa9caa02a0a03fb3aa3754c5",
+      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
+      "repository_path": "third_party/anthropics/skills/skills/brand-guidelines/SKILL.md"
+    },
+    "github-skills:third_party:anthropics/skills:canvas-design": {
+      "page_id": "4162e441-b0e5-8162-97d0-c551276f93f6",
+      "fingerprint": "3a39c2c3563519229a34969234053db1110ea0f589c1d6106cf3869cec739f1d",
+      "files_hash": "d735d5693277f1d522e742fe10a29c779d29fbb3017e9217fe2b1a9db9d668c8",
+      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
+      "repository_path": "third_party/anthropics/skills/skills/canvas-design/SKILL.md"
+    },
+    "github-skills:third_party:anthropics/skills:claude-api": {
+      "page_id": "4162e441-b0e5-819d-ab76-c2d370b0b115",
+      "fingerprint": "f020646b1ddf83981122efc32236bc41cc26d0fb5fade19681607fff21a9e392",
+      "files_hash": "a6dc6b35380dd0b4c9b06e769b9a2d5c464fc7bf1d07f492221f0f255bb5e1e4",
+      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
+      "repository_path": "third_party/anthropics/skills/skills/claude-api/SKILL.md"
+    },
+    "github-skills:third_party:anthropics/skills:discernment-nudge": {
+      "page_id": "4162e441-b0e5-813a-8544-e8de453fee3c",
+      "fingerprint": "54f18be35a67e7ba61acef349968476244094f0bdde98779a121d00301dc25e4",
+      "files_hash": "57008ec773591cbb0b9b75ae2d10d14703ecad4dfa9caa02a0a03fb3aa3754c5",
+      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
+      "repository_path": "third_party/anthropics/skills/skills/discernment-nudge/SKILL.md"
+    },
+    "github-skills:third_party:anthropics/skills:doc-coauthoring": {
+      "page_id": "4162e441-b0e5-8179-b13a-c0d9fcbc4abf",
+      "fingerprint": "475e28284703c73953c782944d893ae9edff0c8a374270695bbaef12c6cee00c",
+      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
+      "repository_path": "third_party/anthropics/skills/skills/doc-coauthoring/SKILL.md"
+    },
+    "github-skills:third_party:anthropics/skills:docx": {
+      "page_id": "4162e441-b0e5-814f-8c11-cd7bcf5400f0",
+      "fingerprint": "df6df92dd988825e105222e9ebf66a3636cb5b400ae339a6b08352b3a7fd8dff",
+      "files_hash": "629e0f780ddf29ec537b02bf00bfde81d5b68ea93896062ffe583b74e0bb6a92",
+      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
+      "repository_path": "third_party/anthropics/skills/skills/docx/SKILL.md"
+    },
+    "github-skills:third_party:anthropics/skills:frontend-design": {
+      "page_id": "4152e441-b0e5-818e-ae11-e398d7d2769b",
+      "fingerprint": "e1d2ced0bdb294d83c70c48db06099b94f8c99c9d52c70db54c69b6ed7d78c10",
+      "files_hash": "773d12323a2c797c933e5030b77fcb1a3095f3855c838f57e0c9665b449db94f",
+      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
+      "repository_path": "third_party/anthropics/skills/skills/frontend-design/SKILL.md"
+    },
+    "github-skills:third_party:anthropics/skills:internal-comms": {
+      "page_id": "4162e441-b0e5-81bf-baab-f6ae73e0b8ca",
+      "fingerprint": "aa24e341e745b38295da498d659813e509e80806c56923695cc8f4a1aa1c43c0",
+      "files_hash": "caebda30128ac71ac2817e0cc5af9e0e33ce43fc9738cb2722d71c347278f651",
+      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
+      "repository_path": "third_party/anthropics/skills/skills/internal-comms/SKILL.md"
+    },
+    "github-skills:third_party:anthropics/skills:mcp-builder": {
+      "page_id": "4162e441-b0e5-8138-b65c-e0048227b245",
+      "fingerprint": "da98adf28250ff4682c7a248b523777d6871a0caa25ef9b6ababaaaf983898cc",
+      "files_hash": "2d6771c222a64380ffe3278ac1628ec4b774f0e003c00e4613e55a576af795ad",
+      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
+      "repository_path": "third_party/anthropics/skills/skills/mcp-builder/SKILL.md"
+    },
+    "github-skills:third_party:anthropics/skills:pdf": {
+      "page_id": "4162e441-b0e5-81b5-8da6-dabb5de0c259",
+      "fingerprint": "d6f823f6df2f7b283f9fb1a0ea27dded340edd6fed58fabc27e80f9fc3a56169",
+      "files_hash": "d8ac89cd4aa5d2e737382b93b09415446d9cbde69ed338cf63a3142c8c3fe832",
+      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
+      "repository_path": "third_party/anthropics/skills/skills/pdf/SKILL.md"
+    },
+    "github-skills:third_party:anthropics/skills:pptx": {
+      "page_id": "4162e441-b0e5-816e-a336-df6b8be62f86",
+      "fingerprint": "27265774977cef5f668576c9c98a42fd8d9ca5706862a2bf780a1f8f37311527",
+      "files_hash": "637af4446562e1a61300919027b46523b21e6432c1f950d6c9cf09d1e747d656",
+      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
+      "repository_path": "third_party/anthropics/skills/skills/pptx/SKILL.md"
+    },
+    "github-skills:third_party:anthropics/skills:skill-creator": {
+      "page_id": "4162e441-b0e5-81d9-a2d4-d787a7c41963",
+      "fingerprint": "28d8797358fc58e22aff4b4bd3c3755d5515f8c83e5f81bf8f59fee0e755a360",
+      "files_hash": "ad5f17561906ffb35df964a692278508e76adbfff9636d55300da87fa51caa2c",
+      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
+      "repository_path": "third_party/anthropics/skills/skills/skill-creator/SKILL.md"
+    },
+    "github-skills:third_party:anthropics/skills:slack-gif-creator": {
+      "page_id": "4162e441-b0e5-810c-8013-d832bf2fe6d3",
+      "fingerprint": "19e7f94592265e83b7ae523e3900aaced15004772077c0da719d68f773a058e8",
+      "files_hash": "4b8208e171d59114cc90ac4d3f7349309697d05464c9f0950e85d059b671864f",
+      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
+      "repository_path": "third_party/anthropics/skills/skills/slack-gif-creator/SKILL.md"
+    },
+    "github-skills:third_party:anthropics/skills:theme-factory": {
+      "page_id": "4162e441-b0e5-818e-8b78-f1dbedfd17aa",
+      "fingerprint": "7d6db86f0106666c0ceb4b2a29fd37a285ec5713867e2bc96af6d4317217a6b4",
+      "files_hash": "7ddd3f043798c8a12a0aca20470014343b8eabfa783cbb0c0b2333faf86326ec",
+      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
+      "repository_path": "third_party/anthropics/skills/skills/theme-factory/SKILL.md"
+    },
+    "github-skills:third_party:anthropics/skills:web-artifacts-builder": {
+      "page_id": "4162e441-b0e5-815d-9029-dfd99cb08ca3",
+      "fingerprint": "a84962fd4ce1b3349cc177ef0ebd0f71df16e06d872e9c6d3435f1be21fb3aa5",
+      "files_hash": "05793263b7ce3f0c3db7799f97cebcd89d7efd53ada7baa06c8328508fd262f9",
+      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "repository_path": "third_party/anthropics/skills/skills/web-artifacts-builder/SKILL.md"
+    },
+    "github-skills:third_party:anthropics/skills:webapp-testing": {
+      "page_id": "4162e441-b0e5-8174-86bf-e2bae17cc696",
+      "fingerprint": "f5bf5226523439d1f141fa0d8976f45908a1fb7fa9e5fcf7e5257cb8a1fce207",
+      "files_hash": "920aaf99b321e954665fd228bbf52477c399c2159b02cf61a647beff98064f27",
+      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "repository_path": "third_party/anthropics/skills/skills/webapp-testing/SKILL.md"
+    },
+    "github-skills:third_party:anthropics/skills:xlsx": {
+      "page_id": "4162e441-b0e5-8116-a7df-c2629f71e8ac",
+      "fingerprint": "84585b3e9e78ce9ce897847403f442f07f2091a3c5c97b2ed4cb73c7c9cf03f2",
+      "files_hash": "a98d8dd7b8a22b8b8b3300c176de0d1dadadf97feaec9ac6301fd22bd6c1783d",
+      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "repository_path": "third_party/anthropics/skills/skills/xlsx/SKILL.md"
+    },
+    "github-skills:third_party:anthropics/skills:template": {
+      "page_id": "4332e441-b0e5-81ba-b40d-eec69dd60170",
+      "fingerprint": "5c633ee639effa939109b623c36efc1ea932d25d86268b1dfa1a204e33020a2b",
+      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "repository_path": "third_party/anthropics/skills/template/SKILL.md"
+    },
+    "github-skills:third_party:Leonxlnx/taste-skill:taste-skill": {
+      "page_id": "4332e441-b0e5-81ba-8299-e79224f2a939",
+      "fingerprint": "55a255eaed1a9c4c062f95c55f7129bb270393fbee7a839fcdcdcf48b3066389",
+      "files_hash": "a1427f329dcee41bde1b95530eba3d25afc6c93efb8ca917ef2bdb4926091fcb",
+      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "repository_path": "third_party/Leonxlnx/taste-skill/taste-skill/SKILL.md"
     },
     "github-skills:third_party:obra/superpowers:brainstorming": {
       "page_id": "4152e441-b0e5-81ee-994a-e985a6adccea",
@@ -556,664 +780,405 @@
       "notion_last_edited_time": "2026-11-12T12:35:00.000Z",
       "repository_path": "third_party/obra/superpowers/writing-skills/SKILL.md"
     },
-    "github-skills:third_party:anthropics/skills:academy-guide": {
-      "page_id": "4162e441-b0e5-81ea-8686-f60d8b9f3bda",
-      "fingerprint": "f1c47f0824cfff2b299d34c31a2ffce98b1a2e7663b2f48fea6e9dbf3a997f62",
-      "files_hash": "57008ec773591cbb0b9b75ae2d10d14703ecad4dfa9caa02a0a03fb3aa3754c5",
-      "notion_last_edited_time": "2026-11-12T12:35:00.000Z",
-      "repository_path": "third_party/anthropics/skills/academy-guide/SKILL.md"
+    "github-skills:third_party:safishamsi/graphify:graphify": {
+      "page_id": "4332e441-b0e5-81b3-ba3d-c77f36ea413e",
+      "fingerprint": "1b0702c56cd2d64dbab287249ff99d62f16ff1ebad92e568ce23d9736dc18e64",
+      "files_hash": "5d32aaf40ecc6f62c46af02fa621d6238eb72227cdde1867aed426f2d90fc9c5",
+      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "repository_path": "third_party/safishamsi/graphify/graphify/skill.md"
     },
-    "github-skills:third_party:anthropics/skills:algorithmic-art": {
-      "page_id": "4162e441-b0e5-8159-a921-d57859afae1c",
-      "fingerprint": "1fad24654b2a21acfb6bf2f7ef186dd100af48453e82f4d69977296113a82321",
-      "files_hash": "d26f51e298e307c2f0f63eb6bc04e3cd34e3923c96547ed54d16e9e4d475ad79",
-      "notion_last_edited_time": "2026-11-12T12:35:00.000Z",
-      "repository_path": "third_party/anthropics/skills/algorithmic-art/SKILL.md"
+    "github-skills:third_party:safishamsi/graphify:skills/graphify": {
+      "page_id": "4332e441-b0e5-81fe-94ba-caae4800e4c4",
+      "fingerprint": "1c872517a6e99979d4adcdaccf1756791ca7b113a64031a34744f96df0c7be39",
+      "files_hash": "12b563af633b0cdca12bfbe12f882296a8b43f606209e2233da953998343c047",
+      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "repository_path": "third_party/safishamsi/graphify/skills/graphify/SKILL.md"
     },
-    "github-skills:third_party:anthropics/skills:brand-guidelines": {
-      "page_id": "4162e441-b0e5-81ad-974b-fca8d8dbb916",
-      "fingerprint": "e7c4dbbe08c018d61c15f90e57c98dae685254390bf868318955c6c60389cecf",
-      "files_hash": "57008ec773591cbb0b9b75ae2d10d14703ecad4dfa9caa02a0a03fb3aa3754c5",
-      "notion_last_edited_time": "2026-11-12T12:35:00.000Z",
-      "repository_path": "third_party/anthropics/skills/brand-guidelines/SKILL.md"
-    },
-    "github-skills:third_party:anthropics/skills:canvas-design": {
-      "page_id": "4162e441-b0e5-8162-97d0-c551276f93f6",
-      "fingerprint": "67c040c9433d9caad529e43245f5b3b6a94fbfc03fdd316e16432b14e8387368",
-      "files_hash": "d735d5693277f1d522e742fe10a29c779d29fbb3017e9217fe2b1a9db9d668c8",
-      "notion_last_edited_time": "2026-11-12T12:36:00.000Z",
-      "repository_path": "third_party/anthropics/skills/canvas-design/SKILL.md"
-    },
-    "github-skills:third_party:anthropics/skills:claude-api": {
-      "page_id": "4162e441-b0e5-819d-ab76-c2d370b0b115",
-      "fingerprint": "e5025efc8455fff0f43d514c0a32a1cbf2e9c5db5b1c9e80eb6f451e1ccc55df",
-      "files_hash": "0d7a96e4e4893ff28d499892c29229e9aabdb0d257f4fd77b5ce5bf051c9de39",
-      "notion_last_edited_time": "2026-11-12T12:36:00.000Z",
-      "repository_path": "third_party/anthropics/skills/claude-api/SKILL.md"
-    },
-    "github-skills:third_party:anthropics/skills:discernment-nudge": {
-      "page_id": "4162e441-b0e5-813a-8544-e8de453fee3c",
-      "fingerprint": "c383d5508535c14bce5afdc16d285d4a8f0dfdcf8363427063dc8ad366a1d020",
-      "files_hash": "57008ec773591cbb0b9b75ae2d10d14703ecad4dfa9caa02a0a03fb3aa3754c5",
-      "notion_last_edited_time": "2026-11-12T12:36:00.000Z",
-      "repository_path": "third_party/anthropics/skills/discernment-nudge/SKILL.md"
-    },
-    "github-skills:third_party:anthropics/skills:doc-coauthoring": {
-      "page_id": "4162e441-b0e5-8179-b13a-c0d9fcbc4abf",
-      "fingerprint": "06ee017e282adcf7f13aaf3c83d7845259f83b47c23ba113207d28c03ed3d855",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-12T12:36:00.000Z",
-      "repository_path": "third_party/anthropics/skills/doc-coauthoring/SKILL.md"
-    },
-    "github-skills:third_party:anthropics/skills:docx": {
-      "page_id": "4162e441-b0e5-814f-8c11-cd7bcf5400f0",
-      "fingerprint": "a2750bf1207b28c40fc76e10947f2f6e07489b3cf92c56ac4a8d371a3452bc9e",
-      "files_hash": "d4483620aa45f6d114ef6100f15e89e82ec6e9c0e87a536d0d4ac3560ee0a32d",
-      "notion_last_edited_time": "2026-11-12T12:36:00.000Z",
-      "repository_path": "third_party/anthropics/skills/docx/SKILL.md"
-    },
-    "github-skills:third_party:anthropics/skills:frontend-design": {
-      "page_id": "4152e441-b0e5-818e-ae11-e398d7d2769b",
-      "fingerprint": "61eb8f8d681ae2c976ece499af9541b26387e7cad68effaa1d270e685c4ac730",
-      "files_hash": "773d12323a2c797c933e5030b77fcb1a3095f3855c838f57e0c9665b449db94f",
-      "notion_last_edited_time": "2026-11-11T14:00:00.000Z",
-      "repository_path": "third_party/anthropics/skills/frontend-design/SKILL.md"
-    },
-    "github-skills:third_party:anthropics/skills:internal-comms": {
-      "page_id": "4162e441-b0e5-81bf-baab-f6ae73e0b8ca",
-      "fingerprint": "6ab666739316e1a14cd061aaaec8d7b7e25ddc52ce26ba542bfbe2e56ce48cd6",
-      "files_hash": "caebda30128ac71ac2817e0cc5af9e0e33ce43fc9738cb2722d71c347278f651",
-      "notion_last_edited_time": "2026-11-12T12:36:00.000Z",
-      "repository_path": "third_party/anthropics/skills/internal-comms/SKILL.md"
-    },
-    "github-skills:third_party:anthropics/skills:mcp-builder": {
-      "page_id": "4162e441-b0e5-8138-b65c-e0048227b245",
-      "fingerprint": "dc15c694934a14afe7552b1667a4825cd54b6661c309dfce36db4c8d884d016e",
-      "files_hash": "2d6771c222a64380ffe3278ac1628ec4b774f0e003c00e4613e55a576af795ad",
-      "notion_last_edited_time": "2026-11-12T12:36:00.000Z",
-      "repository_path": "third_party/anthropics/skills/mcp-builder/SKILL.md"
-    },
-    "github-skills:third_party:anthropics/skills:pdf": {
-      "page_id": "4162e441-b0e5-81b5-8da6-dabb5de0c259",
-      "fingerprint": "6725a7e20e7c3b5c7d67da87fb2c80f51dfe009c7e147d8545e697655e271558",
-      "files_hash": "66198b33bb3e7835c8e5b84ee99deddf64e3cf2eee5a7d24bc85caf040ba62f0",
-      "notion_last_edited_time": "2026-11-12T12:36:00.000Z",
-      "repository_path": "third_party/anthropics/skills/pdf/SKILL.md"
-    },
-    "github-skills:third_party:anthropics/skills:pptx": {
-      "page_id": "4162e441-b0e5-816e-a336-df6b8be62f86",
-      "fingerprint": "820ca09f64dfeee5761b1b23617fee3d3fedb300fe253ec7ea34afc79f55790e",
-      "files_hash": "e877f7a5593892a1f33ba97cbcd0b105456125f237fe9028d18fd974e4ce0881",
-      "notion_last_edited_time": "2026-11-12T12:36:00.000Z",
-      "repository_path": "third_party/anthropics/skills/pptx/SKILL.md"
-    },
-    "github-skills:third_party:anthropics/skills:skill-creator": {
-      "page_id": "4162e441-b0e5-81d9-a2d4-d787a7c41963",
-      "fingerprint": "294a8546bc366f2822f7510cf4e93328fe91ac61ca1dc6133e8016e1424f250e",
-      "files_hash": "ad5f17561906ffb35df964a692278508e76adbfff9636d55300da87fa51caa2c",
-      "notion_last_edited_time": "2026-11-12T12:36:00.000Z",
-      "repository_path": "third_party/anthropics/skills/skill-creator/SKILL.md"
-    },
-    "github-skills:third_party:anthropics/skills:slack-gif-creator": {
-      "page_id": "4162e441-b0e5-810c-8013-d832bf2fe6d3",
-      "fingerprint": "ac638c37e9d019a4521c1605c6878ca3fa4cc4586f40f26652753d2774e184b8",
-      "files_hash": "4b8208e171d59114cc90ac4d3f7349309697d05464c9f0950e85d059b671864f",
-      "notion_last_edited_time": "2026-11-12T12:36:00.000Z",
-      "repository_path": "third_party/anthropics/skills/slack-gif-creator/SKILL.md"
-    },
-    "github-skills:third_party:anthropics/skills:theme-factory": {
-      "page_id": "4162e441-b0e5-818e-8b78-f1dbedfd17aa",
-      "fingerprint": "b3b52bb1192785f5a9ddf565a2d019157e18dff5687b33fc63ac39657f79e69f",
-      "files_hash": "7ddd3f043798c8a12a0aca20470014343b8eabfa783cbb0c0b2333faf86326ec",
-      "notion_last_edited_time": "2026-11-12T12:36:00.000Z",
-      "repository_path": "third_party/anthropics/skills/theme-factory/SKILL.md"
-    },
-    "github-skills:third_party:anthropics/skills:web-artifacts-builder": {
-      "page_id": "4162e441-b0e5-815d-9029-dfd99cb08ca3",
-      "fingerprint": "348ce19e261647940d6c57e6d64f25e236089584ca55ac4a127dd273349a5944",
-      "files_hash": "05793263b7ce3f0c3db7799f97cebcd89d7efd53ada7baa06c8328508fd262f9",
-      "notion_last_edited_time": "2026-11-12T12:36:00.000Z",
-      "repository_path": "third_party/anthropics/skills/web-artifacts-builder/SKILL.md"
-    },
-    "github-skills:third_party:anthropics/skills:webapp-testing": {
-      "page_id": "4162e441-b0e5-8174-86bf-e2bae17cc696",
-      "fingerprint": "e6b88e21a2dc2b69d7f2125681263446c44b42feb63ca6690ca97dc6dea52a19",
-      "files_hash": "920aaf99b321e954665fd228bbf52477c399c2159b02cf61a647beff98064f27",
-      "notion_last_edited_time": "2026-11-12T12:36:00.000Z",
-      "repository_path": "third_party/anthropics/skills/webapp-testing/SKILL.md"
-    },
-    "github-skills:third_party:anthropics/skills:xlsx": {
-      "page_id": "4162e441-b0e5-8116-a7df-c2629f71e8ac",
-      "fingerprint": "0ea670cf1fec98b18465eaad2e63355ae7724714f2b1b004b0c38bea950f392f",
-      "files_hash": "f41126b9a9cb848cf682236f06cbd68970ccc4aca88740660cc679defd482514",
-      "notion_last_edited_time": "2026-11-12T12:36:00.000Z",
-      "repository_path": "third_party/anthropics/skills/xlsx/SKILL.md"
-    },
-    "github-skills:third_party:kepano/obsidian-skills:defuddle": {
-      "page_id": "4152e441-b0e5-8164-aad3-eac2b7295597",
-      "fingerprint": "970780d6105cef3b105a5c1d4e858299d1281063f15d0ee0ca863fb7480b87c5",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-11T15:54:00.000Z",
-      "repository_path": "third_party/kepano/obsidian-skills/defuddle/SKILL.md"
-    },
-    "github-skills:third_party:kepano/obsidian-skills:json-canvas": {
-      "page_id": "4152e441-b0e5-81ad-8bdc-db5e5c6cc1ba",
-      "fingerprint": "6cc9c6b4534a07c447c241d95b79d1b2ca30d34f4d66bd5749793747ed65448a",
-      "files_hash": "29e7772386f2f6e1d6d26e71008561016b43b68e5579e1f2afde3e2445fd88ff",
-      "notion_last_edited_time": "2026-11-11T15:54:00.000Z",
-      "repository_path": "third_party/kepano/obsidian-skills/json-canvas/SKILL.md"
-    },
-    "github-skills:third_party:kepano/obsidian-skills:knap": {
-      "page_id": "4162e441-b0e5-8189-9b6e-ff3b28af6ae6",
-      "fingerprint": "69c991438c618758373f9ea208f409c8c62f5d0f2d9ea37432ad5061e72c01a6",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-12T12:37:00.000Z",
-      "repository_path": "third_party/kepano/obsidian-skills/knap/SKILL.md"
-    },
-    "github-skills:third_party:kepano/obsidian-skills:obsidian-bases": {
-      "page_id": "4152e441-b0e5-8128-9c1a-ecb874fda31f",
-      "fingerprint": "194172152aba1ac56d1a8cdb08972e89222e28594cf06a713958fac11b0c4ee9",
-      "files_hash": "5624267617890285db36b3d6ca7fb00bf0d8cbee7f013a21cb06cb93c3dbe86c",
-      "notion_last_edited_time": "2026-11-11T17:33:00.000Z",
-      "repository_path": "third_party/kepano/obsidian-skills/obsidian-bases/SKILL.md"
-    },
-    "github-skills:third_party:kepano/obsidian-skills:obsidian-cli": {
-      "page_id": "4162e441-b0e5-8194-a0fc-fb76fbc6e4ee",
-      "fingerprint": "d6a91ff95ff9999eb932204dfbb6c494356dc7db73bdebfc220d0d3293010a11",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-12T12:37:00.000Z",
-      "repository_path": "third_party/kepano/obsidian-skills/obsidian-cli/SKILL.md"
-    },
-    "github-skills:third_party:kepano/obsidian-skills:obsidian-headless": {
-      "page_id": "4162e441-b0e5-8145-a23f-f6d7c6b8ace9",
-      "fingerprint": "fef8a02da65ab100aea89474fb1c013b77f6d8343fbc9d48a5202160db718676",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-12T12:37:00.000Z",
-      "repository_path": "third_party/kepano/obsidian-skills/obsidian-headless/SKILL.md"
-    },
-    "github-skills:third_party:kepano/obsidian-skills:obsidian-markdown": {
-      "page_id": "4152e441-b0e5-8167-8af2-fd801f908af4",
-      "fingerprint": "fbacbb8ca54932cd672c97f3acf63b7dd79e31f18897fb9329af928bccc3559b",
-      "files_hash": "f86eb62231fdccf8a0fa81a528022160ebe948eaf645a9275559df8eab04106f",
-      "notion_last_edited_time": "2026-11-11T15:54:00.000Z",
-      "repository_path": "third_party/kepano/obsidian-skills/obsidian-markdown/SKILL.md"
-    },
-    "github-skills:third_party:harmeet10000/AgentNexus-LangChain-FastAPI:crawl4ai-skill": {
-      "page_id": "4152e441-b0e5-81c5-b7ee-f252df752e6d",
-      "fingerprint": "6eee246dd5c61b66de995b94a0cc264a6f6c950859f9dafcf148c5334adfa248",
-      "files_hash": "c34f23cd69b22bba2867750c427adfc9f6f9b2bedf2698e57caf0054b7e5d2c9",
-      "notion_last_edited_time": "2026-11-11T14:08:00.000Z",
-      "repository_path": "third_party/harmeet10000/AgentNexus-LangChain-FastAPI/crawl4ai-skill/SKILL.md"
-    },
-    "github-skills:third_party:vercel-labs/skills:find-skills": {
-      "page_id": "4152e441-b0e5-815e-a6fd-ccf8a0aff86d",
-      "fingerprint": "ff9c192ea7070a16fbc1d80f33dfb8eed6ec591e7c38bcc2fb256e78bad6304b",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-11T14:00:00.000Z",
-      "repository_path": "third_party/vercel-labs/skills/find-skills/SKILL.md"
-    },
-    "github-skills:third_party:sorty-organizer/Sorty:sorty": {
-      "page_id": "4152e441-b0e5-817c-b8a5-e700e01ed535",
-      "fingerprint": "709b0b9d089939533b2acc83043d9dc8deded6d613e054fa8ab14b3f651916e2",
-      "files_hash": "1dc9876864f6fc3885aebbbbbd8bfdde980f7ea33eb54faab1028cfeb8b4bc7d",
-      "notion_last_edited_time": "2026-11-11T14:01:00.000Z",
-      "repository_path": "third_party/sorty-organizer/Sorty/sorty/SKILL.md"
-    },
-    "github-skills:third_party:Rizzo-AI-Academy/rizzo-flow:rizzo-flow": {
-      "page_id": "4152e441-b0e5-8157-a9f5-cf852d1dc392",
-      "fingerprint": "addec1ad8bf58bed5d6e2c99551538cac12ddc4b3e1d781639fa75992419ea33",
-      "files_hash": "bbaba5f8e28cfc1a6969632c9b9b1e2088e95f0dd1b9c347d14d8115cb128751",
-      "notion_last_edited_time": "2026-11-11T14:01:00.000Z",
-      "repository_path": "third_party/Rizzo-AI-Academy/rizzo-flow/rizzo-flow/SKILL.md"
-    },
-    "github-skills:third_party:tailscale/tailscale-skill:tailscale": {
-      "page_id": "4152e441-b0e5-81db-9e97-fab5d159e67e",
-      "fingerprint": "7405cbce17f01e71c6db0948b9d4d4f35fb00d57200be509e175171403227a67",
-      "files_hash": "e71cb02c180482c0bd1a41800aec8a78554c76fb16da75dd7c3dbcd3a7ba2397",
-      "notion_last_edited_time": "2026-11-11T14:01:00.000Z",
-      "repository_path": "third_party/tailscale/tailscale-skill/tailscale/SKILL.md"
-    },
-    "github-skills:third_party:Nebutra/MinerU-Skill:mineru": {
-      "page_id": "4152e441-b0e5-8185-a31e-d21809d7702c",
-      "fingerprint": "d2c3160fb63ad059daddf83812eee778189554f4d7845aec98834a041a04b1c8",
-      "files_hash": "f31c680b101eac948f0d15033364f5c852aef466ac95c9f9e8aed57db42744b7",
-      "notion_last_edited_time": "2026-11-11T14:01:00.000Z",
-      "repository_path": "third_party/Nebutra/MinerU-Skill/mineru/SKILL.md"
-    },
-    "github-skills:third_party:Graphify-Labs/graphify:graphify": {
-      "page_id": "4152e441-b0e5-817e-9b4a-cb6d5333e37d",
-      "fingerprint": "a7257be031ef42fd662a0dd8a5ff4370e4347278d7c1bdd37e854be76b73b6d9",
-      "files_hash": "2fcdad765bc77702455d974ac4c0f8ec2effb69593a673c61ba413f85b4452aa",
-      "notion_last_edited_time": "2026-11-13T09:54:00.000Z",
-      "repository_path": "third_party/Graphify-Labs/graphify/graphify/skill.md"
-    },
-    "github-skills:third_party:codeflash-ai/locality:locality": {
-      "page_id": "4152e441-b0e5-814f-9b02-ec89cdab7ae3",
-      "fingerprint": "cfce9ad88c38fdd96130db362a0e619fd5ed049a9f5b122dedfc149964937939",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-11T14:03:00.000Z",
-      "repository_path": "third_party/codeflash-ai/locality/locality/SKILL.md"
-    },
-    "github-skills:third_party:morluto/rea:reverse-engineer-anything": {
-      "page_id": "4152e441-b0e5-8120-ba7c-df193aa25e30",
-      "fingerprint": "127811cd6cf118847a0bd79598d52dc83203a7323ed21fb66999d52a5c921e69",
-      "files_hash": "7b27de7d793ebee102df4629469bb5b8f9b96f0ef8c75dc149ed5f92ade6306c",
-      "notion_last_edited_time": "2026-11-11T15:09:00.000Z",
-      "repository_path": "third_party/morluto/rea/reverse-engineer-anything/SKILL.md"
-    },
-    "github-skills:third_party:claude-office-skills/skills:spotify-automation": {
-      "page_id": "4152e441-b0e5-8117-8972-c07305531bcf",
-      "fingerprint": "de0c841abac1d2dce8011aed8fc3faece7e4134f4d1e36bcfb9e96ccbbb28235",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-11T14:01:00.000Z",
-      "repository_path": "third_party/claude-office-skills/skills/spotify-automation/SKILL.md"
-    },
-    "github-skills:third_party:paki81/qwen-tts:qwen-tts": {
-      "page_id": "4152e441-b0e5-8126-8a6c-e1820ce2a570",
-      "fingerprint": "794576e865e9869799d5a13a28c5d670e93fd08646b6653acfa886d54847834e",
-      "files_hash": "349f666905d669b13a06f33e80bd0aa18dd5eb18c3181be064c52877df119389",
-      "notion_last_edited_time": "2026-11-11T14:03:00.000Z",
-      "repository_path": "third_party/paki81/qwen-tts/qwen-tts/SKILL.md"
-    },
-    "github-skills:third_party:pbakaus/impeccable:impeccable": {
-      "page_id": "4152e441-b0e5-819f-af15-d2a0e43c2450",
-      "fingerprint": "23c94fcbf6d7737cb5e9aeddc718cfa63e737fd48983b8b4b63262980e0ae2ff",
-      "files_hash": "1a7f4dcdee3432b1f37fe44420c54ce926f8827c1674dfcc2319039a2f46022a",
-      "notion_last_edited_time": "2026-11-13T09:54:00.000Z",
-      "repository_path": "third_party/pbakaus/impeccable/impeccable/SKILL.md"
-    },
-    "github-skills:third_party:github/awesome-copilot:readme-blueprint-generator": {
-      "page_id": "4152e441-b0e5-81b6-883f-c7bd24b2ec54",
-      "fingerprint": "baefbf095db80f68ef407637677309c215908a8002d7bc328cf6c775fce8d002",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-11T15:54:00.000Z",
-      "repository_path": "third_party/github/awesome-copilot/readme-blueprint-generator/SKILL.md"
-    },
-    "github-skills:third_party:vercel-labs/agent-browser:agent-browser": {
-      "page_id": "4162e441-b0e5-8130-8273-d905cbf5deec",
-      "fingerprint": "db35c8bf61b46999282cb15217167a3c5068ba6c9be681e3c85773020bf19318",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:54:00.000Z",
-      "repository_path": "third_party/vercel-labs/agent-browser/agent-browser/SKILL.md"
-    },
-    "github-skills:third_party:vercel-labs/opensrc:opensrc": {
-      "page_id": "4162e441-b0e5-8114-a7f8-d849663e9c35",
-      "fingerprint": "5bdc760a8929aad7ec0a2784af0b19f5b401c1895dae1442ab5c7a8fa051cffc",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-12T12:37:00.000Z",
-      "repository_path": "third_party/vercel-labs/opensrc/opensrc/SKILL.md"
-    },
-    "github-skills:third_party:tasteskill/tasteskill:brandkit": {
-      "page_id": "4162e441-b0e5-8196-945e-e867f9a71e49",
-      "fingerprint": "84a57a3e46dde72a49dd580a757a0ec789360378afcc3a142664ee256b26fbce",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-12T12:37:00.000Z",
-      "repository_path": "third_party/tasteskill/tasteskill/brandkit/SKILL.md"
-    },
-    "github-skills:third_party:tasteskill/tasteskill:brutalist-skill": {
-      "page_id": "4162e441-b0e5-81e7-ba41-d9df43260a40",
-      "fingerprint": "d290238da2e9ef90435f66e80c14212f26c0652984609348ea78b2bd620ac824",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-12T12:37:00.000Z",
-      "repository_path": "third_party/tasteskill/tasteskill/brutalist-skill/SKILL.md"
-    },
-    "github-skills:third_party:tasteskill/tasteskill:gpt-tasteskill": {
-      "page_id": "4162e441-b0e5-81e5-955e-c97da28966a6",
-      "fingerprint": "e6f169eb8d4519558166ff2c09451dc941d039602ea30aa2f5b76b87878b384b",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-12T12:37:00.000Z",
-      "repository_path": "third_party/tasteskill/tasteskill/gpt-tasteskill/SKILL.md"
-    },
-    "github-skills:third_party:tasteskill/tasteskill:image-to-code-skill": {
-      "page_id": "4162e441-b0e5-81a2-b3a3-f9b2293e494b",
-      "fingerprint": "4c8974a7d97d12a5d896f089e3acba384372b16f7d6d3813e2ac82070eb0e4a1",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-12T12:37:00.000Z",
-      "repository_path": "third_party/tasteskill/tasteskill/image-to-code-skill/SKILL.md"
-    },
-    "github-skills:third_party:tasteskill/tasteskill:imagegen-frontend-mobile": {
-      "page_id": "4162e441-b0e5-81ae-852e-fef54a8f9a8d",
-      "fingerprint": "c053ef4830609af7125cf07b4a26919c8e4e7ad8d82cd4cf6fb9e5b08c9e7a20",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-12T12:37:00.000Z",
-      "repository_path": "third_party/tasteskill/tasteskill/imagegen-frontend-mobile/SKILL.md"
-    },
-    "github-skills:third_party:tasteskill/tasteskill:imagegen-frontend-web": {
-      "page_id": "4162e441-b0e5-818e-8609-cec3cbc1711f",
-      "fingerprint": "c4383083ea7be8e378b55c035ef33338656b73bfc0a718ef6b71e4778af3d6e0",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-12T12:37:00.000Z",
-      "repository_path": "third_party/tasteskill/tasteskill/imagegen-frontend-web/SKILL.md"
-    },
-    "github-skills:third_party:tasteskill/tasteskill:minimalist-skill": {
-      "page_id": "4162e441-b0e5-8185-8349-ff672410d91e",
-      "fingerprint": "08dd47dd4dc0d9c84b4cebac92e4aaeff8c8145a4a030efd3d84d158912b16fd",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-12T12:37:00.000Z",
-      "repository_path": "third_party/tasteskill/tasteskill/minimalist-skill/SKILL.md"
-    },
-    "github-skills:third_party:tasteskill/tasteskill:output-skill": {
-      "page_id": "4162e441-b0e5-8199-862a-e1e534ddcf3c",
-      "fingerprint": "2f1ff2b868a17181f33e4890cd0805e1cc9203a8b7ecfa13f51de6f67a7c2bc8",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-12T12:37:00.000Z",
-      "repository_path": "third_party/tasteskill/tasteskill/output-skill/SKILL.md"
-    },
-    "github-skills:third_party:tasteskill/tasteskill:redesign-skill": {
-      "page_id": "4162e441-b0e5-817a-b380-f2682525fc6e",
-      "fingerprint": "c7a7320ff9bf8896ba5d6c30d7ee2055bac1dd5f39111373637084471ea225bf",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-12T12:38:00.000Z",
-      "repository_path": "third_party/tasteskill/tasteskill/redesign-skill/SKILL.md"
-    },
-    "github-skills:third_party:tasteskill/tasteskill:soft-skill": {
-      "page_id": "4162e441-b0e5-8117-b6c5-e3dd735c0844",
-      "fingerprint": "7a01537c6375e97a80d2bedacea0b24cfa4a640997a014bf80cbdbd84347ae4a",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-12T12:38:00.000Z",
-      "repository_path": "third_party/tasteskill/tasteskill/soft-skill/SKILL.md"
-    },
-    "github-skills:third_party:tasteskill/tasteskill:stitch-skill": {
-      "page_id": "4162e441-b0e5-81b5-9666-db196d529925",
-      "fingerprint": "c8d01048a62445712e34b3bd87ed6ebe8730d5b7e925dca441b148d3fc50d49a",
-      "files_hash": "3ab2276b26b18685148b747dd88b6dd6b3c6996fb4ef7f3e2a231a18e29d8840",
-      "notion_last_edited_time": "2026-11-12T12:38:00.000Z",
-      "repository_path": "third_party/tasteskill/tasteskill/stitch-skill/SKILL.md"
-    },
-    "github-skills:third_party:tasteskill/tasteskill:taste-skill": {
-      "page_id": "4162e441-b0e5-81ca-8c69-e99c7da4e8d1",
-      "fingerprint": "047dfd801ef57ec9f9dbce75444c9313fc6b3d0155351a153ee0c414134a9c6f",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-12T12:38:00.000Z",
-      "repository_path": "third_party/tasteskill/tasteskill/taste-skill/SKILL.md"
+    "github-skills:third_party:mvanhorn/cli-printing-press:verify-printing-press": {
+      "page_id": "4332e441-b0e5-81c7-990a-f45e4dab0e08",
+      "fingerprint": "d8dacba21e68362ca18bf5749917528bfece85f9f7167d6286443d0bcfb05398",
+      "files_hash": "8d6c7b88f93d59f989b129c6b1bb458c556b07ecbf00fcaf3a88a200e6deab48",
+      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "repository_path": "third_party/mvanhorn/cli-printing-press/.agents/skills/verify-printing-press/SKILL.md"
     },
     "github-skills:third_party:mvanhorn/cli-printing-press:printing-press": {
       "page_id": "4162e441-b0e5-811a-a0af-cd4b7b1cb177",
-      "fingerprint": "d76d002f14ddd4d9d13276820fbfef0b9a90d37ac775d07cc04c8f2023e87edf",
-      "files_hash": "ed0d7073be34b31b7f1ea66e39526d50d90019e752bf41bba441aceb6b4018c3",
-      "notion_last_edited_time": "2026-11-13T09:54:00.000Z",
-      "repository_path": "third_party/mvanhorn/cli-printing-press/printing-press/SKILL.md"
+      "fingerprint": "f482ea7ff7d10afb0b00bf2820bd0b4d99ce882eda72f0ae89075b9197e7bcd1",
+      "files_hash": "e3f8b0f08f2b7be111448b13ec4382563e5d8663d169bd310ab13692c1989eee",
+      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "repository_path": "third_party/mvanhorn/cli-printing-press/skills/printing-press/SKILL.md"
     },
     "github-skills:third_party:mvanhorn/cli-printing-press:printing-press-amend": {
       "page_id": "4162e441-b0e5-813c-9d7c-e3d309e7be17",
-      "fingerprint": "db2ca44b6cf5dd881e787998f9a5b58e9d19da54eb629ae4d405e650f7b28d6e",
+      "fingerprint": "d7972d887111b803bb284982afa98aadc6896b87984e12897b2e0a2db7608375",
       "files_hash": "359dbacfed571a493ecc989f3bb3334cc20a2803d46ca2ceb60f2947f9ec7300",
-      "notion_last_edited_time": "2026-11-13T09:54:00.000Z",
-      "repository_path": "third_party/mvanhorn/cli-printing-press/printing-press-amend/SKILL.md"
+      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "repository_path": "third_party/mvanhorn/cli-printing-press/skills/printing-press-amend/SKILL.md"
     },
     "github-skills:third_party:mvanhorn/cli-printing-press:printing-press-import": {
       "page_id": "4162e441-b0e5-81e4-88d7-f9ec59cbecbf",
-      "fingerprint": "03b6b0c4abe9f408f0c330654a5c98353ac39ed4f79f43c9b3bfc8abf2554dac",
+      "fingerprint": "d2d07ce823293c32ab8a9121160e7f90e4d24fb9c8a5f378b9f660731ddd14cc",
       "files_hash": "e0ac38e54ef157da9a309b8160a6eb0a4abcd95a706a5677a00056f5d9e23be1",
-      "notion_last_edited_time": "2026-11-13T09:54:00.000Z",
-      "repository_path": "third_party/mvanhorn/cli-printing-press/printing-press-import/SKILL.md"
+      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "repository_path": "third_party/mvanhorn/cli-printing-press/skills/printing-press-import/SKILL.md"
     },
     "github-skills:third_party:mvanhorn/cli-printing-press:printing-press-output-review": {
       "page_id": "4162e441-b0e5-81ef-b979-ff9a31f06f14",
-      "fingerprint": "cbb717980b7e445c9a038f570ad2024eb8313cd13efb97f3800a9d3a64fcc052",
+      "fingerprint": "1d4f7bb35898b33fcfb678927a922fc1775415d8ad9ad24b2d54ad0489a53e30",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-12T12:38:00.000Z",
-      "repository_path": "third_party/mvanhorn/cli-printing-press/printing-press-output-review/SKILL.md"
+      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "repository_path": "third_party/mvanhorn/cli-printing-press/skills/printing-press-output-review/SKILL.md"
     },
     "github-skills:third_party:mvanhorn/cli-printing-press:printing-press-polish": {
       "page_id": "4162e441-b0e5-8176-8e5d-e0a8c3b2b3b3",
-      "fingerprint": "11bff0385cbe4baff46b111fba74ed4071cc87315e6ef10b03ce898becacf4ab",
+      "fingerprint": "d49126c9be5fb2243bbb796ddff1de6bd8d9344e0f40b4cc267a0d3c74b6e00c",
       "files_hash": "e646ed2843b758697bb98f5a00a1f8003f4e1233e4f115d11b9949cae26e2f40",
-      "notion_last_edited_time": "2026-11-13T09:54:00.000Z",
-      "repository_path": "third_party/mvanhorn/cli-printing-press/printing-press-polish/SKILL.md"
+      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "repository_path": "third_party/mvanhorn/cli-printing-press/skills/printing-press-polish/SKILL.md"
     },
     "github-skills:third_party:mvanhorn/cli-printing-press:printing-press-publish": {
       "page_id": "4162e441-b0e5-8164-a6b7-faef208d303d",
-      "fingerprint": "b824af44112c1f19bd31c0b6bc5cecc44d6398264526e10e2ee10f9edac8fdb4",
+      "fingerprint": "5a88736787470dcff8946ae7ea7ee3bc45a2049e8c7c5ee94e0c4578f8206302",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:54:00.000Z",
-      "repository_path": "third_party/mvanhorn/cli-printing-press/printing-press-publish/SKILL.md"
+      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "repository_path": "third_party/mvanhorn/cli-printing-press/skills/printing-press-publish/SKILL.md"
     },
     "github-skills:third_party:mvanhorn/cli-printing-press:printing-press-reprint": {
       "page_id": "4162e441-b0e5-815e-b365-d0523123b820",
-      "fingerprint": "261c5159405d14b2e7cd049998f59d62a830be4dd16fe705951add627431a2d4",
+      "fingerprint": "787995d802e6f24d58bcdc482e4a6986ca712dd71cc0a3daa4c5eb160d3b779d",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-12T12:38:00.000Z",
-      "repository_path": "third_party/mvanhorn/cli-printing-press/printing-press-reprint/SKILL.md"
+      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "repository_path": "third_party/mvanhorn/cli-printing-press/skills/printing-press-reprint/SKILL.md"
     },
     "github-skills:third_party:mvanhorn/cli-printing-press:printing-press-retro": {
       "page_id": "4162e441-b0e5-8164-89d3-dbee2c5897fd",
-      "fingerprint": "0daaf2b22f48dc81760a52c2af3c3a90dec0505c169cb0b0d16539a0f64b1dea",
+      "fingerprint": "ebd104e2c10ab1892c5b91bcc6eda854de1ec5118bb30f053d3c380708ebf3a1",
       "files_hash": "8f2ad8f65cb16c509a820a11b927d1da88b922e7fa6531a03014fa2c45fffc25",
-      "notion_last_edited_time": "2026-11-12T12:38:00.000Z",
-      "repository_path": "third_party/mvanhorn/cli-printing-press/printing-press-retro/SKILL.md"
+      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "repository_path": "third_party/mvanhorn/cli-printing-press/skills/printing-press-retro/SKILL.md"
     },
     "github-skills:third_party:mvanhorn/cli-printing-press:printing-press-score": {
       "page_id": "4162e441-b0e5-8133-b4e4-d8bfe3f4e623",
-      "fingerprint": "d7029b36e168421781fdcb4bf938128d7035ad9ba2fc7336ba633bc2c7ba1f90",
+      "fingerprint": "2ac35a41682c055cb53f87be6545689c64dc719d7a1f23d5f3ab86330310b216",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:54:00.000Z",
-      "repository_path": "third_party/mvanhorn/cli-printing-press/printing-press-score/SKILL.md"
+      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "repository_path": "third_party/mvanhorn/cli-printing-press/skills/printing-press-score/SKILL.md"
     },
     "github-skills:third_party:teng-lin/notebooklm-py:notebooklm-py": {
       "page_id": "4162e441-b0e5-81a5-accf-cde194b65e8a",
-      "fingerprint": "4805b3b814f75d310c762c53d85fb10735b886f02373d33c3f0dd8825b173e21",
-      "files_hash": "cbac989feaf64f59260fc47d7a956560bb1b0eb47f6b3c3ddc81831b841721dd",
-      "notion_last_edited_time": "2026-11-12T12:38:00.000Z",
+      "fingerprint": "511b636c77addd4d8ee3e8aea1f3e2385d3f6857d904f7a83cb51643107a09cd",
+      "files_hash": "88c30ecd7804343f5cbf539c5fc9b00bd9cc4df538720e14a9e930eb689bebb6",
+      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
       "repository_path": "third_party/teng-lin/notebooklm-py/notebooklm-py/SKILL.md"
     },
-    "github-skills:third_party:trycua/cua:cua-driver": {
-      "page_id": "4162e441-b0e5-810d-9e0f-c045696a4607",
-      "fingerprint": "ed8a422f68b95df45e2f59c09bf00da9b117758dd1e35289da96f1efba87c573",
-      "files_hash": "638a91423a1e03009848ca1aeeb9b5c872b2b8801d60e5834eca80157acffe84",
-      "notion_last_edited_time": "2026-11-13T09:54:00.000Z",
-      "repository_path": "third_party/trycua/cua/cua-driver/SKILL.md"
+    "github-skills:third_party:amelnagdy/delegate-skills:agy-delegate": {
+      "page_id": "4332e441-b0e5-816b-ad9f-f153c871b916",
+      "fingerprint": "f7793e02a98f9dee3203964a19c994e713477ca0200da32d6b287259a154cd55",
+      "files_hash": "645d040800fbc3b807b9a27e3be6687ddc3561f74b2cbf2957302860594d528e",
+      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "repository_path": "third_party/amelnagdy/delegate-skills/agy-delegate/SKILL.md"
     },
-    "github-skills:third_party:vercel-labs/ui-agent-skills:ui-sdk-expert-review": {
-      "page_id": "4172e441-b0e5-815a-b20c-caf2092c3240",
-      "fingerprint": "3d1c5af4397fd3af0cb65ed1c5672bfcb924594c55aa2a6493af2e4e0e037f5d",
+    "github-skills:third_party:amelnagdy/delegate-skills:aider-delegate": {
+      "page_id": "4332e441-b0e5-81ec-81ce-f0d777f05873",
+      "fingerprint": "1afdad95cf5e439ea035cdea73394d4cb7744733de93e5599f6a99a90be9c9ee",
+      "files_hash": "fdeca2180090310b3f72bb0c827c0036f40f7ffc9389fa148f769b000a91426a",
+      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "repository_path": "third_party/amelnagdy/delegate-skills/aider-delegate/SKILL.md"
+    },
+    "github-skills:third_party:amelnagdy/delegate-skills:claude-delegate": {
+      "page_id": "4332e441-b0e5-81fb-862e-ff211e873e6d",
+      "fingerprint": "750c7ee5283c455df5474d983e9bd18eb7194a201b15a3654a6824c61bf649f9",
+      "files_hash": "49710d0288bbcc802461058d78fafe4bdf2f21a0a821c1371bffa56cd4a8e83f",
+      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "repository_path": "third_party/amelnagdy/delegate-skills/claude-delegate/SKILL.md"
+    },
+    "github-skills:third_party:amelnagdy/delegate-skills:cline-delegate": {
+      "page_id": "4332e441-b0e5-8177-a5e6-f3bc98663c90",
+      "fingerprint": "2428f54b1486cc0db1da4e07f0ba424c27be3cddba4b622afd29359b23941389",
+      "files_hash": "4247a9acdf68e49b093168a2f19d9beec9eea98689dbf91195e47c62e01a62c3",
+      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "repository_path": "third_party/amelnagdy/delegate-skills/cline-delegate/SKILL.md"
+    },
+    "github-skills:third_party:amelnagdy/delegate-skills:codex-delegate": {
+      "page_id": "4332e441-b0e5-8124-a5a3-fab756099962",
+      "fingerprint": "4dc0ad00ea12f911034622091fc87f6eac702a56bd01728fd9ebe24b154e7201",
+      "files_hash": "02ca6d94ea10785f728ccda1ec2355fac9397104dc2b1b81386164ab0ee67ebd",
+      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "repository_path": "third_party/amelnagdy/delegate-skills/codex-delegate/SKILL.md"
+    },
+    "github-skills:third_party:amelnagdy/delegate-skills:commandcode-delegate": {
+      "page_id": "4332e441-b0e5-81f7-b340-d331173a3aa8",
+      "fingerprint": "606712fdbc40edee32bc5de3715d360a7c0a8e8f7363f3dda32cc8fc977e1681",
+      "files_hash": "954a51b6d10eb3a783b0c49087aaf27eb1c1f8862d605503fe86241b29d538ee",
+      "notion_last_edited_time": "2026-12-11T23:48:00.000Z",
+      "repository_path": "third_party/amelnagdy/delegate-skills/commandcode-delegate/SKILL.md"
+    },
+    "github-skills:third_party:amelnagdy/delegate-skills:copilot-delegate": {
+      "page_id": "4332e441-b0e5-8144-8f5a-fab169a89a23",
+      "fingerprint": "675ddc255727496355221c27e4c2185d41e8d29e83b4c664d442a7741dc4ba49",
+      "files_hash": "057d7a0a1c82289c3c0eb73d4cb53ecf9d2cb5f40fe91b0f1ef2178bcd91a58e",
+      "notion_last_edited_time": "2026-12-11T23:48:00.000Z",
+      "repository_path": "third_party/amelnagdy/delegate-skills/copilot-delegate/SKILL.md"
+    },
+    "github-skills:third_party:amelnagdy/delegate-skills:cursor-delegate": {
+      "page_id": "4332e441-b0e5-811c-8712-d8826f49b8cc",
+      "fingerprint": "bb495913d4bbba4890abb20f09e7d05a66c553bf2354516d71db64588cd572db",
+      "files_hash": "832392db394d33de2d3eda368ea2908dfa47bb3b94ac38ecb7426b6fd1205774",
+      "notion_last_edited_time": "2026-12-11T23:48:00.000Z",
+      "repository_path": "third_party/amelnagdy/delegate-skills/cursor-delegate/SKILL.md"
+    },
+    "github-skills:third_party:amelnagdy/delegate-skills:delegate-setup": {
+      "page_id": "4332e441-b0e5-8123-a4bc-c1dd03a2e10d",
+      "fingerprint": "fbadb85abc3149c533ed0de2153a750a711caec215a135876315cd4d0764dacd",
+      "files_hash": "2a9f32c10a32d6afef4ee4fd4b6bd7adf9a8e02a5f69cddac2582598633e8cc6",
+      "notion_last_edited_time": "2026-12-11T23:48:00.000Z",
+      "repository_path": "third_party/amelnagdy/delegate-skills/delegate-setup/SKILL.md"
+    },
+    "github-skills:third_party:amelnagdy/delegate-skills:devin-delegate": {
+      "page_id": "4332e441-b0e5-81ae-bb4e-e2502e436eb6",
+      "fingerprint": "8f8f3686f8fb171f9b2993743ff197a70341bd5aed06ce5bcca3a6f60f808f32",
+      "files_hash": "45342fe9d8db5c29aaa5f4ce57792e98ed356e4dfe955ad722ac34710b577e12",
+      "notion_last_edited_time": "2026-12-11T23:48:00.000Z",
+      "repository_path": "third_party/amelnagdy/delegate-skills/devin-delegate/SKILL.md"
+    },
+    "github-skills:third_party:amelnagdy/delegate-skills:grok-delegate": {
+      "page_id": "4332e441-b0e5-81f7-be70-c2ac1cd1d64b",
+      "fingerprint": "4bc8bf107d1c2eeb0c9f79e99d23ffad9a2956d1bfbd9f7f930ee5a773e4aef8",
+      "files_hash": "4f21c687c3c397ab8148571ce9d734d16dff57d11e88f8d11d55b8c39185bc42",
+      "notion_last_edited_time": "2026-12-11T23:48:00.000Z",
+      "repository_path": "third_party/amelnagdy/delegate-skills/grok-delegate/SKILL.md"
+    },
+    "github-skills:third_party:amelnagdy/delegate-skills:kimi-delegate": {
+      "page_id": "4332e441-b0e5-8134-bd8f-d2ed4d8ae1b2",
+      "fingerprint": "fde16acfbc8d49ed4a5cbc3e805c5774b45f1a0cce956cfbbb93b37166fbe0a9",
+      "files_hash": "5c29470a479e3b263e9f52367e1a773dcc2f9a871e24a2db8b5125710531eaed",
+      "notion_last_edited_time": "2026-12-11T23:48:00.000Z",
+      "repository_path": "third_party/amelnagdy/delegate-skills/kimi-delegate/SKILL.md"
+    },
+    "github-skills:third_party:amelnagdy/delegate-skills:mcode-delegate": {
+      "page_id": "4332e441-b0e5-81db-bcac-d1b18494949a",
+      "fingerprint": "90c625a88b38e1ffb152d0f5e2838189aabf21aa4594a85b7004ed42df0fd5a4",
+      "files_hash": "5b043d06d8effa03689fe1b87a89dfcdc2fcd596ed0864f24411ac9357fbad93",
+      "notion_last_edited_time": "2026-12-11T23:48:00.000Z",
+      "repository_path": "third_party/amelnagdy/delegate-skills/mcode-delegate/SKILL.md"
+    },
+    "github-skills:third_party:amelnagdy/delegate-skills:muse-delegate": {
+      "page_id": "4332e441-b0e5-8101-a868-f5c3727bcd93",
+      "fingerprint": "0823133b7c8629600f818d4a6cc4ed5a8f9e514c7fe835c5297467f9f2c9550c",
+      "files_hash": "df90a878deb7743a081d8cadf59dfd9e052577dedd50161b540029d37fbb437f",
+      "notion_last_edited_time": "2026-12-11T23:48:00.000Z",
+      "repository_path": "third_party/amelnagdy/delegate-skills/muse-delegate/SKILL.md"
+    },
+    "github-skills:third_party:amelnagdy/delegate-skills:omp-delegate": {
+      "page_id": "4332e441-b0e5-81ee-a292-d15e42fabf8d",
+      "fingerprint": "938dd8013588424d47b6a1db5ea73022f9a15fb237f8fa547cdc27461d0de184",
+      "files_hash": "5b101878f9c2d80090a18c62a9aa4f241251e0fd91fba823ce6b302fdb636667",
+      "notion_last_edited_time": "2026-12-11T23:48:00.000Z",
+      "repository_path": "third_party/amelnagdy/delegate-skills/omp-delegate/SKILL.md"
+    },
+    "github-skills:third_party:amelnagdy/delegate-skills:opencode-delegate": {
+      "page_id": "4332e441-b0e5-81c1-b4af-c864586f3ef6",
+      "fingerprint": "40ff5c8038b9fb4d1f81d08fea6e2b9f615d4df845e951dd9b29a5112786cf66",
+      "files_hash": "cfc88a11b679522e2df93b16b269a0564d5f22678b539b65e513dedbf12d6a54",
+      "notion_last_edited_time": "2026-12-11T23:48:00.000Z",
+      "repository_path": "third_party/amelnagdy/delegate-skills/opencode-delegate/SKILL.md"
+    },
+    "github-skills:third_party:amelnagdy/delegate-skills:pi-delegate": {
+      "page_id": "4332e441-b0e5-816c-ab9c-e348075d5a69",
+      "fingerprint": "7fcad721ff7f1e2114f1d842bc7aa208afbfb7aac35d55d3537fc064ead9bc8f",
+      "files_hash": "cde38ecaabed86990e1cf57abb69f40f2759f4a43faa40cb58c0ef40279c85af",
+      "notion_last_edited_time": "2026-12-11T23:48:00.000Z",
+      "repository_path": "third_party/amelnagdy/delegate-skills/pi-delegate/SKILL.md"
+    },
+    "github-skills:third_party:amelnagdy/delegate-skills:qoder-delegate": {
+      "page_id": "4332e441-b0e5-81ad-a453-f452496577d5",
+      "fingerprint": "443870fc4b9d00bdbacc4e222a90bda49732b7ec0a1fa128ed35d5f65c1eff63",
+      "files_hash": "7f076962477b45ddb1c72b43cdec7ac9b31e7bbac8d80370da2cf53e17b8380c",
+      "notion_last_edited_time": "2026-12-11T23:48:00.000Z",
+      "repository_path": "third_party/amelnagdy/delegate-skills/qoder-delegate/SKILL.md"
+    },
+    "github-skills:third_party:amelnagdy/delegate-skills:trae-delegate": {
+      "page_id": "4332e441-b0e5-81d7-a214-d0869ddf65b2",
+      "fingerprint": "1a19324d974b09cbd3afae559fca40d24247a3adbcf1bd5c1a873fb8c8ddae96",
+      "files_hash": "8d04f02b9b368f9e8bd068291bb56b64d48f2b5f1183adeb982cb0ae837aa3f2",
+      "notion_last_edited_time": "2026-12-11T23:48:00.000Z",
+      "repository_path": "third_party/amelnagdy/delegate-skills/trae-delegate/SKILL.md"
+    },
+    "github-skills:third_party:amelnagdy/delegate-skills:vibe-delegate": {
+      "page_id": "4332e441-b0e5-8172-af92-f7ab5f6a91ab",
+      "fingerprint": "6a9f2a210d2c4b8342121eaf321e983f5ea05b9a6cd0ba91a8c7a9ccb4c6c177",
+      "files_hash": "e040eefc37e7bfb0edd79e4343f3e222c8216c082213595218af56cdb8fbbeae",
+      "notion_last_edited_time": "2026-12-11T23:48:00.000Z",
+      "repository_path": "third_party/amelnagdy/delegate-skills/vibe-delegate/SKILL.md"
+    },
+    "github-skills:third_party:amelnagdy/delegate-skills:warp-delegate": {
+      "page_id": "4332e441-b0e5-811c-b758-f18cee37a1e8",
+      "fingerprint": "b7ec1e7dce4e2639d0fd8d6a1799235a3e9762572a355c85b4a0d4c2aa3ea2d3",
+      "files_hash": "72971eef33321cfb507d87da8c04bbc9809f3832e4f7fba9f5ee70ebd685cda5",
+      "notion_last_edited_time": "2026-12-11T23:48:00.000Z",
+      "repository_path": "third_party/amelnagdy/delegate-skills/warp-delegate/SKILL.md"
+    },
+    "github-skills:third_party:amelnagdy/delegate-skills:zcode-delegate": {
+      "page_id": "4332e441-b0e5-8189-b55d-e1e90da11ca7",
+      "fingerprint": "8bc0198e8a4763a3ed359b1c94290d41b97d6fae420a733376f9d3b912027308",
+      "files_hash": "3a260fd2be7d6c10747b1c185838a5e8e6a366414136c39e68cb4036c5a51277",
+      "notion_last_edited_time": "2026-12-11T23:48:00.000Z",
+      "repository_path": "third_party/amelnagdy/delegate-skills/zcode-delegate/SKILL.md"
+    },
+    "github-skills:third_party:emilkowalski/skills:animate": {
+      "page_id": "4332e441-b0e5-818c-b099-c8cfd903beea",
+      "fingerprint": "e21b9e9c34a48cb095a656d66d5722fbc2b079a93d938cc7a3475b87d2ea8cc5",
+      "files_hash": "a335e50d9c3bc85b6fe04e8ddb43e9456627a63d1b50c82042b89003ed4531cd",
+      "notion_last_edited_time": "2026-12-11T23:48:00.000Z",
+      "repository_path": "third_party/emilkowalski/skills/animate/SKILL.md"
+    },
+    "github-skills:third_party:emilkowalski/skills:animate-expo": {
+      "page_id": "4332e441-b0e5-81ae-ba8c-f7203c9a6991",
+      "fingerprint": "16ed0f01ef83cb134ea6e6d257b3f737072587ecb8829a876052fef60378968a",
+      "files_hash": "041caa67dd7f477c2752df07aa741145da38ee4a2647a4100cd26c485762abec",
+      "notion_last_edited_time": "2026-12-11T23:48:00.000Z",
+      "repository_path": "third_party/emilkowalski/skills/animate-expo/SKILL.md"
+    },
+    "github-skills:third_party:emilkowalski/skills:animation-performance": {
+      "page_id": "4332e441-b0e5-81b1-810a-c31128fbe2ed",
+      "fingerprint": "8cbcbde527b6ef8f51a2f789f244f5b077e16b54a52ca8f14924c79664e4ebcc",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:54:00.000Z",
-      "repository_path": "third_party/vercel-labs/ui-agent-skills/ui-sdk-expert-review/SKILL.md"
+      "notion_last_edited_time": "2026-12-11T23:49:00.000Z",
+      "repository_path": "third_party/emilkowalski/skills/animation-performance/SKILL.md"
     },
-    "github-skills:third_party:vercel-labs/ui-agent-skills:ui-sdk-unslop": {
-      "page_id": "4172e441-b0e5-819e-bed1-d808839e8f97",
-      "fingerprint": "d047730801029e34654ec82908e67598344858b4a56519dc9a2e77650668f58d",
+    "github-skills:third_party:emilkowalski/skills:animation-vocabulary": {
+      "page_id": "4332e441-b0e5-8157-945c-c262e3f9890e",
+      "fingerprint": "ede106085cae9fefe6dee701da4ac987946f64c31bfcfcb35c8fafff68837271",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:54:00.000Z",
-      "repository_path": "third_party/vercel-labs/ui-agent-skills/ui-sdk-unslop/SKILL.md"
+      "notion_last_edited_time": "2026-12-11T23:49:00.000Z",
+      "repository_path": "third_party/emilkowalski/skills/animation-vocabulary/SKILL.md"
     },
-    "github-skills:third_party:vercel-labs/ui-agent-skills:ui-sdk-write-code": {
-      "page_id": "4172e441-b0e5-8143-8665-d71bf53e0180",
-      "fingerprint": "798712f2ae7157637faffead668d832fd8c5668a7d75b0c862693ea7826f504a",
+    "github-skills:third_party:emilkowalski/skills:apple-design": {
+      "page_id": "4332e441-b0e5-816e-a14d-f181cddf2b19",
+      "fingerprint": "46b7cc7254ff132c873a6bd44a4fb45a6b4ea04eb61b7aa82735888e74cbd0c4",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:54:00.000Z",
-      "repository_path": "third_party/vercel-labs/ui-agent-skills/ui-sdk-write-code/SKILL.md"
+      "notion_last_edited_time": "2026-12-11T23:49:00.000Z",
+      "repository_path": "third_party/emilkowalski/skills/apple-design/SKILL.md"
     },
-    "github-skills:third_party:vercel-labs/ui-agent-skills:ui-sdk-write-docs": {
-      "page_id": "4172e441-b0e5-81c9-9c9b-ef7fd4542ed0",
-      "fingerprint": "2bee833c5ffd31a22c8dc107e17a16079ebb37c0567d5dbe8077ea16f6a2c83f",
+    "github-skills:third_party:emilkowalski/skills:ask-emil": {
+      "page_id": "4332e441-b0e5-8105-a1e5-f7a35de6f205",
+      "fingerprint": "07735cc9cbd92bff49cec3894e1a4dd31c8fedc661ef4142c5be221af45c90b4",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:54:00.000Z",
-      "repository_path": "third_party/vercel-labs/ui-agent-skills/ui-sdk-write-docs/SKILL.md"
+      "notion_last_edited_time": "2026-12-11T23:49:00.000Z",
+      "repository_path": "third_party/emilkowalski/skills/ask-emil/SKILL.md"
     },
-    "github-skills:third_party:vercel-labs/ui-sdk:ui-sdk": {
-      "page_id": "4172e441-b0e5-813c-a7e0-e13d0c1c60b3",
-      "fingerprint": "36683857a216290fe42c08512177cb9a7d7e8d8950f3eb7473baee487e6b1b59",
-      "files_hash": "6f1b0fce454fc2c80339df8b20fe6ded7337fea7ec6f4646a72d0dd10e19eec0",
-      "notion_last_edited_time": "2026-11-13T09:54:00.000Z",
-      "repository_path": "third_party/vercel-labs/ui-sdk/ui-sdk/SKILL.md"
+    "github-skills:third_party:emilkowalski/skills:ask-sonner": {
+      "page_id": "4332e441-b0e5-81e0-92ba-eae2325d8607",
+      "fingerprint": "4c8ac7a3f9ed450fe7ae0d5ea8d249b088bc85dbf6e3ad89fc8d0e57b584a675",
+      "files_hash": "ec73c4b2c5f9100794708fbb00f22bf6cb7603574195167a7cfb3f6b27671aaf",
+      "notion_last_edited_time": "2026-12-11T23:49:00.000Z",
+      "repository_path": "third_party/emilkowalski/skills/ask-sonner/SKILL.md"
     },
-    "github-skills:third_party:addyosmani/agent-skills:api-and-interface-design": {
-      "page_id": "4172e441-b0e5-81e4-975f-d1192226a12a",
-      "fingerprint": "fd08a6585b71227558e182475f4968cfcc6be91c5838b23f2fde312e3f58a8ba",
+    "github-skills:third_party:emilkowalski/skills:break-ui": {
+      "page_id": "4332e441-b0e5-819c-adeb-cb8a1a6a4f4b",
+      "fingerprint": "96608a33c1565b32eb194ccb19d8ae9b6fd3564fd4dd8f02d6c3acd76402d705",
+      "files_hash": "97425c0491a61b7f28454797b087c479841a1fc88484448e0c13444be74ed270",
+      "notion_last_edited_time": "2026-12-11T23:49:00.000Z",
+      "repository_path": "third_party/emilkowalski/skills/break-ui/SKILL.md"
+    },
+    "github-skills:third_party:emilkowalski/skills:choreograph": {
+      "page_id": "4332e441-b0e5-8130-a5b5-c7140f273593",
+      "fingerprint": "3469dfebe862f69aff8144729cb51701fa04b906b363ca94381bdc031abd13aa",
+      "files_hash": "0d6de50a0e7f7f17bf3edaa8be20f7cabac0f505995e34a24e789300a9fef837",
+      "notion_last_edited_time": "2026-12-11T23:49:00.000Z",
+      "repository_path": "third_party/emilkowalski/skills/choreograph/SKILL.md"
+    },
+    "github-skills:third_party:emilkowalski/skills:emil-design-eng": {
+      "page_id": "4332e441-b0e5-819c-9b60-ed946cff85ce",
+      "fingerprint": "d6f1722d6c991ceb6f01b1493ee6ad3270f14702afc8782c28c32ddd73a89c48",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:54:00.000Z",
-      "repository_path": "third_party/addyosmani/agent-skills/api-and-interface-design/SKILL.md"
+      "notion_last_edited_time": "2026-12-11T23:49:00.000Z",
+      "repository_path": "third_party/emilkowalski/skills/emil-design-eng/SKILL.md"
     },
-    "github-skills:third_party:addyosmani/agent-skills:browser-testing-with-devtools": {
-      "page_id": "4172e441-b0e5-816e-98c4-cc62e6761a85",
-      "fingerprint": "18986a4a6d2b0222f9a751d6adeb23fa09c7ee9b2e28f7dbc19e8150a2d05d26",
+    "github-skills:third_party:emilkowalski/skills:find-animation-opportunities": {
+      "page_id": "4332e441-b0e5-8181-b21b-fdf2aca4a745",
+      "fingerprint": "2688c937faf89745d3dc9565350535d13dbc0eb8c559df4a235ebc855ead20ae",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:54:00.000Z",
-      "repository_path": "third_party/addyosmani/agent-skills/browser-testing-with-devtools/SKILL.md"
+      "notion_last_edited_time": "2026-12-11T23:49:00.000Z",
+      "repository_path": "third_party/emilkowalski/skills/find-animation-opportunities/SKILL.md"
     },
-    "github-skills:third_party:addyosmani/agent-skills:ci-cd-and-automation": {
-      "page_id": "4172e441-b0e5-8184-9b58-ca1ac2338adc",
-      "fingerprint": "29afc1ed3ea493395eecc575eb704c733f369f96273392294af31cd6e66361c6",
+    "github-skills:third_party:emilkowalski/skills:fix-layout-shift": {
+      "page_id": "4332e441-b0e5-81a2-ba6d-ddf750701dbf",
+      "fingerprint": "977249867294eaa8da6b9001aba3c621d978b9867e528887eb5b9060058813f9",
+      "files_hash": "4bafd8d6d16deea0e0ea95faefa973a20a555183c4a2282101033035a28be48d",
+      "notion_last_edited_time": "2026-12-11T23:49:00.000Z",
+      "repository_path": "third_party/emilkowalski/skills/fix-layout-shift/SKILL.md"
+    },
+    "github-skills:third_party:emilkowalski/skills:gestures": {
+      "page_id": "4332e441-b0e5-811d-bc2d-e3b073f4bb3b",
+      "fingerprint": "66e506a4ca0b73ab20f845a8bdfaee2b17269fb7d766171fbab936fd521b37c4",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:54:00.000Z",
-      "repository_path": "third_party/addyosmani/agent-skills/ci-cd-and-automation/SKILL.md"
+      "notion_last_edited_time": "2026-12-11T23:49:00.000Z",
+      "repository_path": "third_party/emilkowalski/skills/gestures/SKILL.md"
     },
-    "github-skills:third_party:addyosmani/agent-skills:code-review-and-quality": {
-      "page_id": "4172e441-b0e5-8195-85ac-f761c73462a6",
-      "fingerprint": "98410fef14c974b490631b7f20b6108e3b67a2806f86fb8e9f4d60ee5221e2b2",
+    "github-skills:third_party:emilkowalski/skills:improve-animations": {
+      "page_id": "4332e441-b0e5-817b-91ee-fffa2e9ab504",
+      "fingerprint": "7fc6e10e3f31fb0bbcb17f98807a3ec82a88711065cd7ede8ca8881176f4a8b0",
+      "files_hash": "d9ac67f97b99c4855ba76eee475dae4cb537becb607486ee4852cd4ae24a9298",
+      "notion_last_edited_time": "2026-12-11T23:49:00.000Z",
+      "repository_path": "third_party/emilkowalski/skills/improve-animations/SKILL.md"
+    },
+    "github-skills:third_party:emilkowalski/skills:interrupt-ui": {
+      "page_id": "4332e441-b0e5-8174-a445-d3017d8a8e8e",
+      "fingerprint": "05ebd141c1b054a354a9682637e2ed1c6a28f2f0552c78a0c7f037a74f02f614",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:54:00.000Z",
-      "repository_path": "third_party/addyosmani/agent-skills/code-review-and-quality/SKILL.md"
+      "notion_last_edited_time": "2026-12-11T23:49:00.000Z",
+      "repository_path": "third_party/emilkowalski/skills/interrupt-ui/SKILL.md"
     },
-    "github-skills:third_party:addyosmani/agent-skills:code-simplification": {
-      "page_id": "4172e441-b0e5-817e-b0db-e3c0005a16b7",
-      "fingerprint": "3e92b8085230668ceb031b264bdf40fd89f4a78c83ec49d5a62b356ef301e206",
+    "github-skills:third_party:emilkowalski/skills:learn-taste": {
+      "page_id": "4332e441-b0e5-81bd-9a57-fa4823940d32",
+      "fingerprint": "39d00666bc35f93cdf58be1ffa41aaa1766fafabb0b619c9d4619aabaf4eb7d1",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:54:00.000Z",
-      "repository_path": "third_party/addyosmani/agent-skills/code-simplification/SKILL.md"
+      "notion_last_edited_time": "2026-12-11T23:49:00.000Z",
+      "repository_path": "third_party/emilkowalski/skills/learn-taste/SKILL.md"
     },
-    "github-skills:third_party:addyosmani/agent-skills:constraint-driven-development": {
-      "page_id": "4172e441-b0e5-81a6-ae53-f0e962464376",
-      "fingerprint": "954cfff91dd072fb4e6b9b16a504cad43bb0545891662681a7f194bd3ef00e2d",
-      "files_hash": "48c8160a23a5a73071545c84ed57d9ba3a89a6d0106d19293306c19f3cd002e1",
-      "notion_last_edited_time": "2026-11-13T09:54:00.000Z",
-      "repository_path": "third_party/addyosmani/agent-skills/constraint-driven-development/SKILL.md"
-    },
-    "github-skills:third_party:addyosmani/agent-skills:context-engineering": {
-      "page_id": "4172e441-b0e5-813f-8538-ef1218df74a6",
-      "fingerprint": "1870c6387b9d1ad2a7c3805e2fb69194f1ee4f8aac3bd777b4596589f7d524d8",
+    "github-skills:third_party:emilkowalski/skills:mobile-native": {
+      "page_id": "4332e441-b0e5-818a-8d68-c9c0a2135976",
+      "fingerprint": "5bc0e0eee7c34d45cedb70f2d5e45e71092fd9af6448bab80100fd95dd5c7a83",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:55:00.000Z",
-      "repository_path": "third_party/addyosmani/agent-skills/context-engineering/SKILL.md"
+      "notion_last_edited_time": "2026-12-11T23:49:00.000Z",
+      "repository_path": "third_party/emilkowalski/skills/mobile-native/SKILL.md"
     },
-    "github-skills:third_party:addyosmani/agent-skills:debugging-and-error-recovery": {
-      "page_id": "4172e441-b0e5-81e5-b7c1-f51b56488f6f",
-      "fingerprint": "f8d6308ddd833f47276d289e88c48698aeb4390d218ee3db6454d2e349fdcf96",
+    "github-skills:third_party:emilkowalski/skills:pick-ui-library": {
+      "page_id": "4332e441-b0e5-81c0-8fb6-fdf7b6b3fc61",
+      "fingerprint": "21d6ee0d6551bd049e6ebb2316e363cd292626d198a7ebf08ec17f718ea6f28b",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:55:00.000Z",
-      "repository_path": "third_party/addyosmani/agent-skills/debugging-and-error-recovery/SKILL.md"
+      "notion_last_edited_time": "2026-12-11T23:49:00.000Z",
+      "repository_path": "third_party/emilkowalski/skills/pick-ui-library/SKILL.md"
     },
-    "github-skills:third_party:addyosmani/agent-skills:deprecation-and-migration": {
-      "page_id": "4172e441-b0e5-8140-8ba5-f4f17d944a67",
-      "fingerprint": "58bfe365b4e007108afccc08a6001a134926342ddbb40c6b8321b342a873ded3",
+    "github-skills:third_party:emilkowalski/skills:prototype": {
+      "page_id": "4332e441-b0e5-81c5-98b9-d1685d350af0",
+      "fingerprint": "089ecc941860567e3611731f8aff4ce686b59bd0d9270b09e812446a3fef2dd3",
+      "files_hash": "d134907c238f0b3bcee11551d5a970c4093dad2e5b54c63349a7fe953d7c93cc",
+      "notion_last_edited_time": "2026-12-11T23:49:00.000Z",
+      "repository_path": "third_party/emilkowalski/skills/prototype/SKILL.md"
+    },
+    "github-skills:third_party:emilkowalski/skills:remove-animations": {
+      "page_id": "4332e441-b0e5-819a-8409-c940c00733b2",
+      "fingerprint": "c1d989b3af808b69b282274a9b6bafa8f4742d909d3ac925694a4af20e21c00d",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:55:00.000Z",
-      "repository_path": "third_party/addyosmani/agent-skills/deprecation-and-migration/SKILL.md"
+      "notion_last_edited_time": "2026-12-11T23:49:00.000Z",
+      "repository_path": "third_party/emilkowalski/skills/remove-animations/SKILL.md"
     },
-    "github-skills:third_party:addyosmani/agent-skills:documentation-and-adrs": {
-      "page_id": "4172e441-b0e5-8114-a72b-e9a8446e8431",
-      "fingerprint": "69c36826b9ba6a3ff67253f32ef86ec99f3361d045e8442b156f74fe0896c705",
+    "github-skills:third_party:emilkowalski/skills:review-animations": {
+      "page_id": "4332e441-b0e5-812e-a6c2-f7e1c7fde00e",
+      "fingerprint": "30112625def4f360c16723b57cf9525cf703edca3823430ab3d8cf0be2aca774",
+      "files_hash": "914283d1966e85fedf4ba929acdfe73a55943f18c84de1bfcbc11ab83862c0ee",
+      "notion_last_edited_time": "2026-12-11T23:49:00.000Z",
+      "repository_path": "third_party/emilkowalski/skills/review-animations/SKILL.md"
+    },
+    "github-skills:third_party:emilkowalski/skills:write-swift": {
+      "page_id": "4332e441-b0e5-8122-895a-d6b743e494b6",
+      "fingerprint": "adc7e62c20116564d9efe23a5c523b19f881e91921d51e077051fec9ccbc895b",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:55:00.000Z",
-      "repository_path": "third_party/addyosmani/agent-skills/documentation-and-adrs/SKILL.md"
-    },
-    "github-skills:third_party:addyosmani/agent-skills:doubt-driven-development": {
-      "page_id": "4172e441-b0e5-81dd-b47a-eeec9a98b6ed",
-      "fingerprint": "82222b815c63fba2f75fb383647b9741572bb04ddda1ab42e0020960bd83438a",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:55:00.000Z",
-      "repository_path": "third_party/addyosmani/agent-skills/doubt-driven-development/SKILL.md"
-    },
-    "github-skills:third_party:addyosmani/agent-skills:frontend-ui-engineering": {
-      "page_id": "4172e441-b0e5-815d-820a-c69dff9a23fd",
-      "fingerprint": "0cc59ae66989054bfde26b270193c6cb58f40bb986519c11d5d4d9866290d1d1",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:55:00.000Z",
-      "repository_path": "third_party/addyosmani/agent-skills/frontend-ui-engineering/SKILL.md"
-    },
-    "github-skills:third_party:addyosmani/agent-skills:git-workflow-and-versioning": {
-      "page_id": "4172e441-b0e5-812f-b216-c3345fe0c0d3",
-      "fingerprint": "c439215a26f747ff6b6f7a7dc45ccee85286bd2be06a5f74c05ec506bef69aba",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:55:00.000Z",
-      "repository_path": "third_party/addyosmani/agent-skills/git-workflow-and-versioning/SKILL.md"
-    },
-    "github-skills:third_party:addyosmani/agent-skills:idea-refine": {
-      "page_id": "4172e441-b0e5-8188-8d5b-e4f29f49cc96",
-      "fingerprint": "2dc9457c736d950e726817176908d9c1aa062fd506c5985be3bc9461efe8ed8f",
-      "files_hash": "fb7c58b5bd58aca80846e576abe7cfb8ec943fb92f80df6415c9d240574ce5c8",
-      "notion_last_edited_time": "2026-11-13T09:55:00.000Z",
-      "repository_path": "third_party/addyosmani/agent-skills/idea-refine/SKILL.md"
-    },
-    "github-skills:third_party:addyosmani/agent-skills:incremental-implementation": {
-      "page_id": "4172e441-b0e5-812e-bf01-e014d3ba9951",
-      "fingerprint": "d3abed4f8c44f64cd0721dbc71993944d2c7b011d93a3fc5bf700f94b47ee31a",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:55:00.000Z",
-      "repository_path": "third_party/addyosmani/agent-skills/incremental-implementation/SKILL.md"
-    },
-    "github-skills:third_party:addyosmani/agent-skills:interview-me": {
-      "page_id": "4172e441-b0e5-8104-904e-d00a55d193dd",
-      "fingerprint": "ea9dfbc7de2c9140ba2f1e9926378e918259668b5fc0eb391db66a7f1eeb5273",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:55:00.000Z",
-      "repository_path": "third_party/addyosmani/agent-skills/interview-me/SKILL.md"
-    },
-    "github-skills:third_party:addyosmani/agent-skills:observability-and-instrumentation": {
-      "page_id": "4172e441-b0e5-8134-a818-df071eb4db59",
-      "fingerprint": "9c5833bec90e8432a8e67287f0e606ca97efb512e3bc03360a9c8861c7017094",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:55:00.000Z",
-      "repository_path": "third_party/addyosmani/agent-skills/observability-and-instrumentation/SKILL.md"
-    },
-    "github-skills:third_party:addyosmani/agent-skills:performance-optimization": {
-      "page_id": "4172e441-b0e5-818b-81e5-ee05375426c3",
-      "fingerprint": "7389c1359f2d68e730d31ea39d40021dde330d10aeade268466b883b0672fb8d",
-      "files_hash": "cff1e890885a2abef2c43ca75e6d154f37baf80bcb0cf69b39135e3687a50144",
-      "notion_last_edited_time": "2026-11-13T09:55:00.000Z",
-      "repository_path": "third_party/addyosmani/agent-skills/performance-optimization/SKILL.md"
-    },
-    "github-skills:third_party:addyosmani/agent-skills:planning-and-task-breakdown": {
-      "page_id": "4172e441-b0e5-817e-a524-d1fd3b5fca17",
-      "fingerprint": "29de2a3b3d86d072da033a0f92238f4b8405bb6d5f0767632432c16c8af7cb7b",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:55:00.000Z",
-      "repository_path": "third_party/addyosmani/agent-skills/planning-and-task-breakdown/SKILL.md"
-    },
-    "github-skills:third_party:addyosmani/agent-skills:security-and-hardening": {
-      "page_id": "4172e441-b0e5-8127-b2c8-fbd55ca3fab6",
-      "fingerprint": "e59d0a8ae8093002b1eb892eaf49da9fefee4755dfd7960a428b9e47364fa1cb",
-      "files_hash": "3c90bdfd7aac217bcd951ecd203fd0597c319a74d8c8e79130068179a92cc970",
-      "notion_last_edited_time": "2026-11-13T09:55:00.000Z",
-      "repository_path": "third_party/addyosmani/agent-skills/security-and-hardening/SKILL.md"
-    },
-    "github-skills:third_party:addyosmani/agent-skills:shipping-and-launch": {
-      "page_id": "4172e441-b0e5-81be-8b65-c4a9eb044bea",
-      "fingerprint": "11bc53baffda0c7b4401a3b2cddf626b2447ada7fbf248988e9a560dd0838384",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:55:00.000Z",
-      "repository_path": "third_party/addyosmani/agent-skills/shipping-and-launch/SKILL.md"
-    },
-    "github-skills:third_party:addyosmani/agent-skills:source-driven-development": {
-      "page_id": "4172e441-b0e5-810d-8616-d28e7bc671de",
-      "fingerprint": "b4a2754d3aae73bf8a50f78f61ae1aa89e70185121953a0be4a9763f74780daa",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:55:00.000Z",
-      "repository_path": "third_party/addyosmani/agent-skills/source-driven-development/SKILL.md"
-    },
-    "github-skills:third_party:addyosmani/agent-skills:spec-driven-development": {
-      "page_id": "4172e441-b0e5-814d-84c7-f716fa9548f8",
-      "fingerprint": "55e9510cc9476848a32ebbd7cc535b65684e3af9d21ab636da4fdf73cd0516c5",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:55:00.000Z",
-      "repository_path": "third_party/addyosmani/agent-skills/spec-driven-development/SKILL.md"
-    },
-    "github-skills:third_party:addyosmani/agent-skills:test-driven-development": {
-      "page_id": "4172e441-b0e5-81a3-9163-d854ab9af9f7",
-      "fingerprint": "ade4f922cfe4d78d1b0b63257844fa0774d3298e7b4d43b41524f5a53113c24e",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:55:00.000Z",
-      "repository_path": "third_party/addyosmani/agent-skills/test-driven-development/SKILL.md"
-    },
-    "github-skills:third_party:addyosmani/agent-skills:using-agent-skills": {
-      "page_id": "4172e441-b0e5-8177-bec4-c556c0060421",
-      "fingerprint": "38c9aeb0e649a7b215a51e654126b8cec2b59cc65d84175ed65f190cf411a539",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-13T09:56:00.000Z",
-      "repository_path": "third_party/addyosmani/agent-skills/using-agent-skills/SKILL.md"
+      "notion_last_edited_time": "2026-12-11T23:49:00.000Z",
+      "repository_path": "third_party/emilkowalski/skills/write-swift/SKILL.md"
     }
   },
-  "last_sync_utc": "2026-12-11T23:29:01Z"
+  "last_sync_utc": "2026-12-11T23:51:12Z"
 }
