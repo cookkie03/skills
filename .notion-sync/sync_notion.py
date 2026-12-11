@@ -24,7 +24,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 SYNC_DIR = ROOT / ".notion-sync"
-CONFIG_PATH = SYNC_DIR / "sources.json"
+UPSTREAMS_MANIFEST_PATH = SYNC_DIR / "upstreams-manifest.json"
 MANIFEST_PATH = SYNC_DIR / "manifest.json"
 
 TOKEN = os.environ.get("NOTION_API_TOKEN", "").strip()
@@ -292,7 +292,7 @@ def build_entry(
 
 
 def discover_skills() -> list[dict]:
-    config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+    upstreams = json.loads(UPSTREAMS_MANIFEST_PATH.read_text(encoding="utf-8"))
     entries: list[dict] = []
 
     # Personal skills may live at the root or one level below a category folder.
@@ -320,31 +320,26 @@ def discover_skills() -> list[dict]:
             category,
         ))
 
-    # Third-party snapshots are constrained to explicit configured destinations.
-    for source in config.get("sources", []):
+    # Only snapshots recorded by a complete upstream refresh are mirrored.
+    for source in upstreams.get("sources", []):
         source_root = ROOT / source["destination"]
         if not source_root.exists():
-            fail(f"Configured third-party snapshot is missing: {source['destination']}")
-        excluded_skill_paths = {
-            Path(path).as_posix()
-            for path in source.get("exclude_skill_paths", [])
-        }
+            fail(f"Recorded third-party snapshot is missing: {source['destination']}")
         found = sorted(
             path for path in source_root.rglob("*")
             if path.is_file()
             and not path.is_symlink()
             and path.name.casefold() == "skill.md"
-            and path.relative_to(source_root).as_posix() not in excluded_skill_paths
         )
         if not found:
-            fail(f"No skills found under configured source {source['id']}.")
+            fail(f"No skills found under recorded source {source['id']}.")
         for skill_file in found:
             relative = skill_file.relative_to(source_root)
             category = relative.parts[0].replace("-", " ").title() if len(relative.parts) > 1 else "Third Party"
             entries.append(build_entry(
                 skill_file,
                 source["id"],
-                source["label"],
+                source.get("label", source["id"].removeprefix("third_party:")),
                 category,
             ))
 

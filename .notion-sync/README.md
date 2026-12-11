@@ -1,11 +1,11 @@
-# GitHub → Notion Skills mirror
+# GitHub to Notion Skills mirror
 
-GitHub is the source of truth. The scheduled workflow refreshes configured third-party snapshots, then mirrors every personal and configured third-party skill into the native Notion Skills database.
+GitHub is the source of truth. The workflow refreshes the third-party skills listed in [`../others.md`](../others.md), then mirrors personal and selected third-party skills into the native Notion Skills database.
 
 ## Behaviour
 
 - Personal skills are discovered in root-level skill folders and in skill folders nested one category level below the repository root.
-- Third-party sources are configured in `sources.json` and copied below their dedicated `third_party/<owner>/<repo>/` directory.
+- Third-party repositories and optional skill selections are configured in `others.md`; snapshots are copied below `third_party/`.
 - Skill body, Name, Description, source, category, repository path, GitHub URL, and supporting files are mirrored.
 - Supporting files are attached as one ZIP in Notion's Files property, preserving relative paths.
 - Folder moves preserve page identity when the skill folder name stays the same.
@@ -14,11 +14,12 @@ GitHub is the source of truth. The scheduled workflow refreshes configured third
 
 ## Configuration
 
-Edit `sources.json` to control the selected paths. The current path inventory and add/remove instructions are in [SOURCES.md](./SOURCES.md).
+Edit `others.md` to control which third-party skills the repository and Notion contain. Each non-empty line uses `owner/repo[/subpath]`, optionally followed by `--skill <name>`. Without `--skill`, every `SKILL.md` under the repository or selected subpath is mirrored.
 
-- `include` selects one skill directory or a category directory containing skill directories.
-- `exclude_skill_paths` omits individual skills, using paths relative to the source's `destination`.
-- Removing a source object removes its managed `third_party/` destination on the next successful refresh and moves its Notion pages to Trash.
+- Example: `vercel-labs/skills/skills --skill find-skills`.
+- A subpath is relative to the upstream repository and may select a skill directory or a directory containing skills.
+- `--skill <name>` matches a skill folder name; without it, all discovered skills in the selected path are mirrored.
+- Removing a line removes its generated `third_party/` mirror on the next successful refresh and moves its managed Notion pages to Trash.
 - Personal skills are discovered automatically in root-level folders and one-level category folders (for example `Wiki/<skill>/SKILL.md`, `Packages/<skill>/SKILL.md`, or `Education Workflow/<skill>/SKILL.md`).
 
 Each upstream uses a dedicated destination directory. That destination is a generated mirror and is replaced on every upstream refresh. Do not edit it manually.
@@ -31,4 +32,4 @@ The database IDs are configured in the workflow file. The Notion integration mus
 
 ## Schedule
 
-The workflow runs hourly and after pushes to `main`. It can also be run manually from the Actions tab.
+The workflow runs hourly, after relevant pushes to `main`, and manually from the Actions tab. If an upstream refresh fails, Notion is synced from the last committed snapshots, but the workflow ends as failed so the incomplete refresh is visible.

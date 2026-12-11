@@ -1,6 +1,8 @@
 name: Skills GitHub to Notion mirror
 
 on:
+  schedule:
+    - cron: "17 * * * *"
   push:
     branches:
       - main
@@ -107,3 +109,9 @@ jobs:
               sleep 2
             done
           fi
+
+      - name: Fail run when upstream refresh failed
+        if: steps.upstream_refresh.outcome == 'failure'
+        run: |
+          echo "Notion was synced from the last committed third-party snapshots, but the upstream refresh failed."
+          exit 1

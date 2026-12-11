@@ -1,23 +1,37 @@
 #!/usr/bin/env python3
-"""Refresh configured third-party skill snapshots without touching other repo paths."""
+"""Refresh third-party skills selected in others.md."""
 from __future__ import annotations
 
 import json
-import re
+import posixpath
 import shutil
 import subprocess
 import tempfile
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from urllib.parse import urlparse
+
+from source_config import load_sources
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CONFIG = ROOT / ".notion-sync" / "sources.json"
 MANIFEST = ROOT / ".notion-sync" / "upstreams-manifest.json"
 
 
-def run(command: list[str], *, cwd: Path | None = None) -> None:
-    subprocess.run(command, check=True, cwd=cwd)
+def run(
+    command: list[str],
+    *,
+    cwd: Path | None = None,
+    input_text: str | None = None,
+    capture_output: bool = False,
+) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        command,
+        check=True,
+        cwd=cwd,
+        input=input_text,
+        text=True,
+        capture_output=capture_output,
+    )
 
 
 def find_skill_file(skill_dir: Path) -> Path | None:
@@ -47,52 +61,7 @@ def copy_skill_tree(source_dir: Path, target_dir: Path) -> None:
             shutil.copy2(item, destination)
 
 
-def extract_locality_skill(checkout: Path, source: dict, stage: Path) -> int:
-    source_file = checkout / source["extractor_file"]
-    if not source_file.is_file():
-        raise RuntimeError(f"{source['id']}: Locality skill generator not found: {source_file}")
-
-    rust = source_file.read_text(encoding="utf-8")
-    skill_match = re.search(
-        r'fn skill_markdown\(mount_path: &str\) -> String\s*\{\s*'
-        r'format!\(\s*r#"(.*?)"#,\s*suggested_agent_prompt\(mount_path\)\s*\)',
-        rust,
-        re.DOTALL,
-    )
-    prompt_match = re.search(
-        r'fn suggested_agent_prompt\(mount_path: &str\) -> String\s*\{\s*'
-        r'format!\(\s*"([^"]*)"\s*\)',
-        rust,
-        re.DOTALL,
-    )
-    if not skill_match or not prompt_match:
-        raise RuntimeError(
-            f"{source['id']}: could not safely extract the generated Locality skill."
-        )
-
-    mount_path = source["mount_path"]
-    prompt = prompt_match.group(1).replace("{mount_path}", mount_path)
-    markdown = skill_match.group(1)
-    markdown = markdown.replace("{{", "__LITERAL_LEFT_BRACE__")
-    markdown = markdown.replace("}}", "__LITERAL_RIGHT_BRACE__")
-    markdown = markdown.replace("{mount_path}", mount_path)
-    if markdown.count("{}") != 1:
-        raise RuntimeError(
-            f"{source['id']}: unexpected Locality template placeholders; refusing stale output."
-        )
-    markdown = markdown.replace("{}", prompt)
-    markdown = markdown.replace("__LITERAL_LEFT_BRACE__", "{")
-    markdown = markdown.replace("__LITERAL_RIGHT_BRACE__", "}")
-
-    skill_dir = stage / source.get("skill_dir", "locality")
-    skill_dir.mkdir(parents=True, exist_ok=True)
-    (skill_dir / "SKILL.md").write_text(markdown.strip() + "\n", encoding="utf-8")
-    print(f"{source['id']}: generated Locality skill from {source['extractor_file']}")
-    return 1
-
-
 def managed_destination(value: str) -> Path:
-    """Resolve a configured mirror path and ensure it stays inside third_party/."""
     base = (ROOT / "third_party").resolve()
     target = (ROOT / value).resolve()
     try:
@@ -106,129 +75,147 @@ def managed_destination(value: str) -> Path:
     return target
 
 
-def prune_excluded_skill_paths(stage: Path, source: dict) -> None:
-    """Remove excluded skill directories from the snapshot before it reaches GitHub."""
-    for raw_path in source.get("exclude_skill_paths", []):
-        relative = Path(raw_path)
-        if relative.is_absolute() or ".." in relative.parts:
-            raise RuntimeError(
-                f"{source['id']}: unsafe exclude_skill_paths entry: {raw_path}"
-            )
-        target = stage / relative
-        if not target.exists():
+def normalize_repo_url(value: str) -> str:
+    parsed = urlparse(value)
+    path = parsed.path.removesuffix(".git").strip("/")
+    return f"{(parsed.hostname or '').casefold()}/{path.casefold()}"
+
+
+def preserve_existing_identity(sources: list[dict], previous: list[dict]) -> None:
+    old_by_repo: dict[str, dict | None] = {}
+    for item in previous:
+        key = normalize_repo_url(item.get("repo", ""))
+        if not key:
             continue
-        if target.is_dir():
-            shutil.rmtree(target)
-        elif target.name.casefold() == "skill.md":
-            # Remove the complete excluded skill directory, not just its entrypoint.
-            shutil.rmtree(target.parent)
-        else:
-            target.unlink()
-        print(f"{source['id']}: excluded {relative.as_posix()}")
+        old_by_repo[key] = item if key not in old_by_repo else None
+
+    for source in sources:
+        old = old_by_repo.get(normalize_repo_url(source["repo"]))
+        if old:
+            source["id"] = old.get("id", source["id"])
+            source["destination"] = old.get("destination", source["destination"])
 
 
-def sync_source(source: dict) -> int:
-    repo_url = source["repo"]
-    branch = source.get("branch", "main")
-    includes = source["include"]
-    path_prefix = Path(source.get("source_path_prefix", "."))
-    destination = ROOT / source["destination"]
-    source_id = source["id"]
+def discover_skill_directories(checkout: Path, source: dict) -> list[PurePosixPath]:
+    result = run(
+        ["git", "-C", str(checkout), "ls-tree", "-r", "--name-only", "HEAD"],
+        capture_output=True,
+    )
+    subpath = source["subpath"].strip("/")
+    skill_dirs = set()
+    for raw_path in result.stdout.splitlines():
+        skill_file = PurePosixPath(raw_path)
+        if skill_file.name.casefold() != "skill.md":
+            continue
+        skill_dir = skill_file.parent
+        directory = skill_dir.as_posix()
+        if subpath and directory != subpath and not directory.startswith(subpath + "/"):
+            continue
+        skill_name = skill_dir.name or source["repository"]
+        if source["skill"] and skill_name.casefold() != source["skill"].casefold():
+            continue
+        skill_dirs.add(skill_dir)
 
+    if not skill_dirs:
+        selection = source["subpath"] or "the repository"
+        if source["skill"]:
+            selection += f" (skill {source['skill']})"
+        raise RuntimeError(f"{source['id']}: no SKILL.md found in {selection}.")
+    return sorted(skill_dirs, key=lambda item: item.as_posix())
+
+
+def mirror_relative_path(
+    skill_dir: PurePosixPath,
+    skill_dirs: list[PurePosixPath],
+    source: dict,
+) -> Path:
+    if source["subpath"]:
+        base = PurePosixPath(source["subpath"])
+    else:
+        common = PurePosixPath(posixpath.commonpath(
+            [item.as_posix() for item in skill_dirs]
+        ))
+        base = common.parent if common in skill_dirs else common
+
+    relative = skill_dir.relative_to(base)
+    if relative == PurePosixPath("."):
+        relative = PurePosixPath(skill_dir.name or source["repository"])
+    return Path(*relative.parts)
+
+
+def sync_source(source: dict) -> tuple[int, str]:
+    destination = managed_destination(source["destination"])
     with tempfile.TemporaryDirectory(prefix="skills-upstream-") as temp:
         checkout = Path(temp) / "checkout"
         stage = Path(temp) / "stage"
-        # Run outside the main repository checkout. actions/checkout stores
-        # its GITHUB_TOKEN as a repository-local Git extraheader; launching
-        # clone from ROOT could accidentally send that credential to unrelated
-        # public upstream repositories.
+        # actions/checkout stores its token as a repository-local Git extraheader.
         run([
-            "git", "clone", "--depth", "1", "--filter=blob:none", "--sparse",
-            "--single-branch", "--branch", branch, repo_url, str(checkout),
+            "git", "clone", "--depth", "1", "--filter=blob:none",
+            "--sparse", "--single-branch", source["repo"], str(checkout),
         ], cwd=Path(temp))
-        run(["git", "-C", str(checkout), "sparse-checkout", "set", *includes])
 
-        if source.get("extractor_type") == "locality_rust":
-            count = extract_locality_skill(checkout, source, stage)
-        else:
-            count = 0
-            for include in includes:
-                include_path = checkout / include
-                if not include_path.exists() or include_path.is_symlink():
-                    continue
+        skill_dirs = discover_skill_directories(checkout, source)
+        sparse_paths = "\n".join(item.as_posix() for item in skill_dirs)
+        run(
+            ["git", "-C", str(checkout), "sparse-checkout", "set", "--stdin"],
+            input_text=sparse_paths,
+        )
 
-                # An include can be a skill directory itself, or a category whose
-                # immediate children are skill directories.
-                if find_skill_file(include_path):
-                    candidates = [include_path]
-                elif include_path.is_dir():
-                    candidates = [
-                        child for child in sorted(include_path.iterdir())
-                        if find_skill_file(child)
-                    ]
-                else:
-                    candidates = []
+        for skill_dir in skill_dirs:
+            source_dir = checkout / Path(*skill_dir.parts)
+            if not find_skill_file(source_dir):
+                raise RuntimeError(
+                    f"{source['id']}: selected skill disappeared during checkout: "
+                    f"{skill_dir.as_posix()}"
+                )
+            target = stage / mirror_relative_path(skill_dir, skill_dirs, source)
+            copy_skill_tree(source_dir, target)
 
-                for skill_dir in candidates:
-                    if skill_dir == checkout:
-                        relative = Path(source.get("root_skill_name") or
-                                        Path(urlparse(repo_url).path).stem)
-                    else:
-                        try:
-                            relative = skill_dir.relative_to(checkout / path_prefix)
-                        except ValueError as exc:
-                            raise RuntimeError(
-                                f"{source_id}: skill path {skill_dir} is outside "
-                                f"source_path_prefix {path_prefix}"
-                            ) from exc
-                    if relative == Path("."):
-                        relative = Path(source.get("root_skill_name") or
-                                        Path(urlparse(repo_url).path).stem)
-                    copy_skill_tree(skill_dir, stage / relative)
-                    count += 1
-
-        prune_excluded_skill_paths(stage, source)
-        staged_skill_files = [
+        skill_files = [
             path for path in stage.rglob("*")
             if path.is_file() and path.name.casefold() == "skill.md"
         ]
-        if count == 0 or not staged_skill_files:
-            raise RuntimeError(
-                f"{source_id}: no SKILL.md files found in configured paths; "
-                "keeping the existing third-party snapshot untouched."
-            )
+        if not skill_files:
+            raise RuntimeError(f"{source['id']}: selected skills produced no SKILL.md files.")
 
-        # Each configured destination is a dedicated upstream mirror. Replacing
-        # only this directory propagates upstream moves/deletions without touching
-        # personal skills or other third-party sources.
         if destination.exists():
             shutil.rmtree(destination)
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copytree(stage, destination)
+        branch = run(
+            ["git", "-C", str(checkout), "branch", "--show-current"],
+            capture_output=True,
+        ).stdout.strip()
 
     print(
-        f"{source_id}: refreshed {count} selected skill(s) into "
-        f"{source['destination']} ({len(staged_skill_files)} SKILL.md file(s), "
-        "including any upstream nested copies)."
+        f"{source['id']}: refreshed {len(skill_files)} skill(s) into "
+        f"{source['destination']}."
     )
-    return count
+    return len(skill_files), branch
 
 
 def main() -> None:
-    config = json.loads(CONFIG.read_text(encoding="utf-8"))
-    sources = config.get("sources", [])
+    sources = load_sources()
+    try:
+        previous_data = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        previous_data = {"sources": []}
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(f"Invalid upstream manifest: {exc}") from exc
+
+    previous = previous_data.get("sources", [])
+    preserve_existing_identity(sources, previous)
     ids = [source["id"] for source in sources]
     destinations = [source["destination"] for source in sources]
     if len(ids) != len(set(ids)):
-        raise RuntimeError("Duplicate upstream source IDs in sources.json.")
+        raise RuntimeError("Duplicate upstream source IDs.")
     if len(destinations) != len(set(destinations)):
-        raise RuntimeError("Duplicate upstream destinations in sources.json.")
+        raise RuntimeError("Duplicate upstream destinations.")
 
     current_destinations = {
         str(managed_destination(source["destination"]))
         for source in sources
     }
-    # Do not allow nested mirrors: removing one must never remove another source.
     ordered_destinations = sorted(current_destinations)
     for index, destination in enumerate(ordered_destinations):
         for other in ordered_destinations[index + 1:]:
@@ -238,22 +225,25 @@ def main() -> None:
                     f"{destination} and {other}"
                 )
 
-    previous = {}
-    if MANIFEST.is_file():
-        previous_data = json.loads(MANIFEST.read_text(encoding="utf-8"))
-        previous = {
-            item["id"]: item["destination"]
-            for item in previous_data.get("sources", [])
-        }
-
-    # Refresh every configured source first. A failure preserves old mirrors and
-    # the previous manifest, so the Notion sync cannot interpret a partial run
-    # as intentional deletion.
+    refreshed_sources = []
     total = 0
     for source in sources:
-        total += sync_source(source)
+        count, branch = sync_source(source)
+        total += count
+        refreshed_sources.append({
+            "id": source["id"],
+            "label": source["label"],
+            "repo": source["repo"],
+            "branch": branch,
+            "subpath": source["subpath"],
+            "skill": source["skill"],
+            "destination": source["destination"],
+        })
 
-    for source_id, old_destination in previous.items():
+    for old_source in previous:
+        old_destination = old_source.get("destination")
+        if not old_destination:
+            continue
         old_path = managed_destination(old_destination)
         old_resolved = str(old_path)
         if old_resolved in current_destinations:
@@ -271,24 +261,16 @@ def main() -> None:
         if old_path.exists():
             shutil.rmtree(old_path)
             print(
-                f"Removed upstream mirror no longer configured: "
-                f"{source_id} -> {old_destination}"
+                f"Removed upstream mirror no longer listed in others.md: "
+                f"{old_destination}"
             )
 
-    manifest = {
-        "version": 1,
-        "sources": [
-            {
-                "id": source["id"],
-                "repo": source["repo"],
-                "branch": source.get("branch", "main"),
-                "destination": source["destination"],
-            }
-            for source in sources
-        ],
-    }
     MANIFEST.write_text(
-        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
+        json.dumps(
+            {"version": 1, "sources": refreshed_sources},
+            indent=2,
+            ensure_ascii=False,
+        ) + "\n",
         encoding="utf-8",
     )
     print(
