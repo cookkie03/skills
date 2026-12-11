@@ -11,7 +11,7 @@ from unittest.mock import patch
 SYNC_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SYNC_DIR))
 
-from source_config import parse_sources, source_sync_ids
+from source_config import parse_sources, source_skill_identities
 import sync_upstreams
 
 
@@ -33,15 +33,14 @@ class ParseSourcesTests(unittest.TestCase):
             parse_sources("https://github.com/owner/repository\n")
 
     def test_disambiguates_duplicate_skill_folder_names_without_changing_unique_ids(self) -> None:
-        ids = source_sync_ids(
-            "third_party:owner/repository",
+        identities = source_skill_identities(
             ["graphify", "skills/graphify", "separate-skill"],
             "repository",
         )
 
-        self.assertEqual(ids["separate-skill"], "github-skills:third_party:owner/repository:separate-skill")
-        self.assertNotEqual(ids["graphify"], ids["skills/graphify"])
-        self.assertTrue(ids["skills/graphify"].endswith(":skills/graphify"))
+        self.assertEqual(identities["separate-skill"], "separate-skill")
+        self.assertNotEqual(identities["graphify"], identities["skills/graphify"])
+        self.assertEqual(identities["skills/graphify"], "skills/graphify")
 
 
 class RefreshSourceTests(unittest.TestCase):

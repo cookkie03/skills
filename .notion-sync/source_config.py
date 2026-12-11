@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import shlex
+from collections import Counter
 from pathlib import Path, PurePosixPath
 
 
@@ -78,8 +79,7 @@ def load_sources() -> list[dict[str, str]]:
     return parse_sources(SOURCES_FILE.read_text(encoding="utf-8"))
 
 
-def source_sync_ids(
-    source_id: str,
+def source_skill_identities(
     skill_directories: list[str],
     root_skill_name: str,
 ) -> dict[str, str]:
@@ -87,11 +87,8 @@ def source_sync_ids(
         PurePosixPath(directory).name or root_skill_name
         for directory in skill_directories
     ]
-    name_counts = {name: names.count(name) for name in set(names)}
+    name_counts = Counter(names)
     return {
-        directory: (
-            f"github-skills:{source_id}:"
-            f"{directory if name_counts[name] > 1 else name}"
-        )
+        directory: directory if name_counts[name] > 1 else name
         for directory, name in zip(skill_directories, names)
     }

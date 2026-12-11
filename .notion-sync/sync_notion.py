@@ -21,7 +21,7 @@ from urllib.parse import quote
 
 import requests
 import yaml
-from source_config import source_sync_ids
+from source_config import source_skill_identities
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,6 +38,8 @@ GITHUB_BRANCH = os.environ.get("GITHUB_REF_NAME", "main")
 API_ROOT = "https://api.notion.com/v1"
 MANAGED_PREFIX = "github-skills:"
 MAX_ARCHIVE_BYTES = 20 * 1024 * 1024
+MAX_UPLOAD_BYTES = 5 * 1024 * 1024 * 1024
+MULTIPART_CHUNK_BYTES = 10 * 1024 * 1024
 EXCLUDED_ROOTS = {
     ".git", ".github", ".notion-sync", ".venv", "node_modules",
     "__pycache__", "third_party", "vendor", "dist", "build",
@@ -117,20 +119,30 @@ def plain_rich_text(properties: dict, name: str) -> str:
 
 
 def file_upload(archive: bytes, filename: str) -> str:
-    if len(archive) > MAX_ARCHIVE_BYTES:
+    if len(archive) > MAX_UPLOAD_BYTES:
         fail(
-            f"{filename} is {len(archive):,} bytes, above Notion's 20 MiB "
-            "single-part upload limit. Reduce or split the supporting files."
+            f"{filename} is {len(archive):,} bytes, above Notion's 5 GiB "
+            "file upload limit."
         )
+
+    multipart = len(archive) > MAX_ARCHIVE_BYTES
+    number_of_parts = (
+        (len(archive) + MULTIPART_CHUNK_BYTES - 1) // MULTIPART_CHUNK_BYTES
+        if multipart
+        else 1
+    )
+    upload_options = {
+        "mode": "multi_part" if multipart else "single_part",
+        "filename": filename,
+        "content_type": "application/zip",
+    }
+    if multipart:
+        upload_options["number_of_parts"] = number_of_parts
 
     created = api(
         "POST",
         "/file_uploads",
-        json={
-            "mode": "single_part",
-            "filename": filename,
-            "content_type": "application/zip",
-        },
+        json=upload_options,
     )
     upload_url = created.get("upload_url")
     upload_id = created.get("id")
@@ -142,25 +154,64 @@ def file_upload(archive: bytes, filename: str) -> str:
         "Notion-Version": NOTION_VERSION,
         "Accept": "application/json",
     }
-    response = requests.post(
-        upload_url,
-        headers=upload_headers,
-        files={"file": (filename, archive, "application/zip")},
-        timeout=180,
-    )
-    if not response.ok:
-        fail(
-            f"Notion file upload failed for {filename} "
-            f"({response.status_code}): {response.text[:2000]}"
+    if multipart:
+        for part_number in range(1, number_of_parts + 1):
+            start = (part_number - 1) * MULTIPART_CHUNK_BYTES
+            end = min(start + MULTIPART_CHUNK_BYTES, len(archive))
+            send_upload_part(
+                upload_url,
+                filename,
+                archive[start:end],
+                part_number,
+                upload_headers,
+            )
+        api("POST", f"/file_uploads/{upload_id}/complete")
+    else:
+        send_upload_part(upload_url, filename, archive, None, upload_headers)
+    return upload_id
+
+
+def send_upload_part(
+    upload_url: str,
+    filename: str,
+    content: bytes,
+    part_number: int | None,
+    headers: dict[str, str],
+) -> None:
+    global _last_request_at
+    data = {"part_number": str(part_number)} if part_number is not None else None
+    for attempt in range(7):
+        delay = 0.34 - (time.monotonic() - _last_request_at)
+        if delay > 0:
+            time.sleep(delay)
+        response = requests.post(
+            upload_url,
+            headers=headers,
+            data=data,
+            files={"file": (filename, content, "application/zip")},
+            timeout=180,
         )
-    try:
-        result = response.json()
+        _last_request_at = time.monotonic()
+        if response.status_code == 429:
+            retry_after = float(response.headers.get("Retry-After", "2"))
+            time.sleep(max(retry_after, 1.0))
+            continue
+        if response.status_code in {500, 502, 503, 504}:
+            time.sleep(min(2 ** attempt, 20))
+            continue
+        if not response.ok:
+            fail(
+                f"Notion file upload failed for {filename} "
+                f"({response.status_code}): {response.text[:2000]}"
+            )
+        try:
+            result = response.json()
+        except ValueError:
+            return
         if result.get("status") == "failed":
             fail(f"Notion rejected file upload {filename}: {result}")
-    except ValueError:
-        # Some upload responses are empty or non-JSON on success.
-        pass
-    return upload_id
+        return
+    fail(f"Notion file upload failed for {filename} after retries.")
 
 
 def parse_skill(skill_file: Path) -> tuple[str, str, str]:
@@ -341,8 +392,7 @@ def discover_skills() -> list[dict]:
             for path in found
         ]
         repository_name = source["id"].rsplit("/", 1)[-1]
-        sync_ids = source_sync_ids(
-            source["id"],
+        sync_identities = source_skill_identities(
             relative_directories,
             repository_name,
         )
@@ -354,7 +404,7 @@ def discover_skills() -> list[dict]:
                 source["id"],
                 source.get("label", source["id"].removeprefix("third_party:")),
                 category,
-                sync_identity=sync_ids[relative.parent.as_posix()],
+                sync_identity=sync_identities[relative.parent.as_posix()],
             ))
 
     if not entries:
