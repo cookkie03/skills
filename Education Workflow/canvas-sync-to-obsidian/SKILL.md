@@ -108,7 +108,7 @@ At the completion of synchronization, provide an audit report:
 
 Run the deterministic audit scripts before writing or spawning subagents:
 
-1. **Remote Canvas Snapshot (Aside Browser REPL)** — crawls all course modules, recursive Canvas pages/subpages until the reachable queue is exhausted (cycle detection; any configured depth or page limit must be reported as incomplete), announcements, and file metadata in read-only mode, flagging interactive quizzes (`interactive_quiz_skipped`) and external URLs without opening quizzes:
+1. **Remote Canvas Snapshot (Aside Browser REPL)** — crawls all course modules, recursive Canvas pages/subpages until the reachable queue is exhausted (cycle detection; any configured depth or page limit must be reported as incomplete), announcements, and file metadata in read-only mode, flagging interactive quizzes (`interactive_quiz_skipped`) and external URLs without opening quizzes. Run each course separately with its own output checkpoint and allow up to the REPL's full 120-second limit; never impose a 25- or 30-second per-course cutoff. Retry transient timeouts separately, preserve successful snapshots, and report a course as incomplete if the 120-second tool limit is reached (do not claim a longer single REPL call). In particular, course 4130 has taken about 48 seconds. For courses exceeding the tool limit, use a resumable approach before reporting a blocker:
    ```js
    const src = await fs.readFile('/Users/luca/.aside/u/0/skills/user/canvas-sync-to-obsidian/scripts/canvas_browser_audit.js', 'utf8');
    const runCanvasAudit = (new Function('fetch', 'fs', 'path', src + '\nreturn runCanvasAudit;'))(fetch, fs, path);

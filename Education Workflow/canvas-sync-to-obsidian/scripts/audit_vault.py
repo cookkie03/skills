@@ -285,6 +285,7 @@ def diff_canvas_snapshot(vault: dict[str, Any], snapshot: dict[str, Any]) -> dic
     external_notices: list[dict[str, Any]] = []
     matched_files = 0
     matched_pages = 0
+    renamed_candidates: list[dict[str, Any]] = []
 
     by_name = vault["by_name"]
     by_rel = vault["by_rel"]
@@ -309,7 +310,10 @@ def diff_canvas_snapshot(vault: dict[str, Any], snapshot: dict[str, Any]) -> dic
             rsize = f.get("size")
             cands = local_candidates(dname)
             if not cands:
+                same_size = [rec["rel"] for rec in by_rel.values() if prefix and rec["rel"].lower().startswith(prefix) and rsize and rec["size"] == rsize]
                 missing_files.append({"course_id": cid, "course": cname, "file_id": f.get("id"), "name": dname, "size": rsize, "module": f.get("module")})
+                if same_size:
+                    renamed_candidates.append({"course_id": cid, "file_id": f.get("id"), "name": dname, "local_candidates": same_size, "verification": "size_only_not_identity"})
             elif rsize is not None and all(c["size"] != rsize for c in cands):
                 size_mismatches.append({
                     "course_id": cid,
@@ -354,6 +358,7 @@ def diff_canvas_snapshot(vault: dict[str, Any], snapshot: dict[str, Any]) -> dic
         "matched_files": matched_files,
         "matched_pages": matched_pages,
         "missing_files": missing_files,
+        "renamed_candidates": renamed_candidates,
         "size_mismatches": size_mismatches,
         "missing_pages": missing_pages,
         "missing_announcements": missing_announcements,
