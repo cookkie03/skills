@@ -7,7 +7,7 @@ GitHub is the source of truth. The workflow refreshes the third-party skills lis
 - Personal skills are discovered in root-level skill folders and in skill folders nested one category level below the repository root.
 - Third-party repositories and optional skill selections are configured in `others.md`; snapshots are copied below `third_party/`.
 - Skill body, Name, Description, source, category, repository path, GitHub URL, and supporting files are mirrored.
-- Supporting files are attached as one ZIP in Notion's Files property, preserving relative paths. Archives larger than 20 MiB use Notion's multipart upload API (up to 5 GiB).
+- Supporting files are attached as one ZIP in Notion's Files property, preserving relative paths. Archives over the current workspace's 5 MiB free-plan limit are linked to their repository folder instead.
 - Folder moves preserve page identity when the skill folder name stays the same.
 - Removed repository skills are moved to Notion Trash. Only pages with this syncer's `Sync ID` are managed.
 - Direct Notion edits are overwritten on the next sync.
