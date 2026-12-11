@@ -4,7 +4,7 @@ vercel-labs/skills --skill find-skills
 vercel-labs/agent-browser --skill agent-browser
 vercel-labs/opensrc --skill opensrc
 anthropics/skills
-tasteskill/tasteskill
+Leonxlnx/taste-skill
 obra/superpowers
 safishamsi/graphify
 mvanhorn/cli-printing-press
