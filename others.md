@@ -21,3 +21,6 @@ npx skills add https://github.com/mvanhorn/cli-printing-press
 npx skills add https://github.com/teng-lin/notebooklm-py
 
 npx skills add https://github.com/amelnagdy/delegate-skills
+
+npx skills add https://github.com/emilkowalski/skills
+
