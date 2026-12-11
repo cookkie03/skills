@@ -2,160 +2,121 @@
   "version": 1,
   "sources": [
     {
-      "id": "third_party:mattpocock/skills",
-      "repo": "https://github.com/mattpocock/skills.git",
-      "branch": "main",
-      "destination": "third_party/mattpocock/skills"
-    },
-    {
-      "id": "third_party:obra/superpowers",
-      "repo": "https://github.com/obra/superpowers.git",
-      "branch": "main",
-      "destination": "third_party/obra/superpowers"
-    },
-    {
-      "id": "third_party:anthropics/skills",
-      "repo": "https://github.com/anthropics/skills.git",
-      "branch": "main",
-      "destination": "third_party/anthropics/skills"
-    },
-    {
       "id": "third_party:kepano/obsidian-skills",
+      "label": "obsidianmd/obsidian-skills",
       "repo": "https://github.com/obsidianmd/obsidian-skills.git",
       "branch": "main",
+      "subpath": "",
+      "skill": "",
       "destination": "third_party/kepano/obsidian-skills"
     },
     {
-      "id": "third_party:harmeet10000/AgentNexus-LangChain-FastAPI",
-      "repo": "https://github.com/Harmeet10000/skills.git",
+      "id": "third_party:mattpocock/skills",
+      "label": "mattpocock/skills",
+      "repo": "https://github.com/mattpocock/skills.git",
       "branch": "main",
-      "destination": "third_party/harmeet10000/AgentNexus-LangChain-FastAPI"
+      "subpath": "",
+      "skill": "",
+      "destination": "third_party/mattpocock/skills"
     },
     {
       "id": "third_party:vercel-labs/skills",
+      "label": "vercel-labs/skills",
       "repo": "https://github.com/vercel-labs/skills.git",
       "branch": "main",
+      "subpath": "",
+      "skill": "find-skills",
       "destination": "third_party/vercel-labs/skills"
     },
     {
-      "id": "third_party:sorty-organizer/Sorty",
-      "repo": "https://github.com/sorty-organizer/Sorty.git",
-      "branch": "main",
-      "destination": "third_party/sorty-organizer/Sorty"
-    },
-    {
-      "id": "third_party:Rizzo-AI-Academy/rizzo-flow",
-      "repo": "https://github.com/Rizzo-AI-Academy/rizzo-flow.git",
-      "branch": "main",
-      "destination": "third_party/Rizzo-AI-Academy/rizzo-flow"
-    },
-    {
-      "id": "third_party:tailscale/tailscale-skill",
-      "repo": "https://github.com/tailscale/tailscale-skill.git",
-      "branch": "main",
-      "destination": "third_party/tailscale/tailscale-skill"
-    },
-    {
-      "id": "third_party:Nebutra/MinerU-Skill",
-      "repo": "https://github.com/Nebutra/MinerU-Skill.git",
-      "branch": "main",
-      "destination": "third_party/Nebutra/MinerU-Skill"
-    },
-    {
-      "id": "third_party:Graphify-Labs/graphify",
-      "repo": "https://github.com/Graphify-Labs/graphify.git",
-      "branch": "v8",
-      "destination": "third_party/Graphify-Labs/graphify"
-    },
-    {
-      "id": "third_party:codeflash-ai/locality",
-      "repo": "https://github.com/codeflash-ai/locality.git",
-      "branch": "main",
-      "destination": "third_party/codeflash-ai/locality"
-    },
-    {
-      "id": "third_party:morluto/rea",
-      "repo": "https://github.com/morluto/rea.git",
-      "branch": "main",
-      "destination": "third_party/morluto/rea"
-    },
-    {
-      "id": "third_party:claude-office-skills/skills",
-      "repo": "https://github.com/claude-office-skills/skills.git",
-      "branch": "main",
-      "destination": "third_party/claude-office-skills/skills"
-    },
-    {
-      "id": "third_party:paki81/qwen-tts",
-      "repo": "https://github.com/paki81/qwen-tts.git",
-      "branch": "main",
-      "destination": "third_party/paki81/qwen-tts"
-    },
-    {
-      "id": "third_party:pbakaus/impeccable",
-      "repo": "https://github.com/pbakaus/impeccable.git",
-      "branch": "main",
-      "destination": "third_party/pbakaus/impeccable"
-    },
-    {
-      "id": "third_party:github/awesome-copilot",
-      "repo": "https://github.com/github/awesome-copilot.git",
-      "branch": "main",
-      "destination": "third_party/github/awesome-copilot"
-    },
-    {
       "id": "third_party:vercel-labs/agent-browser",
+      "label": "vercel-labs/agent-browser",
       "repo": "https://github.com/vercel-labs/agent-browser.git",
       "branch": "main",
+      "subpath": "",
+      "skill": "agent-browser",
       "destination": "third_party/vercel-labs/agent-browser"
     },
     {
       "id": "third_party:vercel-labs/opensrc",
+      "label": "vercel-labs/opensrc",
       "repo": "https://github.com/vercel-labs/opensrc.git",
       "branch": "main",
+      "subpath": "",
+      "skill": "opensrc",
       "destination": "third_party/vercel-labs/opensrc"
     },
     {
-      "id": "third_party:tasteskill/tasteskill",
-      "repo": "https://github.com/tasteskill/tasteskill.git",
+      "id": "third_party:anthropics/skills",
+      "label": "anthropics/skills",
+      "repo": "https://github.com/anthropics/skills.git",
       "branch": "main",
-      "destination": "third_party/tasteskill/tasteskill"
+      "subpath": "",
+      "skill": "",
+      "destination": "third_party/anthropics/skills"
+    },
+    {
+      "id": "third_party:Leonxlnx/taste-skill",
+      "label": "Leonxlnx/taste-skill",
+      "repo": "https://github.com/Leonxlnx/taste-skill.git",
+      "branch": "main",
+      "subpath": "",
+      "skill": "",
+      "destination": "third_party/Leonxlnx/taste-skill"
+    },
+    {
+      "id": "third_party:obra/superpowers",
+      "label": "obra/superpowers",
+      "repo": "https://github.com/obra/superpowers.git",
+      "branch": "main",
+      "subpath": "",
+      "skill": "",
+      "destination": "third_party/obra/superpowers"
+    },
+    {
+      "id": "third_party:safishamsi/graphify",
+      "label": "safishamsi/graphify",
+      "repo": "https://github.com/safishamsi/graphify.git",
+      "branch": "v8",
+      "subpath": "",
+      "skill": "",
+      "destination": "third_party/safishamsi/graphify"
     },
     {
       "id": "third_party:mvanhorn/cli-printing-press",
+      "label": "mvanhorn/cli-printing-press",
       "repo": "https://github.com/mvanhorn/cli-printing-press.git",
       "branch": "main",
+      "subpath": "",
+      "skill": "",
       "destination": "third_party/mvanhorn/cli-printing-press"
     },
     {
       "id": "third_party:teng-lin/notebooklm-py",
+      "label": "teng-lin/notebooklm-py",
       "repo": "https://github.com/teng-lin/notebooklm-py.git",
       "branch": "main",
+      "subpath": "",
+      "skill": "",
       "destination": "third_party/teng-lin/notebooklm-py"
     },
     {
-      "id": "third_party:trycua/cua",
-      "repo": "https://github.com/trycua/cua.git",
-      "branch": "main",
-      "destination": "third_party/trycua/cua"
+      "id": "third_party:amelnagdy/delegate-skills",
+      "label": "amelnagdy/delegate-skills",
+      "repo": "https://github.com/amelnagdy/delegate-skills.git",
+      "branch": "master",
+      "subpath": "",
+      "skill": "",
+      "destination": "third_party/amelnagdy/delegate-skills"
     },
     {
-      "id": "third_party:vercel-labs/ui-agent-skills",
-      "repo": "https://github.com/vercel-labs/ui.git",
+      "id": "third_party:emilkowalski/skills",
+      "label": "emilkowalski/skills",
+      "repo": "https://github.com/emilkowalski/skills.git",
       "branch": "main",
-      "destination": "third_party/vercel-labs/ui-agent-skills"
-    },
-    {
-      "id": "third_party:vercel-labs/ui-sdk",
-      "repo": "https://github.com/vercel-labs/ui.git",
-      "branch": "main",
-      "destination": "third_party/vercel-labs/ui-sdk"
-    },
-    {
-      "id": "third_party:addyosmani/agent-skills",
-      "repo": "https://github.com/addyosmani/agent-skills.git",
-      "branch": "main",
-      "destination": "third_party/addyosmani/agent-skills"
+      "subpath": "",
+      "skill": "",
+      "destination": "third_party/emilkowalski/skills"
     }
   ]
 }
