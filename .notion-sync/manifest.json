@@ -320,9 +320,9 @@
     },
     "github-skills:third_party:mattpocock/skills:setup-matt-pocock-skills": {
       "page_id": "4152e441-b0e5-814f-8724-cd76d741b848",
-      "fingerprint": "5b3cea267484b7559c8de5a79a249cdad0979647bcdc7aa58c998733e5ce32a6",
-      "files_hash": "3cf8af788b5dca67a9315c8e1039eb9ad12750940ae2b5e8f636dd21b51bb51b",
-      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
+      "fingerprint": "c01818e76b44e04d7efca70c2e86d4f18c5ae686c6ff9842880db55c016be798",
+      "files_hash": "63957ed6209247921f5f0780f8b995b6532f4a2ec645be516b23fef49b6656cf",
+      "notion_last_edited_time": "2026-12-12T14:49:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/setup-matt-pocock-skills/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:tdd": {
@@ -355,9 +355,9 @@
     },
     "github-skills:third_party:mattpocock/skills:wayfinder": {
       "page_id": "4152e441-b0e5-8138-af29-e3e5e65922f5",
-      "fingerprint": "c099f7ebe62a8df3b8fb5ba5eb35b9669892ff00a764de782554626fbffd166c",
+      "fingerprint": "e456fc240b3037416e81e1804c283ae728ce253c9ad54ccb267007fbf784b995",
       "files_hash": "2513cb37d2a84ed35253157f031a96812d683c17bb4a027d970f88933e8ecbed",
-      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
+      "notion_last_edited_time": "2026-12-12T14:49:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/wayfinder/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:wizard": {
@@ -677,16 +677,16 @@
     },
     "github-skills:third_party:obra/superpowers:brainstorming": {
       "page_id": "4152e441-b0e5-81ee-994a-e985a6adccea",
-      "fingerprint": "db34859b11e14a7ce56194cad60ff45c5a5fd207c72a8be2b4e92b62251a8616",
-      "files_hash": "312f4a757112de2f21ab71e0ffa6d0477e76f2dd426a211781f40e5e6031fa92",
-      "notion_last_edited_time": "2026-11-11T14:00:00.000Z",
+      "fingerprint": "a6a5d54bafc632c303b4b9a18ade84cccf3dc203abbee8b5e4c4a2711043bf8f",
+      "files_hash": "9d630105ee4a479e36fcdbf9b639f6dd059090b53245a7edb6b7b564ed61e777",
+      "notion_last_edited_time": "2026-12-12T14:49:00.000Z",
       "repository_path": "third_party/obra/superpowers/brainstorming/SKILL.md"
     },
     "github-skills:third_party:obra/superpowers:diagnosing-superpowers": {
       "page_id": "4162e441-b0e5-81cc-87cc-f86e201eb408",
-      "fingerprint": "fba62c205bcd07e24b27b73c5fd913c81e86cc1c525e5f670522a56639c8c987",
-      "files_hash": "2837b035740b47abdf3aed15a997fac88350c5c4b6a0f1f299d6ef71d45f58f2",
-      "notion_last_edited_time": "2026-11-12T12:34:00.000Z",
+      "fingerprint": "9787967b37a4087a9dc591e324ceee8e1726959156995a4ba390ce1cb4cd007c",
+      "files_hash": "ffa1b87b0b1234b3c5b77e9c3439885338b00aea529232288912846a4da68104",
+      "notion_last_edited_time": "2026-12-12T14:49:00.000Z",
       "repository_path": "third_party/obra/superpowers/diagnosing-superpowers/SKILL.md"
     },
     "github-skills:third_party:obra/superpowers:dispatching-parallel-agents": {
@@ -698,16 +698,16 @@
     },
     "github-skills:third_party:obra/superpowers:executing-plans": {
       "page_id": "4162e441-b0e5-81ad-9086-d227ab2c7c6f",
-      "fingerprint": "af05c44019161ba3902e101591a9fc8fd011d8b123b2d8e43dce40e8a05dae5a",
-      "files_hash": "fb6e6ec1f35afab4f9ba55a7d3c5e34552f75d8a31d25ac8152bcf3a2d3c0cb6",
-      "notion_last_edited_time": "2026-11-12T12:35:00.000Z",
+      "fingerprint": "d22c7a106cd3294388a367cbc8a9a42625d243fd7afc18802e8c65b74d64feae",
+      "files_hash": "f2c96f21ff21b9a8f6fdb22dfa475bd90acaa37fe38bb204ab00292916a746fd",
+      "notion_last_edited_time": "2026-12-12T14:49:00.000Z",
       "repository_path": "third_party/obra/superpowers/executing-plans/SKILL.md"
     },
     "github-skills:third_party:obra/superpowers:finishing-a-development-branch": {
       "page_id": "4162e441-b0e5-810a-91d1-fd79bef85747",
-      "fingerprint": "9677e01b26e5aa911e41920aed16629e841ea94b4e84d4672d5ecc4ce3ee9bd3",
+      "fingerprint": "5b1d81eef431191d5e4c833a690e81c4a3020f41619a160011c81c3dbf4c3811",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-12T12:35:00.000Z",
+      "notion_last_edited_time": "2026-12-12T14:49:00.000Z",
       "repository_path": "third_party/obra/superpowers/finishing-a-development-branch/SKILL.md"
     },
     "github-skills:third_party:obra/superpowers:receiving-code-review": {
@@ -719,23 +719,23 @@
     },
     "github-skills:third_party:obra/superpowers:requesting-code-review": {
       "page_id": "4162e441-b0e5-81fc-9fb7-fdd8b82d175b",
-      "fingerprint": "3f483031eafe8db6c519b3cdcb8203f005ab1180effe953760f4b5afb47fd896",
+      "fingerprint": "ef2e238c335f96fc3d55ba1f95294c77fbbf752289918b01d31266acebc3ba68",
       "files_hash": "6962a2b26441f7e47114ead70f658b345cfdf6bc2364300152cc86d6e65808f5",
-      "notion_last_edited_time": "2026-11-12T12:35:00.000Z",
+      "notion_last_edited_time": "2026-12-12T14:49:00.000Z",
       "repository_path": "third_party/obra/superpowers/requesting-code-review/SKILL.md"
     },
     "github-skills:third_party:obra/superpowers:subagent-driven-development": {
       "page_id": "4162e441-b0e5-81fc-afb1-f0fd9a24d53c",
-      "fingerprint": "0eef76b00146363ee60a9bc8610a8936fd79cfdf1e016d5cb477cd7ed563a55a",
-      "files_hash": "156ee2426b7322f1b669a9a637cc3063dec9cbd981ae886d9962a0786d2e092f",
-      "notion_last_edited_time": "2026-11-12T12:35:00.000Z",
+      "fingerprint": "ed7d78f88da1ab95e35840105347357a5f1f36cffe56bd30a9b9e86dbf82a7d1",
+      "files_hash": "c3b5858703e82afc8e853fa8fa2ea2affee5412c901d2265f04ddf98095d9b40",
+      "notion_last_edited_time": "2026-12-12T14:49:00.000Z",
       "repository_path": "third_party/obra/superpowers/subagent-driven-development/SKILL.md"
     },
     "github-skills:third_party:obra/superpowers:systematic-debugging": {
       "page_id": "4162e441-b0e5-8114-8f5a-e1afd2ecdfb3",
-      "fingerprint": "6188e3f21ef701ca6a964c028096252de3e695a31f84d2f88cdee13c92789cef",
-      "files_hash": "3c0c2b0b76a13579ada63c531d79e1476551a4c0f68713d1df91742d23694291",
-      "notion_last_edited_time": "2026-11-12T12:35:00.000Z",
+      "fingerprint": "79c1593aa424fd3de74e05dd632ca6963a225ede08c93d1429c1f23c309a5171",
+      "files_hash": "306e97810df4b6241d60ceb77177d91ac188b2043cf20ea344cf36b32e0d1ffe",
+      "notion_last_edited_time": "2026-12-12T14:49:00.000Z",
       "repository_path": "third_party/obra/superpowers/systematic-debugging/SKILL.md"
     },
     "github-skills:third_party:obra/superpowers:test-driven-development": {
@@ -747,16 +747,16 @@
     },
     "github-skills:third_party:obra/superpowers:using-git-worktrees": {
       "page_id": "4162e441-b0e5-810e-b617-c4c2ca9d36ba",
-      "fingerprint": "1aedf1c59f50d12b982bd0bdd1c147b6ed8e12db2c4cf43a48cb73044e6f9119",
+      "fingerprint": "64685e0f0ed7cec7e612a86846498c01b1f89890f40bd94ae371228b5196def1",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-12T12:35:00.000Z",
+      "notion_last_edited_time": "2026-12-12T14:49:00.000Z",
       "repository_path": "third_party/obra/superpowers/using-git-worktrees/SKILL.md"
     },
     "github-skills:third_party:obra/superpowers:using-superpowers": {
       "page_id": "4162e441-b0e5-811e-9e2b-c83f8d3a5b2c",
-      "fingerprint": "c2381af811b3d67414ec3a00182ef50cfaadfef80ed2b7e52c0ca71346e9c8cb",
-      "files_hash": "348d48e90ea2f042bbc8d52bb090de6593ea079a27bd25329bfd219b933a6292",
-      "notion_last_edited_time": "2026-11-12T12:35:00.000Z",
+      "fingerprint": "b6d7a46773dee9d5a6b8ee6eea4ddd6ae49325c0ac761be71285a785adbdedce",
+      "files_hash": "57fe840406207be9aba38a92989157259c545c4b2856daf5a890d9bf58fca0f3",
+      "notion_last_edited_time": "2026-12-12T14:49:00.000Z",
       "repository_path": "third_party/obra/superpowers/using-superpowers/SKILL.md"
     },
     "github-skills:third_party:obra/superpowers:verification-before-completion": {
@@ -768,16 +768,16 @@
     },
     "github-skills:third_party:obra/superpowers:writing-plans": {
       "page_id": "4162e441-b0e5-810f-bbd6-cf9e4abc7dc6",
-      "fingerprint": "2f24d07ca3319be293fcefc85808eed910946c78e112ad7948d3b621731f87f7",
+      "fingerprint": "56923548d10df455ec254f40a5d761243423ef76f0816f728eb7dd3d2542bc2f",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-11-12T12:35:00.000Z",
+      "notion_last_edited_time": "2026-12-12T14:49:00.000Z",
       "repository_path": "third_party/obra/superpowers/writing-plans/SKILL.md"
     },
     "github-skills:third_party:obra/superpowers:writing-skills": {
       "page_id": "4162e441-b0e5-818a-9721-c2968923e8bf",
-      "fingerprint": "c7a1b7778f6ddf3a0a332ae57ef255d5faaf388608adc573b194b62d70ad109a",
-      "files_hash": "16d0b03d118221e2a38e10794db4f0b5705c57cdc45cd7893c8327ca7b7ad799",
-      "notion_last_edited_time": "2026-11-12T12:35:00.000Z",
+      "fingerprint": "79d5203453e59c8ca03c563d1129a98c036717bb08eee20c43ece96690ee60e0",
+      "files_hash": "3d5602166c113f189af09b1f9d3a2102b58745f0441cbcddd99d19386c544507",
+      "notion_last_edited_time": "2026-12-12T14:49:00.000Z",
       "repository_path": "third_party/obra/superpowers/writing-skills/SKILL.md"
     },
     "github-skills:third_party:safishamsi/graphify:graphify": {
@@ -803,23 +803,23 @@
     },
     "github-skills:third_party:mvanhorn/cli-printing-press:printing-press": {
       "page_id": "4162e441-b0e5-811a-a0af-cd4b7b1cb177",
-      "fingerprint": "f482ea7ff7d10afb0b00bf2820bd0b4d99ce882eda72f0ae89075b9197e7bcd1",
-      "files_hash": "e3f8b0f08f2b7be111448b13ec4382563e5d8663d169bd310ab13692c1989eee",
-      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "fingerprint": "a341f171d4b389a3ae0071379cfc405e379e503c07e1f458f21d9a5a407718ec",
+      "files_hash": "60559395efb4ba9e00850c92d60dcdab5def4c5a320f61fe45311f379ef6174f",
+      "notion_last_edited_time": "2026-12-12T14:49:00.000Z",
       "repository_path": "third_party/mvanhorn/cli-printing-press/skills/printing-press/SKILL.md"
     },
     "github-skills:third_party:mvanhorn/cli-printing-press:printing-press-amend": {
       "page_id": "4162e441-b0e5-813c-9d7c-e3d309e7be17",
-      "fingerprint": "d7972d887111b803bb284982afa98aadc6896b87984e12897b2e0a2db7608375",
+      "fingerprint": "a3e868e6020938566819df7fcc5b2d6cf2a7445d5137de2993393edadb952b7e",
       "files_hash": "359dbacfed571a493ecc989f3bb3334cc20a2803d46ca2ceb60f2947f9ec7300",
-      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "notion_last_edited_time": "2026-12-12T14:49:00.000Z",
       "repository_path": "third_party/mvanhorn/cli-printing-press/skills/printing-press-amend/SKILL.md"
     },
     "github-skills:third_party:mvanhorn/cli-printing-press:printing-press-import": {
       "page_id": "4162e441-b0e5-81e4-88d7-f9ec59cbecbf",
-      "fingerprint": "d2d07ce823293c32ab8a9121160e7f90e4d24fb9c8a5f378b9f660731ddd14cc",
+      "fingerprint": "dfb5a3693d7c9813a3a1002a8a3066e33b68bf9e2cbbd3cf74c0614993c0f752",
       "files_hash": "e0ac38e54ef157da9a309b8160a6eb0a4abcd95a706a5677a00056f5d9e23be1",
-      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "notion_last_edited_time": "2026-12-12T14:49:00.000Z",
       "repository_path": "third_party/mvanhorn/cli-printing-press/skills/printing-press-import/SKILL.md"
     },
     "github-skills:third_party:mvanhorn/cli-printing-press:printing-press-output-review": {
@@ -831,16 +831,16 @@
     },
     "github-skills:third_party:mvanhorn/cli-printing-press:printing-press-polish": {
       "page_id": "4162e441-b0e5-8176-8e5d-e0a8c3b2b3b3",
-      "fingerprint": "d49126c9be5fb2243bbb796ddff1de6bd8d9344e0f40b4cc267a0d3c74b6e00c",
+      "fingerprint": "bb374029ae7657836f1692650eee9dcb84a9f1328b29f1943e12b09fcc6382f4",
       "files_hash": "e646ed2843b758697bb98f5a00a1f8003f4e1233e4f115d11b9949cae26e2f40",
-      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "notion_last_edited_time": "2026-12-12T14:49:00.000Z",
       "repository_path": "third_party/mvanhorn/cli-printing-press/skills/printing-press-polish/SKILL.md"
     },
     "github-skills:third_party:mvanhorn/cli-printing-press:printing-press-publish": {
       "page_id": "4162e441-b0e5-8164-a6b7-faef208d303d",
-      "fingerprint": "5a88736787470dcff8946ae7ea7ee3bc45a2049e8c7c5ee94e0c4578f8206302",
+      "fingerprint": "24546d0ff57c0fce70ee0af4baf2bc801feb52a6941bda14ebba0c4dc688d7b2",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "notion_last_edited_time": "2026-12-12T14:50:00.000Z",
       "repository_path": "third_party/mvanhorn/cli-printing-press/skills/printing-press-publish/SKILL.md"
     },
     "github-skills:third_party:mvanhorn/cli-printing-press:printing-press-reprint": {
@@ -859,9 +859,9 @@
     },
     "github-skills:third_party:mvanhorn/cli-printing-press:printing-press-score": {
       "page_id": "4162e441-b0e5-8133-b4e4-d8bfe3f4e623",
-      "fingerprint": "2ac35a41682c055cb53f87be6545689c64dc719d7a1f23d5f3ab86330310b216",
+      "fingerprint": "3e906d8cac8121c6cd30b3d9598ef2d8437fa7e0ca5ca49ed1749d09566029b0",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "notion_last_edited_time": "2026-12-12T14:50:00.000Z",
       "repository_path": "third_party/mvanhorn/cli-printing-press/skills/printing-press-score/SKILL.md"
     },
     "github-skills:third_party:teng-lin/notebooklm-py:notebooklm-py": {
@@ -1180,5 +1180,5 @@
       "repository_path": "third_party/emilkowalski/skills/write-swift/SKILL.md"
     }
   },
-  "last_sync_utc": "2026-12-11T23:51:12Z"
+  "last_sync_utc": "2026-12-12T14:50:06Z"
 }
