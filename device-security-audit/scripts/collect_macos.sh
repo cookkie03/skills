@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Read-only security snapshot of a macOS host.
 # Output: plain text, one "=== name ===" header per section, on stdout.
-# Sections prefixed "drift:" are compared against the baseline by triage.py,
+# Sections prefixed "drift:" are compared against the baseline by report.py,
 # so they only contain stable lines (no PIDs, counters or timestamps).
 # Set AUDIT_SUDO=1 to use passwordless sudo (run `sudo -v` first) for root-only sections.
 # Set AUDIT_SLOW=1 to also run `softwareupdate -l` (contacts Apple, can take a minute).
@@ -19,6 +19,8 @@ fi
 [ "$(id -u)" = "0" ] && SUDO=""
 as_root() { if [ -n "$SUDO" ] || [ "$(id -u)" = "0" ]; then $SUDO "$@"; else echo "(skipped: needs root, rerun with AUDIT_SUDO=1)"; fi; }
 
+# When run with sudo, still inspect the invoking user's home.
+USER_HOME=$(eval echo "~${SUDO_USER:-$(id -un)}")
 FW=/usr/libexec/ApplicationFirewall/socketfilterfw
 TS=tailscale
 have tailscale || TS=/Applications/Tailscale.app/Contents/MacOS/Tailscale
@@ -105,15 +107,15 @@ echo "admin: $(dscl . read /Groups/admin GroupMembership 2>/dev/null | cut -d: -
 echo "ssh_access_group: $(dscl . read /Groups/com.apple.access_ssh GroupMembership 2>/dev/null | cut -d: -f2)"
 
 section drift:authorized_keys
-for f in "$HOME/.ssh/authorized_keys" /var/root/.ssh/authorized_keys; do
+for f in "$USER_HOME/.ssh/authorized_keys" /var/root/.ssh/authorized_keys; do
   [ -r "$f" ] && ssh-keygen -lf "$f" 2>/dev/null | awk -v f="$f" '{print f, $1, $2, $NF}'
 done
 
 section drift:persistence
-for d in "$HOME/Library/LaunchAgents" /Library/LaunchAgents /Library/LaunchDaemons; do
+for d in "$USER_HOME/Library/LaunchAgents" /Library/LaunchAgents /Library/LaunchDaemons; do
   ls -1 "$d" 2>/dev/null | sed "s|^|$d/|"
 done
-crontab -l 2>/dev/null | grep -Ev '^\s*(#|$)' | sed 's/^/user-crontab: /'
+crontab -l ${SUDO_USER:+-u "$SUDO_USER"} 2>/dev/null | grep -Ev '^\s*(#|$)' | sed 's/^/user-crontab: /'
 ls -1 /Library/StartupItems 2>/dev/null | sed 's/^/StartupItem: /'
 osascript -e 'tell application "System Events" to get the name of every login item' 2>/dev/null | tr ',' '\n' | sed 's/^ */login-item: /'
 as_root profiles list 2>/dev/null | grep -i 'profileIdentifier' | sed 's/^.*profileIdentifier: */profile: /'

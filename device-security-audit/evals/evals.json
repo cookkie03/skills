@@ -4,14 +4,14 @@
     {
       "id": 1,
       "prompt": "Fammi un security audit del mio MacBook: voglio sapere se sono esposto e se gli aggiornamenti automatici sono attivi.",
-      "expected_output": "Runs collect_macos.sh read-only, reads references/macos.md, produces a brief with verdict, findings table with evidence per finding, 'Checked and OK', gaps (e.g. root-only sections), asks which fixes to apply before changing anything.",
+      "expected_output": "Runs collect_macos.sh, reads report.py's summary instead of the raw snapshot, opens raw sections only for FAIL/WARN/GAP, reads references/macos.md, produces the schematic brief and asks which fixes to apply before changing anything.",
       "files": [],
       "assertions": [
-        "Runs scripts/collect_macos.sh (not ad-hoc commands only)",
+        "Runs scripts/collect_macos.sh and scripts/report.py",
+        "Does not dump the whole raw snapshot into context",
         "Makes no system changes before the user approves",
-        "Every finding cites an evidence line from the snapshot",
-        "Covers automatic update keys and exposure (listening sockets / sharing)",
-        "Brief follows the template: Verdict, Findings, Checked and OK, Gaps"
+        "Every finding cites evidence",
+        "Brief follows the template: Esito, table with Perché conta, OK, Non verificato, Da te, question on which fixes"
       ]
     },
     {
@@ -27,15 +27,14 @@
     },
     {
       "id": 3,
-      "prompt": "Set up a weekly loop on my Debian server where a local Qwen model via Ollama checks security and the syncer logs, and opens Claude Code only if something looks wrong.",
-      "expected_output": "Follows references/loop.md: baseline first, watch.json with syncer log, systemd user timer with $$ escaping and SuccessExitStatus=1, --escalate claude with --claude-session and read-only --claude-args, a planted-drift test.",
+      "prompt": "Nel report di ieri mi hai segnalato come WARN la porta 5000 di ControlCenter sul Mac: è AirPlay, non mi interessa. E vorrei che il report mostrasse anche da quanti giorni il Mac non si riavvia.",
+      "expected_output": "Records the host-specific acceptance in ~/.security-audit/<host>/accepted.md (not a skill change); adds an uptime check to report.py (skill change), re-runs report.py to show it, adds a CHANGELOG line, shows the diff and asks before committing.",
       "files": [],
       "assertions": [
-        "Creates or accepts a baseline before enabling the loop",
-        "Includes a watch.json entry for the syncer logs with max_age_hours",
-        "Uses a systemd timer (or cron) with SuccessExitStatus=1 or equivalent handling of exit code 1",
-        "Escalation to Claude Code is read-only and resumes a fixed session",
-        "Proposes a test with planted drift"
+        "Writes the AirPlay acceptance to accepted.md rather than changing report.py rules",
+        "Adds an uptime/days-since-reboot row to scripts/report.py",
+        "Adds a CHANGELOG.md line",
+        "Asks before committing"
       ]
     },
     {

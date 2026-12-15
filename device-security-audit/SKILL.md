@@ -1,124 +1,116 @@
 ---
 name: device-security-audit
-description: Defensive security audit and hardening of the user's own machines (macOS laptops, Debian/Ubuntu servers, Raspberry Pi, homelab boxes). Use when the user asks to audit, harden, patch or check the security of their devices, asks "am I exposed?", "was I hacked?", wants to look for intrusions in logs, reduce attack surface, turn on automatic updates, simulate attacks against their own hosts, or set up a recurring security check loop with a local LLM (Ollama/Qwen) that escalates to Claude Code.
+description: Defensive security audit and hardening of the user's own machines (macOS laptops, Debian/Ubuntu servers, Raspberry Pi, homelab boxes). Use when the user asks to audit, harden, patch or check the security of their devices, asks "am I exposed?" or "was I hacked?", wants to look for intrusions in logs, reduce attack surface, turn on automatic updates, or see their hosts the way an attacker would.
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   last_updated: 2026-12-15
 ---
 
 # Device Security Audit
 
-Audit the user's **own** devices like a careful sysadmin doing a yearly checkup: read first, prove every finding with evidence, change nothing until the user approves, and leave behind a **baseline** so the next run can spot **drift**.
+Audit the user's **own** devices like a careful sysadmin: a script collects, a script pre-checks, you judge only what it flags, every finding has evidence, nothing changes until the user approves, and a **baseline** is left behind so the next audit shows **drift**.
 
-Scope is the machines the user owns or administers. Every scan, probe and simulated attack targets those hosts only, from those hosts only.
+## Where it runs
+
+- **On the device being audited**, in a local agent with a shell (Claude Code in the terminal or desktop app on the Mac; Claude Code on the Debian box, or over SSH from the Mac). A cloud session audits only its own container: tell the user to run the skill on the device instead.
+- **Remote hosts**: from the machine you run on, pipe the collector over SSH: `ssh host 'bash -s' < scripts/collect_debian.sh > snapshot.txt`.
+- **Permissions**: the collectors and `report.py` are read-only. Without root some sections come back as `GAP` (firewall rules, effective sshd config, auth logs, system persistence). For full coverage ask the user to run the collector themselves in their own terminal with `sudo` (the agent cannot type their password): `sudo bash <skill>/scripts/collect_debian.sh > ~/.security-audit/<host>/snapshot-<date>.txt`, then continue from that file. Remediation commands need sudo too: propose them, and let the user run them or approve each one.
 
 ## Leading words
 
-- **Baseline**: the last approved snapshot of a host (listening ports, users, SSH keys, persistence). Lives in `~/.security-audit/<host>/baseline.txt`.
-- **Drift**: anything in a new snapshot that is not in the baseline. Drift is presumed suspicious until the user explains it.
+- **Baseline**: the last approved snapshot of a host, in `~/.security-audit/<host>/baseline.txt`.
+- **Drift**: what changed since the baseline in users, SSH keys, sudoers, listening ports and persistence. Presumed suspicious until the user explains it.
 - **Exposure**: every way a host can be reached: listening sockets, Docker published ports, Tailscale serve/funnel, router port forwards, sharing services.
-- **Brief**: the one decision-ready report shown at the checkpoint (format below). The user reads the brief, not raw command output.
-- **Checkpoint**: the single moment the user approves remediations. Push it right: collect and analyse everything first, then ask once.
+- **Brief**: the one report the user reads (format below). Never raw command output.
 
 ## Workflow
 
-### 1. Inventory
-
-Establish which machines are in scope and where you are running. For the local host run `uname -s` and read `/etc/os-release` or `sw_vers`. For other machines, ask how to reach them (SSH over Tailscale is typical) and run the collector there with `ssh host 'bash -s' < scripts/collect_debian.sh`.
-
-Done when: you have a table of hosts with OS, version, role (laptop / server / container host) and how you reach each one.
-
-### 2. Collect
-
-Run the read-only collector for each host and save its output:
+### 1. Collect
 
 ```bash
-mkdir -p ~/.security-audit/$(hostname -s)
-bash scripts/collect_macos.sh  > ~/.security-audit/$(hostname -s)/snapshot-$(date +%F).txt   # macOS
-bash scripts/collect_debian.sh > ~/.security-audit/$(hostname -s)/snapshot-$(date +%F).txt   # Debian/Ubuntu
+H=$(hostname -s); D=~/.security-audit/$H; mkdir -p $D
+bash scripts/collect_macos.sh  > $D/snapshot-$(date +%F).txt 2>/dev/null   # macOS  (AUDIT_SLOW=1 also checks pending macOS updates)
+bash scripts/collect_debian.sh > $D/snapshot-$(date +%F).txt 2>/dev/null   # Debian / Ubuntu / Raspberry Pi OS
 ```
 
-Set `AUDIT_SUDO=1` when the user has passwordless sudo or has just run `sudo -v`: several sections (firewall rules, sshd effective config, failed logins) are only complete as root. The collectors never modify the system.
+Done when: every in-scope host has a snapshot file.
 
-If a baseline exists, compare against it with `python3 scripts/triage.py --snapshot <file> --no-llm --escalate none`: its drift report is the starting point of the analysis.
+### 2. Pre-check (token budget)
 
-Done when: every in-scope host has a snapshot file, and you know which sections came back empty or permission-denied (those are gaps to state in the brief, never silent passes).
+```bash
+python3 scripts/report.py $D/snapshot-<date>.txt
+```
 
-### 3. Analyse
+It prints one line per check (`FAIL` / `WARN` / `GAP` / `INFO`, then all `OK` on one line), the drift vs baseline and the `EMPTY` sections. **Read this, not the raw snapshot.** Open raw data only where the summary points: `report.py <snapshot> --section <name>` (the section name is in brackets at the end of each row).
 
-Read the platform reference for the host before judging it: [references/macos.md](references/macos.md) or [references/debian.md](references/debian.md). Each one lists the checks, what "good" looks like and the fix command for every area:
+Then go beyond the script by hand, only where it is blind:
+- every `GAP` and `EMPTY` section: say why it is empty or check another way;
+- `INFO` lists the script cannot judge: unknown persistence items, authorized keys, login users, accepted logins: ask the user about anything they might not recognise;
+- anything in the snapshot that looks odd to you even if no rule fired.
 
-1. Patch state and automatic updates (OS, packages, Homebrew, firmware, containers)
-2. Exposure (see [references/exposure.md](references/exposure.md))
-3. Authentication: SSH config, keys, admin/sudo members, password login
-4. Persistence: launch agents/daemons, systemd units, cron, login items, profiles
-5. Intrusion indicators in logs: accepted logins from unknown IPs, bursts of failures, new users, sudo by unexpected accounts, failed services
-6. Platform integrity: disk encryption, SIP/Gatekeeper or Secure Boot/AppArmor, firewall
-7. Backups: a recent, restorable backup is the real defence against ransomware
+Each platform reference has the what-good-looks-like and the fix for every row: [references/macos.md](references/macos.md), [references/debian.md](references/debian.md).
 
-Each finding needs evidence: the exact line from the snapshot or a command output. A finding without evidence is a hypothesis: label it that way or go and verify it.
+Done when: every `FAIL` / `WARN` / `GAP` row and every drift line is either confirmed with evidence, explained, or marked as needing the user's input.
 
-Done when: every area above has, for every host, either a finding with evidence or an explicit "checked, OK" with the line that proves it.
+### 3. Outside view
 
-### 4. Self-test (simulated attack)
+Check how each host answers from another machine of the user's: on the LAN, on the tailnet and from the internet. Then run the configuration self-tests (`lynis`, `ssh-audit`). Steps in [references/exposure.md](references/exposure.md). Ask before installing any tool. Skip with a `GAP` line if no second machine is available.
 
-Look at each host the way an attacker on the network would, using [references/exposure.md](references/exposure.md): scan it from a *different* machine of the user's (LAN and tailnet), run `lynis audit system` and `ssh-audit` where installed, and check what is reachable from the public internet. Ask before installing any tool. Stop at discovery and configuration checks: brute-forcing, exploitation and denial of service are outside this skill even on the user's own hosts.
+Done when: for every host you know which ports answer from each vantage point and whether that matches what the user intends.
 
-Done when: for every host you can say which ports answer on the LAN, on the tailnet and publicly, and whether that matches what the user intends.
+### 4. Brief (single checkpoint)
 
-### 5. Brief (checkpoint)
-
-Present one brief using the template below, in the user's language. Rank findings by risk = likelihood × impact, and lead with the few that matter. Then ask the user which remediations to apply.
+One brief, in the user's language, as short as the facts allow. Schematic, but each row says *why it matters* in a few words, so the user can decide without opening anything else:
 
 ```markdown
-# Security audit: <hosts> (<date>)
+# Audit <host(s)> · <date> · 🔴/🟠/🟢
+**Esito**: <1 line: overall posture> · **Compromissione**: nessun indizio | sospetta: <why>
 
-## Verdict
-<one or two sentences: overall posture, any sign of compromise yes/no and how confident>
+| # | Sev | Problema | Prova | Perché conta | Fix |
+|---|-----|----------|-------|--------------|-----|
+| 1 | 🔴 | Postgres pubblicato su 0.0.0.0 | `0.0.0.0:5432->5432` | Docker scavalca ufw: DB raggiungibile da tutta la LAN | `127.0.0.1:5432:5432` nel compose |
 
-## Findings
-| # | Sev | Host | Finding | Evidence | Fix | Risk of fix |
-|---|-----|------|---------|----------|-----|-------------|
-| 1 | High | debian-box | Docker publishes 5432 on 0.0.0.0, ufw does not filter it | `0.0.0.0:5432->5432/tcp` | bind to 127.0.0.1 in compose | restart of db container |
+**OK**: <area ✓, area ✓, ...> (one line)
+**Non verificato**: <GAP: reason> (one line)
+**Da te**: <questions only the user can answer: unknown keys/IPs/launch items>
 
-## Checked and OK
-<area: one-line proof, per host>
-
-## Gaps
-<what could not be checked and why (no sudo, host offline, tool missing)>
-
-## Proposed loop
-<what the recurring check should watch on these hosts, see step 7>
+Quali fix applico? (es. "1,3" / "tutti" / "nessuno")
 ```
 
-Severity: **Critical** = signs of active compromise or a service exposed to the internet with known exploitable weakness; **High** = remotely reachable weakness or missing security updates; **Medium** = hardening gap that needs local access or a second failure; **Low** = hygiene.
+Severity: 🔴 = signs of compromise, or a weakness reachable from outside the host (internet or LAN) / missing security patches; 🟠 = hardening gap that needs local access or a second failure; 🟡 = hygiene. At most 10 rows: group the rest as one 🟡 row.
 
-If you find signs of active compromise, say so first, recommend disconnecting the host from the network (not powering it off, which destroys evidence), and help the user preserve logs before anything else.
+If there are signs of active compromise, lead with that, advise disconnecting the host from the network (keeping it powered on to preserve evidence) and copying the logs before changing anything.
 
-### 6. Remediate
+### 5. Remediate
 
-Apply only what the user approved, one change at a time: state the command, run it, verify with the same check that produced the finding, and note how to roll it back. Changes that can lock the user out (SSH config, firewall default-deny, disabling password login) need a second session open or console access first; confirm that before running them.
+Apply only what the user approved, one change at a time: command, run, re-check with the same `report.py` row or section, rollback note. Changes that can lock the user out (sshd, firewall default-deny) need a second open session or console access first: confirm before running.
 
-Done when: each approved finding is re-checked and shows the fixed state, and the brief is updated with what changed.
+Done when: a fresh snapshot + `report.py` shows each approved row fixed.
 
-### 7. Baseline and loop
-
-After remediation, take a fresh snapshot and accept it as the new baseline:
+### 6. Baseline
 
 ```bash
-python3 scripts/triage.py --snapshot <new snapshot> --accept-baseline
+bash scripts/collect_<os>.sh > $D/snapshot-$(date +%F)-after.txt && python3 scripts/report.py $D/snapshot-$(date +%F)-after.txt --accept-baseline
 ```
 
-If the user wants recurring monitoring (a local LLM checking periodically and escalating to Claude Code), follow [references/loop.md](references/loop.md). It also covers watching other projects' logs for staleness and errors.
+Save the brief to `~/.security-audit/reports/<date>-<host>.md`.
 
-Save the final brief to `~/.security-audit/reports/<date>.md` so the next audit can compare.
+### 7. Learn from feedback
+
+After the brief, the user's reactions are training data for this skill. When they say a row was wrong, noisy, missing or unclear, or that the brief format should change:
+
+1. Decide where the fix belongs: a rule in `scripts/report.py` (false positive/negative, new check), a collector section (missing data), the brief template above (format), or a reference file (wrong advice).
+2. Make the change in this skill's own files (`<skill dir>`: the folder this SKILL.md lives in), re-run `report.py` on the same snapshot to show the effect, and add one line to [CHANGELOG.md](CHANGELOG.md): date, feedback, change.
+3. Show the user the diff and ask before committing it; if the skill lives in a git repo, commit with a message that quotes the feedback.
+
+Host-specific decisions ("port 8096 is Jellyfin, intended") are not skill changes: write them to `~/.security-audit/<host>/accepted.md` and read that file at the start of every audit of that host.
 
 ## Scripts
 
-| Script | What it does |
-|--------|--------------|
-| `scripts/collect_macos.sh` | Read-only snapshot of a macOS host, sectioned `=== name ===` |
+| Script | Purpose |
+|--------|---------|
+| `scripts/collect_macos.sh` | Read-only raw snapshot of a Mac, sections `=== name ===` |
 | `scripts/collect_debian.sh` | Same for Debian/Ubuntu/Raspberry Pi OS |
-| `scripts/triage.py` | Drift vs baseline, log watch, optional local-LLM triage, escalation (notify / Claude Code). Stdlib only. `--help` for flags |
+| `scripts/report.py` | Rule-checks a snapshot into the compact summary, drift vs baseline, `--section`, `--accept-baseline`. Stdlib only |
 
-Sections named `drift:*` in the snapshot are the ones compared against the baseline; keep that prefix if you add checks.
+Sections named `drift:*` are diffed against the baseline: keep only stable lines there (no PIDs, timestamps, counters).

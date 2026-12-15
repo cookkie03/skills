@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Read-only security snapshot of a Debian / Ubuntu / Raspberry Pi OS host.
 # Output: plain text, one "=== name ===" header per section, on stdout.
-# Sections prefixed "drift:" are compared against the baseline by triage.py,
+# Sections prefixed "drift:" are compared against the baseline by report.py,
 # so they only contain stable lines (no PIDs, counters or timestamps).
 # Set AUDIT_SUDO=1 to use passwordless sudo for root-only sections.
 # This script never changes system state.
@@ -39,7 +39,7 @@ if have apt-get; then
 fi
 [ -f /var/run/reboot-required ] && echo "reboot_required: yes ($(tr '\n' ' ' < /var/run/reboot-required.pkgs 2>/dev/null))" || echo "reboot_required: no"
 echo "running_kernel: $(uname -r)"
-ls -1 /boot/vmlinuz-* 2>/dev/null | sed 's|/boot/vmlinuz-|installed_kernel: |' | tail -n 3
+echo "newest_installed_kernel: $(ls -1 /boot/vmlinuz-* 2>/dev/null | sed 's|/boot/vmlinuz-||' | sort -V | tail -n 1)"
 
 section auto_updates
 dpkg -s unattended-upgrades >/dev/null 2>&1 && echo "unattended-upgrades: installed" || echo "unattended-upgrades: NOT installed"
@@ -127,7 +127,7 @@ if have systemctl; then
   systemctl --user list-unit-files --state=enabled --no-legend 2>/dev/null | awk '{print "user-unit:", $1}'
 fi
 find /etc/cron.d /etc/cron.hourly /etc/cron.daily /etc/cron.weekly /etc/cron.monthly -type f 2>/dev/null | sort | sed 's/^/cron: /'
-crontab -l 2>/dev/null | grep -Ev '^\s*(#|$)' | sed 's/^/user-crontab: /'
+crontab -l ${SUDO_USER:+-u "$SUDO_USER"} 2>/dev/null | grep -Ev '^\s*(#|$)' | sed 's/^/user-crontab: /'
 ls -1 /var/spool/cron/crontabs 2>/dev/null | sed 's/^/crontab-owner: /'
 grep -hv '^\s*#' /etc/ld.so.preload 2>/dev/null | sed 's/^/LD_PRELOAD: /'
 

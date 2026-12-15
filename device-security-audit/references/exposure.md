@@ -1,6 +1,6 @@
-# Exposure and simulated attacks
+# Outside view: what an attacker would see
 
-Goal: know exactly how each host answers from three vantage points (**LAN**, **tailnet**, **internet**) and compare with what the user intends. Every probe here targets the user's own hosts and the user's own public IP only.
+This is the reconnaissance phase of an attack, done by the owner: discover what answers and how it is configured, never break in. Goal: know exactly how each host answers from three vantage points (**LAN**, **tailnet**, **internet**) and compare with what the user intends. Every probe here targets the user's own hosts and the user's own public IP only.
 
 ## 1. Intent
 
