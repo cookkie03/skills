@@ -25,7 +25,13 @@ OS=$(uname -s)
 ROOT=no; [ "$(id -u)" = "0" ] && ROOT=yes
 REAL_USER=${SUDO_USER:-$(id -un)}
 REAL_HOME=$(eval echo "~$REAL_USER")
-export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin:$REAL_HOME/.local/bin"
+# Security: as root, only run root-owned system binaries. Anything in user-writable
+# places (Homebrew, ~/.local, ~/.cargo, /usr/local on macOS) runs only via as_user,
+# otherwise whoever can write there could get root through the sudo rule.
+SYS_PATH="/usr/sbin:/usr/bin:/sbin:/bin"
+[ "$OS" = Linux ] && SYS_PATH="/usr/local/sbin:/usr/local/bin:$SYS_PATH"   # root-owned on Debian
+USER_PATH="/opt/homebrew/bin:/usr/local/bin:$REAL_HOME/.local/bin:$REAL_HOME/.cargo/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+if [ "$ROOT" = yes ]; then export PATH="$SYS_PATH"; else export PATH="$USER_PATH"; fi
 HOST=$(hostname -s 2>/dev/null || hostname)
 LOGDIR="$REAL_HOME/.security-audit/$HOST"
 mkdir -p "$LOGDIR"
@@ -34,13 +40,14 @@ LOG="$LOGDIR/update-$(date +%F).log"
 [ "$ROOT" = yes ] && [ "$REAL_USER" != root ] && chown -R "$REAL_USER" "$REAL_HOME/.security-audit" 2>/dev/null
 
 say() { printf '%-4s %-10s %s\n' "$1" "$2" "$3"; }
-have() { command -v "$1" >/dev/null 2>&1; }
+have() { command -v "$1" >/dev/null 2>&1; }                          # system tool
+uhave() { as_user bash -c "command -v $1" >/dev/null 2>&1; }          # user tool
 logrun() { echo "\$ $*" >> "$LOG"; "$@" >> "$LOG" 2>&1; }
 as_user() {
   if [ "$ROOT" = yes ] && [ "$REAL_USER" != root ]; then
-    sudo -u "$REAL_USER" -H env PATH="$PATH" HOME="$REAL_HOME" "$@"
+    sudo -u "$REAL_USER" -H env PATH="$USER_PATH" HOME="$REAL_HOME" "$@"
   else
-    "$@"
+    env PATH="$USER_PATH" "$@"
   fi
 }
 join() { tr '\n' ' ' | sed 's/ *$//; s/  */ /g'; }
@@ -142,7 +149,7 @@ macos() {
     say SKIP macos "no root: macOS updates not checked (set up install_sudo.sh)"
   fi
 
-  if have brew; then
+  if uhave brew; then
     logrun as_user brew update --quiet || say FAIL brew "brew update failed"
     out=$(as_user brew outdated --quiet 2>/dev/null)
     if [ -z "$out" ]; then
@@ -163,7 +170,7 @@ macos() {
     say SKIP brew "not installed"
   fi
 
-  if have mas; then
+  if uhave mas; then
     out=$(as_user mas outdated 2>/dev/null)
     if [ -z "$out" ]; then say INFO appstore "App Store apps up to date"
     elif [ "$MODE" = apply ]; then
@@ -176,7 +183,7 @@ macos() {
 
   # Apps that neither Homebrew nor the App Store manage: their own updater is the only path.
   casks=""
-  have brew && casks=$(as_user brew info --cask --installed --json=v2 2>/dev/null \
+  uhave brew && casks=$(as_user brew info --cask --installed --json=v2 2>/dev/null \
     | /usr/bin/python3 -c 'import json,sys
 for c in json.load(sys.stdin)["casks"]:
     for a in c.get("artifacts", []):
@@ -202,7 +209,7 @@ for c in json.load(sys.stdin)["casks"]:
 
 # ---------------------------------------------------------------- both
 common() {
-  if have pipx; then
+  if uhave pipx; then
     if [ "$MODE" = apply ]; then
       logrun as_user pipx upgrade-all && say DONE pipx "all pipx apps upgraded" || say FAIL pipx "pipx upgrade-all failed"
     else say INFO pipx "$(as_user pipx list --short 2>/dev/null | wc -l | tr -d ' ') pipx app(s), checked on --apply"; fi
@@ -302,7 +309,7 @@ eol() {
   python3 - "$inv" "${EOL_API:-https://endoflife.date/api}" <<'PY' | while IFS="$(printf '\t')" read -r st area msg; do say "$st" "$area" "$msg"; done
 import datetime, json, sys, urllib.request
 inv, api = sys.argv[1], sys.argv[2].rstrip("/")
-today, cache, seen = datetime.date.today(), {}, set()
+today, cache, seen, unknown = datetime.date.today(), {}, set(), []
 def cycles(product):
     if product not in cache:
         try:
@@ -324,7 +331,7 @@ for line in open(inv):
     seen.add(key)
     data = cycles(product)
     if data is None:
-        print(f"INFO\t{area}\t{version} ({source}): support status unknown, endoflife.date not reachable")
+        unknown.append(f"{area} {version} ({source})")
         continue
     # Match the most specific cycle: "3.12", then "22" / "15" / "12".
     cyc = next((c for c in data if str(c["cycle"]) == ".".join(nums[:2])), None) \
@@ -338,6 +345,8 @@ for line in open(inv):
         print(f"TODO\t{area}\t{version} ({source}) is end-of-life{since}, no more security fixes (current: {latest})")
     elif isinstance(eol, str) and (datetime.date.fromisoformat(eol) - today).days < 90:
         print(f"INFO\t{area}\t{version} ({source}) reaches end-of-life on {eol}")
+if unknown:
+    print("INFO\teol\tendoflife.date not reachable, support status unknown for: " + ", ".join(unknown))
 PY
   rm -f "$inv"
 }

@@ -23,11 +23,20 @@ as_root() { if [ -n "$SUDO" ] || [ "$(id -u)" = "0" ]; then $SUDO "$@"; else ech
 # When run with sudo, still inspect the invoking user's home.
 USER_HOME=$(eval echo "~${SUDO_USER:-$(id -un)}")
 # Homebrew and mas refuse to run as root: run them as the invoking user.
-as_user() { if [ "$(id -u)" = "0" ] && [ -n "${SUDO_USER:-}" ]; then sudo -u "$SUDO_USER" -H "$@"; else "$@"; fi; }
-BREW=$(command -v brew || ls /opt/homebrew/bin/brew /usr/local/bin/brew 2>/dev/null | head -n 1)
+# Security: as root, run only root-owned system binaries; Homebrew, Docker and Tailscale
+# live in user-writable places and run only as the invoking user.
+USER_PATH="/opt/homebrew/bin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+if [ "$(id -u)" = "0" ]; then export PATH="/usr/sbin:/usr/bin:/sbin:/bin:/usr/libexec"; fi
+as_user() {
+  if [ "$(id -u)" = "0" ]; then
+    [ -n "${SUDO_USER:-}" ] && sudo -u "$SUDO_USER" -H env PATH="$USER_PATH" "$@"
+  else env PATH="$USER_PATH" "$@"; fi
+}
+uhave() { as_user /bin/bash -c "command -v $1" >/dev/null 2>&1; }
+BREW=""; for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do [ -x "$b" ] && BREW=$b && break; done
 FW=/usr/libexec/ApplicationFirewall/socketfilterfw
 TS=tailscale
-have tailscale || TS=/Applications/Tailscale.app/Contents/MacOS/Tailscale
+uhave tailscale || TS=/Applications/Tailscale.app/Contents/MacOS/Tailscale
 
 section meta
 echo "host: $(scutil --get LocalHostName 2>/dev/null || hostname -s)"
@@ -52,7 +61,7 @@ if [ -n "$BREW" ]; then
   echo "--- brew outdated"
   as_user "$BREW" outdated --verbose 2>/dev/null | head -n 60
 fi
-have mas && { echo "--- mas outdated"; as_user mas outdated 2>/dev/null | head -n 30; }
+uhave mas && { echo "--- mas outdated"; as_user mas outdated 2>/dev/null | head -n 30; }
 have xprotect && xprotect version 2>/dev/null | head -n 3
 
 section integrity
@@ -84,17 +93,17 @@ section listening_all_users
 as_root lsof -nP -iTCP -sTCP:LISTEN 2>/dev/null | awk 'NR>1 {print $1, $3, $9}' | sort -u
 
 section docker
-if have docker; then
-  docker ps --format '{{.Names}}\t{{.Image}}\t{{.Ports}}' 2>&1 | head -n 40
+if uhave docker; then
+  as_user docker ps --format '{{.Names}}\t{{.Image}}\t{{.Ports}}' 2>&1 | head -n 40
 else
   echo "docker: not installed"
 fi
 
 section tailscale
-if have "$TS" || [ -x "$TS" ]; then
-  "$TS" status 2>&1 | head -n 20
-  echo "--- serve"; "$TS" serve status 2>&1 | head -n 10
-  echo "--- funnel"; "$TS" funnel status 2>&1 | head -n 10
+if uhave "$TS" || [ -x "$TS" ]; then
+  as_user "$TS" status 2>&1 | head -n 20
+  echo "--- serve"; as_user "$TS" serve status 2>&1 | head -n 10
+  echo "--- funnel"; as_user "$TS" funnel status 2>&1 | head -n 10
 else
   echo "tailscale: not installed"
 fi

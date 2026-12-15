@@ -14,7 +14,7 @@ It copies `collect_<os>.sh` and `update.sh` to root-owned `/opt/device-security-
 
 ## 2. Scope of the machine (user)
 
-Ask once, as one list: what the machine is for, which services it must offer and to whom (only itself / LAN / tailnet / internet), which remote access the user really uses (SSH, Screen Sharing, file sharing), which admin accounts and SSH keys are theirs. Everything outside the answer is a candidate for removal.
+Ask once, as one list: what the machine is for, which services it must offer and to whom (only itself / LAN / tailnet / internet), which remote access the user really uses (SSH, Screen Sharing, file sharing), which admin accounts and SSH keys are theirs, and which folders hold their code projects (written as `Progetti: ~/code, ~/work` in `## Scopo`). Everything outside the answer is a candidate for removal.
 
 ## 3. Plan file
 

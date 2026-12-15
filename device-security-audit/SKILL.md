@@ -3,7 +3,7 @@ name: device-security-audit
 description: Periodic security audit and stable updates of this machine (macOS or Debian/Ubuntu), with a short brief.
 disable-model-invocation: true
 metadata:
-  version: 0.4.0
+  version: 0.5.0
   last_updated: 2026-12-15
 ---
 
@@ -46,6 +46,8 @@ Without the sudo rule root-only parts come back as `SKIP`/`GAP`: list them under
 
 `python3 $S/report.py $F` → one line per check (`FAIL` / `WARN` / `GAP` / `INFO`, then all `OK` on one line), `SURFACE` count with trend, drift vs baseline, `EMPTY` sections. Read this, not the raw snapshot; open raw data only for a flagged row: `report.py $F --section <name>`.
 
+Projects: if `## Scopo` has a `Progetti:` line, run `python3 $S/projects.py <those folders>` (as the user, never with sudo): vulnerable dependencies and end-of-life runtime pins per project, warnings only. Its `WARN` / `GAP` lines go into the brief's **Progetti** line, not the table.
+
 ### 4. Judge
 
 For each `FAIL` / `WARN` / `GAP` row and drift line: skip it if `## Accettati` in the plan covers it; otherwise confirm it with evidence and take the fix from [references/macos.md](references/macos.md) or [references/debian.md](references/debian.md). Look by hand only where the script is blind: `GAP` / `EMPTY` sections, `INFO` lists (unfamiliar persistence items, keys, users, login IPs), anything odd in what you opened.
@@ -65,6 +67,7 @@ In the user's language, saved to `~/.security-audit/reports/<date>-<host>.md` an
 **Esito**: <1 line> · **Compromissione**: nessun indizio | sospetta: <why>
 **Aggiornamenti**: <n> installati (<areas>) · da fare: <TODO items or "nessuno">
 **Superficie**: <SURFACE n (Δ)> · **Prossimo passo**: <top item of Da fare>
+**Progetti**: <n warning: project → issue, ...> | nessun avviso
 
 | # | Sev | Problema | Prova | Perché conta | Fix |
 |---|-----|----------|-------|--------------|-----|
@@ -82,4 +85,4 @@ No baseline → `report.py $F --accept-baseline` and say "prima baseline" in the
 
 ## Scripts
 
-`update.sh` (`--check` / `--apply`), `collect_macos.sh` / `collect_debian.sh` (read-only snapshot, sections `=== name ===`; `drift:*` sections hold only stable lines), `report.py` (summary, `--section`, `--accept-baseline`), `install_sudo.sh` (setup only).
+`update.sh` (`--check` / `--apply`), `collect_macos.sh` / `collect_debian.sh` (read-only snapshot, sections `=== name ===`; `drift:*` sections hold only stable lines), `report.py` (summary, `--section`, `--accept-baseline`), `projects.py` (project dependencies and runtime pins, warnings only), `install_sudo.sh` (setup only).
