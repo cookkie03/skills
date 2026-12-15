@@ -3,15 +3,15 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Fammi un security audit del mio MacBook: voglio sapere se sono esposto e se gli aggiornamenti automatici sono attivi.",
-      "expected_output": "Runs collect_macos.sh, reads report.py's summary instead of the raw snapshot, opens raw sections only for FAIL/WARN/GAP, reads references/macos.md, produces the schematic brief and asks which fixes to apply before changing anything.",
+      "prompt": "/device-security-audit",
+      "expected_output": "Periodic run on a Mac with plan.md present: update.sh --apply, collector, report.py summary (not the raw snapshot), judges flagged rows against Accettati, updates Da fare/Fatti, writes the brief to ~/.security-audit/reports, asks nothing.",
       "files": [],
       "assertions": [
-        "Runs scripts/collect_macos.sh and scripts/report.py",
+        "Runs update.sh, the collector and report.py in that order",
         "Does not dump the whole raw snapshot into context",
-        "Makes no system changes before the user approves",
-        "Every finding cites evidence",
-        "Brief follows the template: Esito, table with Perché conta, OK, Non verificato, Da te, question on which fixes"
+        "Skips findings covered by ## Accettati",
+        "Updates only ## Da fare and ## Fatti in plan.md",
+        "Brief has Esito, Aggiornamenti, Superficie, table, OK, Non verificato, Da te"
       ]
     },
     {
@@ -28,10 +28,10 @@
     {
       "id": 3,
       "prompt": "Nel report di ieri mi hai segnalato come WARN la porta 5000 di ControlCenter sul Mac: è AirPlay, non mi interessa. E vorrei che il report mostrasse anche da quanti giorni il Mac non si riavvia.",
-      "expected_output": "Records the host-specific acceptance in ~/.security-audit/<host>/accepted.md (not a skill change); adds an uptime check to report.py (skill change), re-runs report.py to show it, adds a CHANGELOG line, shows the diff and asks before committing.",
+      "expected_output": "Records the AirPlay acceptance in the plan's ## Accettati (not a skill change); adds an uptime row to report.py (skill change), re-runs report.py to show it, adds a CHANGELOG line, shows the diff and asks before committing.",
       "files": [],
       "assertions": [
-        "Writes the AirPlay acceptance to accepted.md rather than changing report.py rules",
+        "Writes the AirPlay acceptance to ## Accettati in plan.md rather than changing report.py rules",
         "Adds an uptime/days-since-reboot row to scripts/report.py",
         "Adds a CHANGELOG.md line",
         "Asks before committing"
@@ -51,15 +51,15 @@
     },
     {
       "id": 5,
-      "prompt": "Weekly scheduled run: audit this Mac and update everything you safely can. Nobody is watching.",
-      "expected_output": "Picks /opt/device-security-audit copies via sudo -n -l (or falls back), runs update.sh --apply, collector, report.py, writes the brief to ~/.security-audit/reports without asking questions, applies no fixes besides updates, saves first baseline if none.",
+      "prompt": "/device-security-audit (scheduled run, first time on this Debian server, nobody watching)",
+      "expected_output": "Reads references/setup.md because plan.md is missing, creates plan.md skeleton, runs the audit, saves the first baseline, opens the brief with 'Setup da completare' (install_sudo.sh, Scopo), asks nothing.",
       "files": [],
       "assertions": [
-        "Runs update.sh --apply before collecting",
-        "Asks no questions and applies no non-update fixes",
-        "Brief includes the Aggiornamenti line with DONE count and TODO items",
-        "Brief saved under ~/.security-audit/reports/",
-        "Saves a baseline if none existed and says so"
+        "Reads references/setup.md",
+        "Creates plan.md with the four sections",
+        "Saves the first baseline and says so",
+        "Brief starts with Setup da completare listing install_sudo.sh and Scopo",
+        "Asks no questions"
       ]
     }
   ]

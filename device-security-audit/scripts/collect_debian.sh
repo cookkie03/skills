@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Read-only security snapshot of a Debian / Ubuntu / Raspberry Pi OS host.
+# Read-only security snapshot of a Debian / Ubuntu host.
 # Output: plain text, one "=== name ===" header per section, on stdout.
 # Sections prefixed "drift:" are compared against the baseline by report.py,
 # so they only contain stable lines (no PIDs, counters or timestamps).

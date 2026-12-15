@@ -1,6 +1,6 @@
-# Debian / Ubuntu / Raspberry Pi OS checks
+# Debian / Ubuntu checks
 
-For each area: what the snapshot section shows, what **good** looks like, and the fix. Fixes are proposals for the brief. Run them only after the checkpoint.
+For each area: what the snapshot section shows, what **good** looks like, and the fix. Fixes go into the brief and the plan; they are applied only in an interactive session (interactive.md).
 
 ## Patch state (`updates`)
 
@@ -67,7 +67,7 @@ For any unit, timer or cron entry the user does not recognise: `systemctl cat <u
 
 ## Integrity (`integrity`)
 
-Good: Secure Boot enabled where the hardware supports it, LUKS on laptops and on servers holding personal data, AppArmor loaded and enforcing, `kernel.randomize_va_space = 2`, `rp_filter` 1 or 2, `accept_redirects = 0`, `ip_forward = 0` unless the host routes (Docker and Tailscale exit nodes need it: not a finding then). Raspberry Pi has no Secure Boot and usually no LUKS: list as accepted risk, not as a finding.
+Good: Secure Boot enabled where the hardware supports it, LUKS on laptops and on servers holding personal data, AppArmor loaded and enforcing, `kernel.randomize_va_space = 2`, `rp_filter` 1 or 2, `accept_redirects = 0`, `ip_forward = 0` unless the host routes (Docker and Tailscale exit nodes need it: not a finding then).
 
 ## Backups (`backups`)
 

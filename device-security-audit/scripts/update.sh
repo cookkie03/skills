@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Update everything that can be updated safely and unattended; report the rest.
-# macOS and Debian/Ubuntu/Raspberry Pi OS. Deterministic: same input, same actions.
+# macOS and Debian/Ubuntu. Deterministic: same input, same actions.
 #
 #   update.sh --check   report what is outdated, install nothing (default; refreshes package metadata)
 #   update.sh --apply   install the stable updates, report what still needs a human
@@ -287,7 +287,7 @@ eol() {
     echo "os macos $(sw_vers -productVersion) system" >> "$inv"
   elif [ -r /etc/os-release ]; then
     . /etc/os-release
-    case "$ID" in debian|ubuntu) echo "os $ID $VERSION_ID system" >> "$inv" ;; raspbian) echo "os debian $VERSION_ID system" >> "$inv" ;; esac
+    case "$ID" in debian|ubuntu) echo "os $ID $VERSION_ID system" >> "$inv" ;; esac
   fi
   # Node / Python / Go from every place they can live
   as_user bash -c 'command -v node >/dev/null && echo "node nodejs $(node -v) PATH"' >> "$inv" 2>/dev/null

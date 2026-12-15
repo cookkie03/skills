@@ -364,6 +364,31 @@ def main(argv=None) -> int:
     oks = [f"{area}: {msg}" for st, area, msg, _ in rows if st == "OK"]
     if oks and not a.all:
         print("OK   " + " | ".join(oks))
+    # Attack surface: deterministic count of ways in, tracked per day to show the trend.
+    surf = {
+        "listeners": len({l.split()[-1] for l in r.lines("drift:listening") if addr_scope(l.split()[-1]) in ("all", "lan")}) if not r.gap("drift:listening") else 0,
+        "docker": sum(1 for l in r.lines("docker") if re.search(r"(0\.0\.0\.0|\[?::\]?):\d+->", l)),
+        "sharing": sum(1 for l in r.lines("sharing") if l.startswith("loaded: ")),
+        "funnel": 1 if "Funnel on" in r.text("tailscale") else 0,
+        "ssh_keys": len(r.lines("drift:authorized_keys")),
+        "admins": len(re.findall(r"\S+", (r.kv("drift:users", "admin") or "") + " " + (r.kv("drift:users", "group sudo") or ""))),
+        "nopasswd": sum(1 for l in r.lines("drift:sudoers") if "NOPASSWD" in l and "/opt/device-security-audit/" not in l),
+    }
+    total = sum(surf.values())
+    hist = a.state_dir.expanduser() / host / "surface.tsv"
+    today = (r.kv("meta", "collected_utc") or dt.date.today().isoformat())[:10]
+    prev = None
+    if hist.exists():
+        rows = [l.split("\t") for l in hist.read_text().splitlines() if "\t" in l]
+        older = [x for x in rows if x[0] < today]
+        prev = int(older[-1][1]) if older else None
+        rows = [x for x in rows if x[0] != today]
+    else:
+        rows = []
+    hist.parent.mkdir(parents=True, exist_ok=True)
+    hist.write_text("".join(f"{d}\t{n}\n" for d, n in rows + [[today, str(total)]]))
+    delta = "" if prev is None else f" ({total - prev:+d} vs previous run)"
+    print(f"SURFACE {total}{delta}: " + ", ".join(f"{k} {v}" for k, v in surf.items() if v))
     if base.exists():
         d = drift(s, parse(base.read_text(errors="replace")))
         print("DRIFT vs baseline: " + ("none" if not d else f"{len(d)} change(s)"))

@@ -1,6 +1,6 @@
 # macOS checks
 
-For each area: what the snapshot section shows, what **good** looks like, and the fix. Fixes are proposals for the brief. Run them only after the checkpoint.
+For each area: what the snapshot section shows, what **good** looks like, and the fix. Fixes go into the brief and the plan; they are applied only in an interactive session (interactive.md).
 
 ## Patch state and automatic updates (`updates`)
 
