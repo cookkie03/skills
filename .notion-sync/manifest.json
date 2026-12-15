@@ -164,6 +164,13 @@
       "notion_last_edited_time": "2026-11-11T14:34:00.000Z",
       "repository_path": "Wiki/workspace-setup/SKILL.md"
     },
+    "github-skills:local:device-security-audit": {
+      "page_id": "4372e441-b0e5-81c1-9bf1-e4a41b0ad527",
+      "fingerprint": "57bae6e36231697d5a41267718a22ee474d577ca0f4012e5ad200d07fd5d266a",
+      "files_hash": "368ae9cd2ff1990f7a71f50ba502806b542602fe2f839101aa10ab617ab828f8",
+      "notion_last_edited_time": "2026-12-15T15:33:00.000Z",
+      "repository_path": "device-security-audit/SKILL.md"
+    },
     "github-skills:local:provider-privacy-analysis": {
       "page_id": "4152e441-b0e5-8165-b3af-da3b4f7b30b3",
       "fingerprint": "e1e1dd841c733393874f0d57d3f49278ac4531a17e73614c8827f123d717fb86",
@@ -271,9 +278,9 @@
     },
     "github-skills:third_party:mattpocock/skills:implement": {
       "page_id": "4152e441-b0e5-81c3-96d0-f77ff0ba4e2b",
-      "fingerprint": "d11d833cf083a864a7219d0b936651a85d9635cc2a6ded43485c7f67f5d4acf6",
+      "fingerprint": "4356c4f9e292204a87a08841ce34d054b19d31addc949fa9483a1220a62d58cd",
       "files_hash": "f884b5781230d83241150326b8f354bc3a7d16680f903bf5bd885bebb0ca7292",
-      "notion_last_edited_time": "2026-12-11T23:44:00.000Z",
+      "notion_last_edited_time": "2026-12-15T15:33:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/implement/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:implement-spec": {
@@ -367,19 +374,19 @@
       "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/wizard/SKILL.md"
     },
-    "github-skills:third_party:mattpocock/skills:chief-of-staff": {
-      "page_id": "4162e441-b0e5-816e-9ad5-e0cb2788f12c",
-      "fingerprint": "8ba56472bd012ddf55fafe4242de2d23537070a56ba4a411257cce5e0f359b11",
-      "files_hash": "213d1fd4f1f28ce0fc049c8d2114ad74715836e8fbfed75529c4e26dfa717c7a",
-      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
-      "repository_path": "third_party/mattpocock/skills/in-progress/chief-of-staff/SKILL.md"
-    },
     "github-skills:third_party:mattpocock/skills:claude-handoff": {
       "page_id": "4162e441-b0e5-8129-996f-eac49e21f50e",
       "fingerprint": "eef115495aadf30f98ccbeecd14f76bd57044e9c237d5818d54efd4f886442b2",
       "files_hash": "01a896413b58c8a2f8468663a9fd3a65ffe2c26d5112e9eed714636ec22e9e64",
       "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
       "repository_path": "third_party/mattpocock/skills/in-progress/claude-handoff/SKILL.md"
+    },
+    "github-skills:third_party:mattpocock/skills:ea": {
+      "page_id": "4372e441-b0e5-81d2-9935-ef563460a8ef",
+      "fingerprint": "df108daae9b2fbcdb3afcd77279540cdbcc79c7e99627acd25bee84e65552bbf",
+      "files_hash": "af5ad30f6386191b4362c28e23b131b7f13f742ab6c48585cabfa3494d7c09a8",
+      "notion_last_edited_time": "2026-12-15T15:33:00.000Z",
+      "repository_path": "third_party/mattpocock/skills/in-progress/ea/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:loop-me": {
       "page_id": "4162e441-b0e5-81e3-8b96-eaeffd354377",
@@ -1173,5 +1180,5 @@
       "repository_path": "third_party/emilkowalski/skills/write-swift/SKILL.md"
     }
   },
-  "last_sync_utc": "2026-12-15T07:41:55Z"
+  "last_sync_utc": "2026-12-15T15:33:44Z"
 }
