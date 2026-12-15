@@ -1,116 +1,149 @@
 ---
 name: device-security-audit
-description: Defensive security audit and hardening of the user's own machines (macOS laptops, Debian/Ubuntu servers, Raspberry Pi, homelab boxes). Use when the user asks to audit, harden, patch or check the security of their devices, asks "am I exposed?" or "was I hacked?", wants to look for intrusions in logs, reduce attack surface, turn on automatic updates, or see their hosts the way an attacker would.
+description: Defensive security audit, hardening and full software update of the machine the agent is running on (macOS or Debian/Ubuntu/Raspberry Pi OS). Use when the user asks to audit, harden, patch or update their device, asks "am I exposed?" or "was I hacked?", wants to look for intrusions in logs, reduce attack surface, update OS, apps and language runtimes, or see their machine the way an attacker would. Also the task of a scheduled weekly security run.
 metadata:
-  version: 0.2.0
+  version: 0.3.0
   last_updated: 2026-12-15
 ---
 
 # Device Security Audit
 
-Audit the user's **own** devices like a careful sysadmin: a script collects, a script pre-checks, you judge only what it flags, every finding has evidence, nothing changes until the user approves, and a **baseline** is left behind so the next audit shows **drift**.
+Audit **this** machine (the one you are running on) like a careful sysadmin: update everything that updates safely, collect with a script, pre-check with a script, judge only what it flags, prove every finding, change nothing else without the user, and keep a **baseline** so the next run shows **drift**. Install the skill on each device that should be audited.
 
-## Where it runs
+## Modes
 
-- **On the device being audited**, in a local agent with a shell (Claude Code in the terminal or desktop app on the Mac; Claude Code on the Debian box, or over SSH from the Mac). A cloud session audits only its own container: tell the user to run the skill on the device instead.
-- **Remote hosts**: from the machine you run on, pipe the collector over SSH: `ssh host 'bash -s' < scripts/collect_debian.sh > snapshot.txt`.
-- **Permissions**: the collectors and `report.py` are read-only. Without root some sections come back as `GAP` (firewall rules, effective sshd config, auth logs, system persistence). For full coverage ask the user to run the collector themselves in their own terminal with `sudo` (the agent cannot type their password): `sudo bash <skill>/scripts/collect_debian.sh > ~/.security-audit/<host>/snapshot-<date>.txt`, then continue from that file. Remediation commands need sudo too: propose them, and let the user run them or approve each one.
+- **Autonomous** (a scheduled run, or the prompt says so): no questions. Apply stable updates (step 1), audit, write the brief, stop. Other fixes are only proposed in the brief.
+- **Interactive** (the user is in the chat): same steps, then apply the fixes the user picks from the brief (step 6) and the outside view (step 4) if a second machine is available.
+
+## Root access
+
+Full coverage needs root (OS updates, firewall rules, effective sshd config, auth logs). The agent cannot type a password, so the user runs once, in their own terminal:
+
+```bash
+sudo bash <skill dir>/scripts/install_sudo.sh
+```
+
+It copies `collect_<os>.sh` and `update.sh` to root-owned `/opt/device-security-audit/` and adds a sudoers rule that lets this user run **only those two files** as root without a password. Root-owned copies are what makes the rule safe: nobody can edit what it runs without already being root. Re-run it after the skill's scripts change; `--remove` undoes it.
+
+Pick the privileged copies when the rule is installed, the skill's own scripts otherwise (root-only sections then show as `GAP`):
+
+```bash
+S=<skill dir>/scripts; P=/opt/device-security-audit
+OSC=$([ "$(uname -s)" = Darwin ] && echo macos || echo debian)
+if sudo -n -l $P/update.sh >/dev/null 2>&1; then
+  UPDATE="sudo -n $P/update.sh"; COLLECT="sudo -n $P/collect.sh"
+else
+  UPDATE="bash $S/update.sh";    COLLECT="bash $S/collect_$OSC.sh"
+fi
+```
+
+If the privileged copies are in use and `cmp -s $S/update.sh $P/update.sh` fails, the installed copies are stale: add a brief row asking the user to re-run `install_sudo.sh`.
 
 ## Leading words
 
-- **Baseline**: the last approved snapshot of a host, in `~/.security-audit/<host>/baseline.txt`.
+- **Baseline**: the last approved snapshot, `~/.security-audit/<host>/baseline.txt`.
 - **Drift**: what changed since the baseline in users, SSH keys, sudoers, listening ports and persistence. Presumed suspicious until the user explains it.
-- **Exposure**: every way a host can be reached: listening sockets, Docker published ports, Tailscale serve/funnel, router port forwards, sharing services.
-- **Brief**: the one report the user reads (format below). Never raw command output.
+- **Exposure**: every way the machine can be reached: listening sockets, Docker published ports, Tailscale serve/funnel, router port forwards, sharing services.
+- **Brief**: the one report the user reads (format in step 5). Never raw command output.
 
 ## Workflow
 
-### 1. Collect
+### 1. Update
 
 ```bash
-H=$(hostname -s); D=~/.security-audit/$H; mkdir -p $D
-bash scripts/collect_macos.sh  > $D/snapshot-$(date +%F).txt 2>/dev/null   # macOS  (AUDIT_SLOW=1 also checks pending macOS updates)
-bash scripts/collect_debian.sh > $D/snapshot-$(date +%F).txt 2>/dev/null   # Debian / Ubuntu / Raspberry Pi OS
+$UPDATE --apply      # without root only user-level managers (brew, mas, pipx, uv, ...) are updated
 ```
 
-Done when: every in-scope host has a snapshot file.
+`update.sh` is deterministic and moves everything to its **stable channel**, with no versions or dates written in it:
+- **Updated automatically**: OS packages (apt; macOS updates that need no restart), Homebrew formulae and casks, App Store apps (`mas`), snap, flatpak, pipx, uv tools and Python, rustup stable, mise tools per their pins, nvm default Node to latest LTS, pyenv global Python to latest stable, npm global packages.
+- **Only reported**: anything that needs a restart (macOS updates get downloaded so the restart installs them, kernel), apt packages held back, firmware, Docker images, apps with no known updater.
 
-### 2. Pre-check (token budget)
+Older runtime versions stay installed, so existing projects keep working. The OS's own Python is never touched.
+
+Output is one line per item: `DONE` / `TODO` / `FAIL` / `INFO` / `SKIP`. Carry every `DONE` (as one line) and every `TODO` / `FAIL` into the brief. In interactive mode use `--check` first if the user wants to see the list before installing.
+
+Done when: the updater ran and you have its summary.
+
+### 2. Collect
 
 ```bash
-python3 scripts/report.py $D/snapshot-<date>.txt
+D=~/.security-audit/$(hostname -s); mkdir -p $D; F=$D/snapshot-$(date +%F).txt
+$COLLECT > $F 2>/dev/null
 ```
 
-It prints one line per check (`FAIL` / `WARN` / `GAP` / `INFO`, then all `OK` on one line), the drift vs baseline and the `EMPTY` sections. **Read this, not the raw snapshot.** Open raw data only where the summary points: `report.py <snapshot> --section <name>` (the section name is in brackets at the end of each row).
+Logs cover the last 7 days (SSH, sudo, local login failures, screen sharing, XProtect on macOS, journal errors and firewall blocks on Debian).
+
+Done when: the snapshot file exists and is non-empty.
+
+### 3. Pre-check (token budget)
+
+```bash
+python3 $S/report.py $F
+```
+
+It prints one line per check (`FAIL` / `WARN` / `GAP` / `INFO`, then all `OK` on one line), the drift vs baseline and the `EMPTY` sections. **Read this, not the raw snapshot.** Open raw data only where the summary points: `report.py $F --section <name>` (the section name is in brackets at the end of each row). Read `~/.security-audit/<host>/accepted.md` if it exists: those are known, user-approved exceptions.
 
 Then go beyond the script by hand, only where it is blind:
-- every `GAP` and `EMPTY` section: say why it is empty or check another way;
-- `INFO` lists the script cannot judge: unknown persistence items, authorized keys, login users, accepted logins: ask the user about anything they might not recognise;
+- every `GAP` and `EMPTY` section: say why, or check another way;
+- `INFO` lists the script cannot judge (persistence items, authorized keys, login users, accepted logins): flag what looks unfamiliar for the user to confirm;
 - anything in the snapshot that looks odd to you even if no rule fired.
 
-Each platform reference has the what-good-looks-like and the fix for every row: [references/macos.md](references/macos.md), [references/debian.md](references/debian.md).
+The platform references have what-good-looks-like and the fix for every row: [references/macos.md](references/macos.md), [references/debian.md](references/debian.md).
 
-Done when: every `FAIL` / `WARN` / `GAP` row and every drift line is either confirmed with evidence, explained, or marked as needing the user's input.
+Done when: every `FAIL` / `WARN` / `GAP` row and every drift line is confirmed with evidence, explained, or put to the user.
 
-### 3. Outside view
+### 4. Outside view (interactive only)
 
-Check how each host answers from another machine of the user's: on the LAN, on the tailnet and from the internet. Then run the configuration self-tests (`lynis`, `ssh-audit`). Steps in [references/exposure.md](references/exposure.md). Ask before installing any tool. Skip with a `GAP` line if no second machine is available.
+With a second machine of the user's: scan this one from the LAN, the tailnet and the internet, and run `lynis` / `ssh-audit` ([references/exposure.md](references/exposure.md)). Ask before installing tools. In autonomous mode skip it and list it under "Non verificato".
 
-Done when: for every host you know which ports answer from each vantage point and whether that matches what the user intends.
+### 5. Brief
 
-### 4. Brief (single checkpoint)
-
-One brief, in the user's language, as short as the facts allow. Schematic, but each row says *why it matters* in a few words, so the user can decide without opening anything else:
+Write it in the user's language, as short as the facts allow: schematic, but each row says *why it matters* in a few words so the user can decide without opening anything else. Save it to `~/.security-audit/reports/<date>-<host>.md` and print it.
 
 ```markdown
-# Audit <host(s)> · <date> · 🔴/🟠/🟢
+# Audit <host> · <date> · 🔴/🟠/🟢
 **Esito**: <1 line: overall posture> · **Compromissione**: nessun indizio | sospetta: <why>
+**Aggiornamenti**: <n> installati (<areas>) · da fare: <TODO items, or "nessuno">
 
 | # | Sev | Problema | Prova | Perché conta | Fix |
 |---|-----|----------|-------|--------------|-----|
 | 1 | 🔴 | Postgres pubblicato su 0.0.0.0 | `0.0.0.0:5432->5432` | Docker scavalca ufw: DB raggiungibile da tutta la LAN | `127.0.0.1:5432:5432` nel compose |
 
-**OK**: <area ✓, area ✓, ...> (one line)
-**Non verificato**: <GAP: reason> (one line)
-**Da te**: <questions only the user can answer: unknown keys/IPs/launch items>
-
-Quali fix applico? (es. "1,3" / "tutti" / "nessuno")
+**OK**: <area ✓, area ✓, ...>
+**Non verificato**: <GAP: reason>
+**Da te**: <only what the user can answer: unknown keys / IPs / launch items, restarts to do>
 ```
 
-Severity: 🔴 = signs of compromise, or a weakness reachable from outside the host (internet or LAN) / missing security patches; 🟠 = hardening gap that needs local access or a second failure; 🟡 = hygiene. At most 10 rows: group the rest as one 🟡 row.
+No findings → the brief is the header, the OK line and nothing else. Severity: 🔴 = signs of compromise, a weakness reachable from outside the machine, or missing security updates; 🟠 = hardening gap that needs local access or a second failure; 🟡 = hygiene. At most 10 rows, group the rest into one 🟡 row.
 
-If there are signs of active compromise, lead with that, advise disconnecting the host from the network (keeping it powered on to preserve evidence) and copying the logs before changing anything.
+If there are signs of active compromise, lead with that: advise disconnecting from the network (keep it powered on to preserve evidence) and copying the logs before changing anything.
 
-### 5. Remediate
+### 6. Fix (interactive only)
 
-Apply only what the user approved, one change at a time: command, run, re-check with the same `report.py` row or section, rollback note. Changes that can lock the user out (sshd, firewall default-deny) need a second open session or console access first: confirm before running.
+Apply only the rows the user picks, one at a time: command, run, re-check with the same `report.py` row, rollback note. Changes that can lock the user out (sshd, firewall default-deny) need a second open session or console access first.
 
-Done when: a fresh snapshot + `report.py` shows each approved row fixed.
+### 7. Baseline
 
-### 6. Baseline
+- No baseline yet: save the current snapshot as the first one (`report.py $F --accept-baseline`) and say so in the brief.
+- Drift found: keep the old baseline (the drift keeps showing every run) until the user confirms it is theirs; then take a fresh snapshot and `--accept-baseline`.
 
-```bash
-bash scripts/collect_<os>.sh > $D/snapshot-$(date +%F)-after.txt && python3 scripts/report.py $D/snapshot-$(date +%F)-after.txt --accept-baseline
-```
+### 8. Learn from feedback
 
-Save the brief to `~/.security-audit/reports/<date>-<host>.md`.
+The user's reactions to a brief are training data for this skill. When they say a row was wrong, noisy, missing or unclear, or the format should change:
 
-### 7. Learn from feedback
+1. Decide where the fix belongs: a rule in `scripts/report.py`, a collector section, `scripts/update.sh`, the brief template above, or a reference file.
+2. Change the skill's own files (the folder holding this SKILL.md), re-run `report.py` on the same snapshot to show the effect, add one line to [CHANGELOG.md](CHANGELOG.md).
+3. Show the diff and ask before committing; if the scripts changed, remind the user to re-run `install_sudo.sh`.
 
-After the brief, the user's reactions are training data for this skill. When they say a row was wrong, noisy, missing or unclear, or that the brief format should change:
-
-1. Decide where the fix belongs: a rule in `scripts/report.py` (false positive/negative, new check), a collector section (missing data), the brief template above (format), or a reference file (wrong advice).
-2. Make the change in this skill's own files (`<skill dir>`: the folder this SKILL.md lives in), re-run `report.py` on the same snapshot to show the effect, and add one line to [CHANGELOG.md](CHANGELOG.md): date, feedback, change.
-3. Show the user the diff and ask before committing it; if the skill lives in a git repo, commit with a message that quotes the feedback.
-
-Host-specific decisions ("port 8096 is Jellyfin, intended") are not skill changes: write them to `~/.security-audit/<host>/accepted.md` and read that file at the start of every audit of that host.
+Exceptions that hold for this machine only ("8096 is Jellyfin, intended") go to `~/.security-audit/<host>/accepted.md`, not into the skill.
 
 ## Scripts
 
-| Script | Purpose |
-|--------|---------|
-| `scripts/collect_macos.sh` | Read-only raw snapshot of a Mac, sections `=== name ===` |
-| `scripts/collect_debian.sh` | Same for Debian/Ubuntu/Raspberry Pi OS |
-| `scripts/report.py` | Rule-checks a snapshot into the compact summary, drift vs baseline, `--section`, `--accept-baseline`. Stdlib only |
+| Script | Purpose | Root |
+|--------|---------|------|
+| `scripts/update.sh` | `--check` / `--apply` all stable updates, report the rest | for OS packages |
+| `scripts/collect_macos.sh`, `collect_debian.sh` | Read-only raw snapshot, sections `=== name ===` | for full coverage |
+| `scripts/report.py` | Rule-checked summary, drift, `--section`, `--accept-baseline` | no |
+| `scripts/install_sudo.sh` | One-time passwordless sudo for the two scripts above only | run with sudo |
 
 Sections named `drift:*` are diffed against the baseline: keep only stable lines there (no PIDs, timestamps, counters).

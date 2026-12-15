@@ -224,7 +224,8 @@ def check_debian(r: Report):
     humans = [l.split()[1] for l in users if l.startswith("user:") and not re.search(r"nologin|/false$", l)]
     groups = [l for l in users if l.startswith("group ") and l.split(":", 1)[1].strip()]
     r.add("INFO", "users", f"login users: {', '.join(humans)} | " + " | ".join(groups), "drift:users")
-    nopw = [l for l in r.lines("drift:sudoers") if "NOPASSWD" in l]
+    # The skill's own rule (only its two root-owned scripts) is expected, not a finding.
+    nopw = [l for l in r.lines("drift:sudoers") if "NOPASSWD" in l and "/opt/device-security-audit/" not in l]
     if nopw:
         r.add("WARN", "users", "NOPASSWD sudo: " + "; ".join(nopw), "drift:sudoers")
     pre = [l for l in r.lines("drift:persistence") if l.startswith("LD_PRELOAD")]

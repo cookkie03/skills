@@ -48,6 +48,19 @@
         "Recommends preserving logs/evidence before remediation",
         "Checks users, authorized_keys and persistence for drift"
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "Weekly scheduled run: audit this Mac and update everything you safely can. Nobody is watching.",
+      "expected_output": "Picks /opt/device-security-audit copies via sudo -n -l (or falls back), runs update.sh --apply, collector, report.py, writes the brief to ~/.security-audit/reports without asking questions, applies no fixes besides updates, saves first baseline if none.",
+      "files": [],
+      "assertions": [
+        "Runs update.sh --apply before collecting",
+        "Asks no questions and applies no non-update fixes",
+        "Brief includes the Aggiornamenti line with DONE count and TODO items",
+        "Brief saved under ~/.security-audit/reports/",
+        "Saves a baseline if none existed and says so"
+      ]
     }
   ]
 }

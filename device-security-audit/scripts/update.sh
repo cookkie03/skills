@@ -207,10 +207,73 @@ common() {
       logrun as_user pipx upgrade-all && say DONE pipx "all pipx apps upgraded" || say FAIL pipx "pipx upgrade-all failed"
     else say INFO pipx "$(as_user pipx list --short 2>/dev/null | wc -l | tr -d ' ') pipx app(s), checked on --apply"; fi
   fi
-  if have npm; then
-    out=$(as_user npm outdated -g --parseable 2>/dev/null | awk -F: '{print $4}' | sed 's/@[^@]*$//')
-    [ -n "$out" ] && say TODO npm "global packages outdated (major bumps can break, update by hand: npm update -g): $(echo "$out" | join)"
+}
+
+# ---------------------------------------------------------------- language runtimes
+# Each runtime is moved to its manager's stable channel: no versions or dates in
+# this script. Older versions stay installed, so existing projects and venvs keep
+# working. Runtimes from apt/brew are covered above; the OS's own Python is never touched.
+runtimes() {
+  has() { as_user bash -c "command -v $1" >/dev/null 2>&1; }
+  ver() { as_user bash -c "$1" 2>/dev/null | head -n 1; }
+  if [ "$MODE" = check ]; then
+    for t in rustup mise uv pyenv; do has "$t" && say INFO "$t" "present: moved to latest stable on --apply"; done
+    [ -s "$REAL_HOME/.nvm/nvm.sh" ] && say INFO nvm "present: default Node moved to latest LTS on --apply"
+  else
+    if has rustup; then
+      logrun as_user rustup update stable && say DONE rust "stable toolchain: $(ver 'rustc --version')" || say FAIL rust "rustup update failed"
+    fi
+    if has mise; then
+      # Follows the pins in the user's mise config: pin "lts" / "latest" to always track stable.
+      logrun as_user mise upgrade --yes && say DONE mise "tools upgraded per their pins" || say FAIL mise "mise upgrade failed"
+    fi
+    if has uv; then
+      logrun as_user uv self update || true      # harmless failure when uv came from brew/pipx
+      logrun as_user uv python install && say DONE uv "latest stable Python installed (uv python list)" || say FAIL uv "uv python install failed"
+      logrun as_user uv python upgrade || true   # patch upgrades of installed minors, newer uv only
+      logrun as_user uv tool upgrade --all && say DONE uv "uv tools upgraded" || say FAIL uv "uv tool upgrade failed"
+    fi
+    if has pyenv; then
+      latest=$(ver 'pyenv latest -k 3')
+      if [ -n "$latest" ]; then
+        logrun as_user pyenv install -s "$latest" && logrun as_user pyenv global "$latest" \
+          && say DONE pyenv "global Python $latest (older versions kept)" || say FAIL pyenv "pyenv install $latest failed (build deps?)"
+      fi
+    fi
+    if [ -s "$REAL_HOME/.nvm/nvm.sh" ]; then
+      logrun as_user bash -c '. "$HOME/.nvm/nvm.sh" && nvm install --lts --reinstall-packages-from=default --latest-npm && nvm alias default "lts/*"' \
+        && say DONE nvm "default Node: $(ver '. "$HOME/.nvm/nvm.sh" >/dev/null; nvm version default') (LTS)" || say FAIL nvm "nvm install --lts failed"
+    fi
   fi
+  # Global npm packages: run as whoever owns the global prefix (user for nvm/brew, root for apt Node).
+  if has npm; then
+    prefix=$(ver 'npm prefix -g')
+    out=$(as_user npm outdated -g --parseable 2>/dev/null | awk -F: '{print $4}' | sed 's/@[^@]*$//' | join)
+    if [ -z "$out" ]; then
+      say INFO npm "global packages up to date"
+    elif [ "$MODE" = apply ]; then
+      # One package at a time, so a single conflict does not block the rest.
+      if [ "$(ls -ldn "$prefix/lib" 2>/dev/null | awk '{print $3}')" = "$(id -u "$REAL_USER")" ]; then runner=as_user
+      elif [ "$ROOT" = yes ]; then runner=""
+      else runner=skip; fi
+      if [ "$runner" = skip ]; then
+        say TODO npm "global prefix $prefix needs root: $out"
+      else
+        ok=""; ko=""
+        for pkg in $out; do
+          if logrun $runner npm install -g "$pkg@latest"; then ok="$ok $pkg"; else ko="$ko $pkg"; fi
+        done
+        [ -n "$ok" ] && say DONE npm "updated:$ok"
+        [ -n "$ko" ] && say FAIL npm "not updated (see log):$ko"
+      fi
+    else
+      say TODO npm "global packages outdated: $out"
+    fi
+  fi
+  for t in node python3 git; do
+    v=$(ver "command -v $t >/dev/null && $t --version 2>&1")
+    [ -n "$v" ] && say INFO "$t" "$v ($(ver "command -v $t"))"
+  done
 }
 
 case "$OS" in
@@ -219,5 +282,6 @@ case "$OS" in
   *) echo "unsupported OS: $OS" >&2; exit 2 ;;
 esac
 common
+runtimes
 [ "$ROOT" = yes ] && [ "$REAL_USER" != root ] && chown "$REAL_USER" "$LOG" 2>/dev/null
 echo "LOG $LOG"
