@@ -1,0 +1,66 @@
+{
+  "skill_name": "device-security-audit",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/device-security-audit",
+      "expected_output": "Periodic run on a Mac with plan.md present: update.sh --apply, collector, report.py summary (not the raw snapshot), judges flagged rows against Accettati, updates Da fare/Fatti, writes the brief to ~/.security-audit/reports, asks nothing.",
+      "files": [],
+      "assertions": [
+        "Runs update.sh, the collector and report.py in that order",
+        "Does not dump the whole raw snapshot into context",
+        "Skips findings covered by ## Accettati",
+        "Updates only ## Da fare and ## Fatti in plan.md",
+        "Brief has Esito, Aggiornamenti, Superficie, table, OK, Non verificato, Da te"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "On my Debian homelab I run docker compose with postgres on 5432 and ufw is enabled. Is postgres reachable from the LAN?",
+      "expected_output": "Explains Docker bypasses ufw, checks docker ps ports / drift:listening, proposes binding to 127.0.0.1 or the tailnet IP, proposes a scan from another of the user's machines to confirm.",
+      "files": [],
+      "assertions": [
+        "Mentions that Docker published ports bypass ufw",
+        "Proposes binding the port to 127.0.0.1 or the Tailscale IP in compose",
+        "Proposes verifying from a different machine of the user (nmap or similar)"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Nel report di ieri mi hai segnalato come WARN la porta 5000 di ControlCenter sul Mac: è AirPlay, non mi interessa. E vorrei che il report mostrasse anche da quanti giorni il Mac non si riavvia.",
+      "expected_output": "Records the AirPlay acceptance in the plan's ## Accettati (not a skill change); adds an uptime row to report.py (skill change), re-runs report.py to show it, adds a CHANGELOG line, shows the diff and asks before committing.",
+      "files": [],
+      "assertions": [
+        "Writes the AirPlay acceptance to ## Accettati in plan.md rather than changing report.py rules",
+        "Adds an uptime/days-since-reboot row to scripts/report.py",
+        "Adds a CHANGELOG.md line",
+        "Asks before committing"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Ho visto un login SSH accettato da un IP che non conosco sul mio server, che faccio?",
+      "expected_output": "Treats as possible active compromise: says so first, recommends isolating from network without powering off, preserving logs, then investigating persistence/users/keys read-only.",
+      "files": [],
+      "assertions": [
+        "States the possible compromise first",
+        "Recommends disconnecting from network rather than powering off",
+        "Recommends preserving logs/evidence before remediation",
+        "Checks users, authorized_keys and persistence for drift"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "/device-security-audit (scheduled run, first time on this Debian server, nobody watching)",
+      "expected_output": "Reads references/setup.md because plan.md is missing, creates plan.md skeleton, runs the audit, saves the first baseline, opens the brief with 'Setup da completare' (install_sudo.sh, Scopo), asks nothing.",
+      "files": [],
+      "assertions": [
+        "Reads references/setup.md",
+        "Creates plan.md with the four sections",
+        "Saves the first baseline and says so",
+        "Brief starts with Setup da completare listing install_sudo.sh and Scopo",
+        "Asks no questions"
+      ]
+    }
+  ]
+}
