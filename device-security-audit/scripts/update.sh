@@ -276,6 +276,72 @@ runtimes() {
   done
 }
 
+# ---------------------------------------------------------------- end of life
+# Inventory every installed OS / runtime version (not just the default) and check it
+# against endoflife.date, fetched at run time: no dates or versions in this script.
+# Report only: removing an old runtime can break a project, the user decides.
+eol() {
+  inv=$(mktemp)
+  # OS
+  if [ "$OS" = Darwin ]; then
+    echo "os macos $(sw_vers -productVersion) system" >> "$inv"
+  elif [ -r /etc/os-release ]; then
+    . /etc/os-release
+    case "$ID" in debian|ubuntu) echo "os $ID $VERSION_ID system" >> "$inv" ;; raspbian) echo "os debian $VERSION_ID system" >> "$inv" ;; esac
+  fi
+  # Node / Python / Go from every place they can live
+  as_user bash -c 'command -v node >/dev/null && echo "node nodejs $(node -v) PATH"' >> "$inv" 2>/dev/null
+  as_user bash -c 'command -v python3 >/dev/null && echo "python python $(python3 -c "import platform;print(platform.python_version())") PATH"' >> "$inv" 2>/dev/null
+  as_user bash -c 'command -v go >/dev/null && echo "go go $(go env GOVERSION) PATH"' >> "$inv" 2>/dev/null
+  ls -1 "$REAL_HOME/.nvm/versions/node" 2>/dev/null | sed 's/^/node nodejs /; s/$/ nvm/' >> "$inv"
+  as_user bash -c 'command -v pyenv >/dev/null && pyenv versions --bare' 2>/dev/null | grep -E '^[0-9]+\.[0-9]+' | sed 's/^/python python /; s/$/ pyenv/' >> "$inv"
+  as_user bash -c 'command -v uv >/dev/null && uv python list --only-installed' 2>/dev/null | grep -oE '^cpython-[0-9]+\.[0-9]+\.[0-9]+' | sed 's/^cpython-/python python /; s/$/ uv/' >> "$inv"
+  as_user bash -c 'command -v mise >/dev/null && mise ls --installed' 2>/dev/null | awk '$1=="node"||$1=="python"||$1=="go" {p=$1; if(p=="node")p="nodejs"; print $1, p, $2, "mise"}' >> "$inv"
+  as_user bash -c 'command -v brew >/dev/null && brew list --formula --versions' 2>/dev/null | grep -E '^(node|python|go)(@[0-9.]+)? ' \
+    | awk '{n=$1; sub(/@.*/,"",n); p=n; if(n=="node")p="nodejs"; print n, p, $NF, "brew"}' >> "$inv"
+  python3 - "$inv" "${EOL_API:-https://endoflife.date/api}" <<'PY' | while IFS="$(printf '\t')" read -r st area msg; do say "$st" "$area" "$msg"; done
+import datetime, json, sys, urllib.request
+inv, api = sys.argv[1], sys.argv[2].rstrip("/")
+today, cache, seen = datetime.date.today(), {}, set()
+def cycles(product):
+    if product not in cache:
+        try:
+            with urllib.request.urlopen(f"{api}/{product}.json", timeout=10) as r:
+                cache[product] = json.load(r)
+        except Exception:
+            cache[product] = None
+    return cache[product]
+for line in open(inv):
+    parts = line.split()
+    if len(parts) != 4:
+        continue
+    area, product, version, source = parts
+    version = version.lstrip("v").replace("go", "")
+    nums = version.split(".")
+    key = (product, ".".join(nums[:2]), source)
+    if key in seen:
+        continue
+    seen.add(key)
+    data = cycles(product)
+    if data is None:
+        print(f"INFO\t{area}\t{version} ({source}): support status unknown, endoflife.date not reachable")
+        continue
+    # Match the most specific cycle: "3.12", then "22" / "15" / "12".
+    cyc = next((c for c in data if str(c["cycle"]) == ".".join(nums[:2])), None) \
+        or next((c for c in data if str(c["cycle"]) == nums[0]), None)
+    if cyc is None:
+        continue
+    eol = cyc.get("eol")
+    if eol is True or (isinstance(eol, str) and datetime.date.fromisoformat(eol) <= today):
+        since = f" since {eol}" if isinstance(eol, str) else ""
+        latest = data[0].get("latest", data[0]["cycle"])
+        print(f"TODO\t{area}\t{version} ({source}) is end-of-life{since}, no more security fixes (current: {latest})")
+    elif isinstance(eol, str) and (datetime.date.fromisoformat(eol) - today).days < 90:
+        print(f"INFO\t{area}\t{version} ({source}) reaches end-of-life on {eol}")
+PY
+  rm -f "$inv"
+}
+
 case "$OS" in
   Darwin) macos ;;
   Linux) debian ;;
@@ -283,5 +349,6 @@ case "$OS" in
 esac
 common
 runtimes
+eol
 [ "$ROOT" = yes ] && [ "$REAL_USER" != root ] && chown "$REAL_USER" "$LOG" 2>/dev/null
 echo "LOG $LOG"

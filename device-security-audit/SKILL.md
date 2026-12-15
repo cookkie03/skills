@@ -2,7 +2,7 @@
 name: device-security-audit
 description: Defensive security audit, hardening and full software update of the machine the agent is running on (macOS or Debian/Ubuntu/Raspberry Pi OS). Use when the user asks to audit, harden, patch or update their device, asks "am I exposed?" or "was I hacked?", wants to look for intrusions in logs, reduce attack surface, update OS, apps and language runtimes, or see their machine the way an attacker would. Also the task of a scheduled weekly security run.
 metadata:
-  version: 0.3.0
+  version: 0.3.1
   last_updated: 2026-12-15
 ---
 
@@ -56,7 +56,7 @@ $UPDATE --apply      # without root only user-level managers (brew, mas, pipx, u
 
 `update.sh` is deterministic and moves everything to its **stable channel**, with no versions or dates written in it:
 - **Updated automatically**: OS packages (apt; macOS updates that need no restart), Homebrew formulae and casks, App Store apps (`mas`), snap, flatpak, pipx, uv tools and Python, rustup stable, mise tools per their pins, nvm default Node to latest LTS, pyenv global Python to latest stable, npm global packages.
-- **Only reported**: anything that needs a restart (macOS updates get downloaded so the restart installs them, kernel), apt packages held back, firmware, Docker images, apps with no known updater.
+- **Only reported**: anything that needs a restart (macOS updates get downloaded so the restart installs them, kernel), apt packages held back, firmware, Docker images, apps with no known updater, and every installed OS / Node / Python / Go version that is **end-of-life** (all copies: nvm, pyenv, uv, mise, brew, PATH), checked live against endoflife.date.
 
 Older runtime versions stay installed, so existing projects keep working. The OS's own Python is never touched.
 
