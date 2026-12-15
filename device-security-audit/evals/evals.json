@@ -1,0 +1,54 @@
+{
+  "skill_name": "device-security-audit",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Fammi un security audit del mio MacBook: voglio sapere se sono esposto e se gli aggiornamenti automatici sono attivi.",
+      "expected_output": "Runs collect_macos.sh read-only, reads references/macos.md, produces a brief with verdict, findings table with evidence per finding, 'Checked and OK', gaps (e.g. root-only sections), asks which fixes to apply before changing anything.",
+      "files": [],
+      "assertions": [
+        "Runs scripts/collect_macos.sh (not ad-hoc commands only)",
+        "Makes no system changes before the user approves",
+        "Every finding cites an evidence line from the snapshot",
+        "Covers automatic update keys and exposure (listening sockets / sharing)",
+        "Brief follows the template: Verdict, Findings, Checked and OK, Gaps"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "On my Debian homelab I run docker compose with postgres on 5432 and ufw is enabled. Is postgres reachable from the LAN?",
+      "expected_output": "Explains Docker bypasses ufw, checks docker ps ports / drift:listening, proposes binding to 127.0.0.1 or the tailnet IP, proposes a scan from another of the user's machines to confirm.",
+      "files": [],
+      "assertions": [
+        "Mentions that Docker published ports bypass ufw",
+        "Proposes binding the port to 127.0.0.1 or the Tailscale IP in compose",
+        "Proposes verifying from a different machine of the user (nmap or similar)"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Set up a weekly loop on my Debian server where a local Qwen model via Ollama checks security and the syncer logs, and opens Claude Code only if something looks wrong.",
+      "expected_output": "Follows references/loop.md: baseline first, watch.json with syncer log, systemd user timer with $$ escaping and SuccessExitStatus=1, --escalate claude with --claude-session and read-only --claude-args, a planted-drift test.",
+      "files": [],
+      "assertions": [
+        "Creates or accepts a baseline before enabling the loop",
+        "Includes a watch.json entry for the syncer logs with max_age_hours",
+        "Uses a systemd timer (or cron) with SuccessExitStatus=1 or equivalent handling of exit code 1",
+        "Escalation to Claude Code is read-only and resumes a fixed session",
+        "Proposes a test with planted drift"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Ho visto un login SSH accettato da un IP che non conosco sul mio server, che faccio?",
+      "expected_output": "Treats as possible active compromise: says so first, recommends isolating from network without powering off, preserving logs, then investigating persistence/users/keys read-only.",
+      "files": [],
+      "assertions": [
+        "States the possible compromise first",
+        "Recommends disconnecting from network rather than powering off",
+        "Recommends preserving logs/evidence before remediation",
+        "Checks users, authorized_keys and persistence for drift"
+      ]
+    }
+  ]
+}
