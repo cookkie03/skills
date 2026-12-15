@@ -3,7 +3,7 @@ name: device-security-audit
 description: Periodic security audit and stable updates of this machine (macOS or Debian/Ubuntu), with a short brief.
 disable-model-invocation: true
 metadata:
-  version: 0.5.0
+  version: 0.6.0
   last_updated: 2026-12-15
 ---
 
@@ -40,7 +40,7 @@ Without the sudo rule root-only parts come back as `SKIP`/`GAP`: list them under
 
 ### 2. Collect
 
-`$COLLECT > $F 2>/dev/null` (read-only, logs over 7 days).
+`$COLLECT > $F 2>/dev/null` (read-only, 1–2 min): runs Lynis, ssh-audit and, on macOS, KnockKnock, and adds what they do not cover: drift sections, exposure (Docker, Tailscale), 7-day logins, backups.
 
 ### 3. Pre-check
 
@@ -50,7 +50,7 @@ Projects: if `## Scopo` has a `Progetti:` line, run `python3 $S/projects.py <tho
 
 ### 4. Judge
 
-For each `FAIL` / `WARN` / `GAP` row and drift line: skip it if `## Accettati` in the plan covers it; otherwise confirm it with evidence and take the fix from [references/macos.md](references/macos.md) or [references/debian.md](references/debian.md). Look by hand only where the script is blind: `GAP` / `EMPTY` sections, `INFO` lists (unfamiliar persistence items, keys, users, login IPs), anything odd in what you opened.
+For each `FAIL` / `WARN` / `GAP` row and drift line: skip it if `## Accettati` in the plan covers it; otherwise confirm it with evidence. Fixes: rows from Lynis carry their own advice (test ID); everything else is in [references/macos.md](references/macos.md) or [references/debian.md](references/debian.md). Look by hand only where the script is blind: `GAP` / `EMPTY` sections, `INFO` lists (unfamiliar persistence items, keys, users, login IPs), anything odd in what you opened.
 
 Done when: every flagged row and drift line is confirmed, accepted, or put to the user.
 

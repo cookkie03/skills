@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import ipaddress
+import json
 import os
 import re
 import shutil
@@ -156,64 +157,93 @@ def check_common(r: Report):
         r.add("INFO", "keys", f"{len(r.lines('drift:authorized_keys'))} authorized SSH key(s): user must recognise each", "drift:authorized_keys")
 
 
-def check_debian(r: Report):
-    sec = r.kv("updates", "security_upgradable_count")
-    allc = r.kv("updates", "upgradable_count")
-    if sec is None:
-        r.add("GAP", "patches", "apt data missing", "updates")
-    elif int(sec) > 0:
-        r.add("FAIL", "patches", f"{sec} security updates pending ({allc} total)", "updates")
-    elif allc and int(allc) > 0:
-        r.add("WARN", "patches", f"{allc} non-security updates pending", "updates")
+def check_tools(r: Report):
+    """Results of the external audit tools embedded in the snapshot."""
+    ly = r.lines("lynis")
+    if not ly or any("not installed" in l for l in ly):
+        r.add("GAP", "lynis", "Lynis not installed or produced no report", "lynis")
     else:
-        r.add("OK", "patches", "no pending updates", "updates")
-    last = r.kv("updates", "last_apt_update")
-    if last:
+        hi = next((l.split("=", 1)[1] for l in ly if l.startswith("hardening_index=")), "?")
+        ver = next((l.split("=", 1)[1] for l in ly if l.startswith("lynis_version=")), "?")
+        warns = [l.split("=", 1)[1].split("|")[:2] for l in ly if l.startswith("warning[]=")]
+        sugg = [l for l in ly if l.startswith("suggestion[]=") and "|This release is more than" not in l]
+        if warns:
+            r.add("WARN", "lynis", f"{len(warns)} warning(s): " + "; ".join(f"{i} {t}" for i, t in warns[:8]), "lynis")
+        r.add("INFO", "lynis", f"hardening index {hi}/100, {len(sugg)} suggestion(s) (Lynis {ver}; read the section for hardening ideas)", "lynis")
+    sa = r.text("ssh_audit")
+    if sa.startswith("{"):
         try:
-            age = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(last.split()[0].replace("Z", "+00:00"))
-            if age.days >= 2:
-                r.add("WARN", "patches", f"apt lists {age.days}d old: counts above unreliable, run `sudo apt update`", "updates")
+            d = json.loads(sa)
         except ValueError:
-            pass
-    if r.kv("updates", "reboot_required") and r.kv("updates", "reboot_required").startswith("yes"):
-        r.add("WARN", "patches", "reboot required: " + r.kv("updates", "reboot_required"), "updates")
-    run, new = r.kv("updates", "running_kernel"), r.kv("updates", "newest_installed_kernel")
-    if run and new and run != new:
-        r.add("WARN", "patches", f"running kernel {run} older than installed {new}: reboot to apply", "updates")
-    au = r.text("auto_updates")
-    if "NOT installed" in au:
-        r.add("FAIL", "auto-updates", "unattended-upgrades not installed", "auto_updates")
-    elif re.search(r'Unattended-Upgrade\s+"1"', au):
-        r.add("OK", "auto-updates", "unattended-upgrades enabled", "auto_updates")
-    else:
-        r.add("FAIL", "auto-updates", "unattended-upgrades installed but not enabled in 20auto-upgrades", "auto_updates")
+            d = None
+        if d:
+            fails, warns = [], 0
+            for k in ("kex", "key", "enc", "mac"):
+                for alg in d.get(k, []):
+                    notes = alg.get("notes", {})
+                    if notes.get("fail"):
+                        fails.append(alg.get("algorithm", "?"))
+                    elif notes.get("warn"):
+                        warns += 1
+            cves = d.get("cves") or []
+            if cves:
+                r.add("FAIL", "ssh", f"SSH server has known CVEs: " + ", ".join(c.get("name", "?") for c in cves[:6]), "ssh_audit")
+            if fails:
+                r.add("WARN", "ssh", f"weak SSH algorithms offered ({len(fails)} fail, {warns} warn): " + ", ".join(fails[:10]), "ssh_audit")
+            elif not cves:
+                r.add("OK", "ssh-audit", f"no weak algorithms ({warns} minor warnings)", "ssh_audit")
+    elif "not installed" in sa:
+        r.add("GAP", "ssh-audit", "ssh-audit not installed", "ssh_audit")
+    kk = r.text("knockknock")
+    if kk.startswith("{"):
+        try:
+            d = json.loads(kk)
+        except ValueError:
+            d = None
+        if d is not None:
+            items, unsigned = [], []
+            def walk(o):
+                if isinstance(o, dict):
+                    if "path" in o:
+                        items.append(o)
+                        sig = json.dumps({k: v for k, v in o.items() if "sign" in k.lower()}).lower()
+                        if any(w in sig for w in ("unsigned", "not signed", "invalid", "revoked")):
+                            unsigned.append(o.get("name") or Path(str(o["path"])).name)
+                    for v in o.values():
+                        walk(v)
+                elif isinstance(o, list):
+                    for v in o:
+                        walk(v)
+            walk(d)
+            if unsigned:
+                r.add("WARN", "persistence", f"{len(unsigned)} unsigned/invalid persistent item(s) (KnockKnock): " + ", ".join(sorted(set(unsigned))[:10]), "knockknock")
+            r.add("INFO", "persistence", f"KnockKnock: {len(items)} persistent items", "knockknock")
+    elif "not installed" in kk:
+        r.add("GAP", "knockknock", "KnockKnock not installed", "knockknock")
+
+
+# Lynis suggestions that deserve a WARN row (the rest stays in the INFO count).
+LYNIS_PROMOTE = {"SSH-7408": ("PasswordAuthentication", "PermitRootLogin", "AllowTcpForwarding"),
+                 "PKGS-7392": (), "FIRE-4590": (), "CRYP-7930": ()}
+
+
+def check_lynis_promoted(r: Report):
+    rows = []
+    for l in r.lines("lynis"):
+        if not l.startswith("suggestion[]="):
+            continue
+        parts = l.split("=", 1)[1].split("|")
+        tid, text, detail = (parts + ["", "", ""])[:3]
+        keys = LYNIS_PROMOTE.get(tid)
+        if keys is None or (keys and not any(k in detail for k in keys)):
+            continue
+        rows.append(f"{tid} {text}{' (' + detail + ')' if detail not in ('', '-') else ''}")
+    if rows:
+        r.add("WARN", "hardening", "; ".join(rows[:8]), "lynis")
+
+
+def check_debian(r: Report):
     check_exposure(r, "drift:listening", -1)
-    fw = r.text("firewall")
-    if r.gap("firewall"):
-        r.add("GAP", "firewall", "rules need root", "firewall")
-    elif "Status: active" in fw:
-        r.add("OK", "firewall", "ufw active" + (" (default deny incoming)" if "deny (incoming)" in fw else ""), "firewall")
-    elif re.search(r"hook input.*policy drop", fw):
-        r.add("OK", "firewall", "nftables input policy drop", "firewall")
-    else:
-        r.add("FAIL", "firewall", "no active default-deny firewall found", "firewall")
-    if "fail2ban: active" in fw:
-        r.add("INFO", "firewall", "fail2ban active", "firewall")
-    ssh = r.text("ssh")
-    if "not installed" in ssh:
-        r.add("OK", "ssh", "sshd not installed", "ssh")
-    else:
-        low = ssh.lower()
-        if re.search(r"permitrootlogin yes", low):
-            r.add("FAIL", "ssh", "PermitRootLogin yes", "ssh")
-        if re.search(r"passwordauthentication yes", low):
-            r.add("FAIL", "ssh", "password login enabled", "ssh")
-        elif "passwordauthentication" not in low:
-            r.add("WARN", "ssh", "PasswordAuthentication not set explicitly (default yes)", "ssh")
-        if "effective config needs root" in ssh:
-            r.add("GAP", "ssh", "effective sshd config needs root, only explicit lines checked", "ssh")
-        if not re.search(r"permitrootlogin yes|passwordauthentication yes", low) and "passwordauthentication no" in low:
-            r.add("OK", "ssh", "key-only login, no root password login", "ssh")
     users = r.lines("drift:users")
     roots = [l for l in users if "uid=0 " in l + " " and not l.startswith("user: root ")]
     if roots:
@@ -224,61 +254,33 @@ def check_debian(r: Report):
     humans = [l.split()[1] for l in users if l.startswith("user:") and not re.search(r"nologin|/false$", l)]
     groups = [l for l in users if l.startswith("group ") and l.split(":", 1)[1].strip()]
     r.add("INFO", "users", f"login users: {', '.join(humans)} | " + " | ".join(groups), "drift:users")
-    # The skill's own rule (only its two root-owned scripts) is expected, not a finding.
     nopw = [l for l in r.lines("drift:sudoers") if "NOPASSWD" in l and "/opt/device-security-audit/" not in l]
     if nopw:
         r.add("WARN", "users", "NOPASSWD sudo: " + "; ".join(nopw), "drift:sudoers")
-    pre = [l for l in r.lines("drift:persistence") if l.startswith("LD_PRELOAD")]
+    p = r.lines("drift:persistence")
+    pre = [l for l in p if l.startswith("LD_PRELOAD")]
     if pre:
         r.add("FAIL", "persistence", "/etc/ld.so.preload is set (rootkit technique): " + "; ".join(pre), "drift:persistence")
-    p = r.lines("drift:persistence")
     r.add("INFO", "persistence", f"{sum(l.startswith('service:') for l in p)} services, "
-          f"{sum(l.startswith('timer:') for l in p)} timers, {sum(l.startswith('cron') for l in p)} cron entries enabled; "
-          "unknown ones need a look", "drift:persistence")
-    if r.lines("failed_services"):
-        r.add("WARN", "services", "failed units: " + "; ".join(l.split()[0] for l in r.lines("failed_services")), "failed_services")
-    integ = r.text("integrity")
-    if "no LUKS/crypt device" in integ:
-        r.add("WARN", "integrity", "no disk encryption (LUKS)", "integrity")
-    if re.search(r"SecureBoot disabled", integ):
-        r.add("INFO", "integrity", "Secure Boot disabled", "integrity")
-    if re.search(r"kernel.randomize_va_space = [01]\b", integ):
-        r.add("WARN", "integrity", "ASLR not fully enabled", "integrity")
-    if "debsums_changed: /" in integ:
-        r.add("WARN", "integrity", "package files modified (debsums)", "integrity")
+          f"{sum(l.startswith('timer:') for l in p)} timers, {sum(l.startswith('cron') for l in p)} cron entries enabled", "drift:persistence")
     if not re.search(r"backup_tool:", r.text("backups")):
         r.add("WARN", "backups", "no known backup tool found", "backups")
-    else:
-        r.add("INFO", "backups", r.text("backups").replace("\n", "; ")[:200], "backups")
 
 
 def check_macos(r: Report):
     keys = ["AutomaticCheckEnabled", "AutomaticDownload", "AutomaticallyInstallMacOSUpdates",
             "CriticalUpdateInstall", "ConfigDataInstall"]
-    off = [k for k in keys if r.kv("updates", k) not in ("1", "true")]
+    off = [k for k in keys if r.kv("auto_updates", k) not in ("1", "true")]
     if off:
-        r.add("FAIL", "auto-updates", "off/unset: " + ", ".join(off), "updates")
+        r.add("FAIL", "auto-updates", "off/unset: " + ", ".join(off), "auto_updates")
     else:
-        r.add("OK", "auto-updates", "all macOS auto-update switches on", "updates")
-    if r.kv("updates", "AppStore AutoUpdate") not in ("1", "true"):
-        r.add("WARN", "auto-updates", "App Store auto-update off/unset", "updates")
-    up = r.text("updates")
-    if "softwareupdate -l skipped" in up:
-        r.add("GAP", "patches", "pending macOS updates not checked (rerun with AUDIT_SLOW=1)", "updates")
-    else:
-        labels = re.findall(r"\* Label: (.+)", up)
-        r.add("FAIL" if labels else "OK", "patches", ("pending: " + "; ".join(labels)) if labels else "macOS up to date", "updates")
-    brew = [l for l in r.lines("updates") if re.match(r"^\S+ \(.+\) [<!]=? ", l)]
-    if brew:
-        r.add("WARN", "patches", f"{len(brew)} Homebrew packages outdated", "updates")
+        r.add("OK", "auto-updates", "all macOS auto-update switches on", "auto_updates")
     integ = r.text("integrity")
-    checks = [
-        ("SIP", r"System Integrity Protection status: enabled", "FAIL"),
-        ("Gatekeeper", r"gatekeeper: assessments enabled", "FAIL"),
-        ("FileVault", r"FileVault is On", "FAIL"),
-        ("firewall", r"firewall: .*enabled|State = [12]", "FAIL"),
-        ("stealth mode", r"stealth: .*(on|enabled)", "WARN"),
-    ]
+    checks = [("SIP", r"System Integrity Protection status: enabled", "FAIL"),
+              ("Gatekeeper", r"gatekeeper: assessments enabled", "FAIL"),
+              ("FileVault", r"FileVault is On", "FAIL"),
+              ("firewall", r"firewall: .*enabled|State = [12]", "FAIL"),
+              ("stealth mode", r"stealth: .*(on|enabled)", "WARN")]
     ok = []
     for name, rx, sev in checks:
         if re.search(rx, integ):
@@ -298,17 +300,9 @@ def check_macos(r: Report):
     else:
         r.add("OK", "sharing", "no remote login / screen / file sharing loaded", "sharing")
     check_exposure(r, "drift:listening", -1)
-    ssh = r.text("ssh").lower()
-    if "com.openssh.sshd" in " ".join(shared) and "passwordauthentication no" not in ssh:
+    if "com.openssh.sshd" in " ".join(shared) and "passwordauthentication no" not in r.text("ssh").lower():
         r.add("FAIL", "ssh", "Remote Login on with password auth allowed", "ssh")
-    users = r.lines("drift:users")
-    r.add("INFO", "users", "; ".join(l for l in users if l.startswith("admin:")) or "admin group unknown", "drift:users")
-    p = r.lines("drift:persistence")
-    third = [Path(l).name for l in p if "/Library/Launch" in l and not Path(l).name.startswith("com.apple.")]
-    r.add("INFO", "persistence", f"{len(third)} third-party launch items: " + ", ".join(third[:15]), "drift:persistence")
-    rej = r.lines("unsigned_apps")
-    if rej:
-        r.add("WARN", "apps", f"{len(rej)} app(s) rejected by Gatekeeper: " + ", ".join(Path(l.split(': ', 1)[-1]).stem for l in rej[:10]), "unsigned_apps")
+    r.add("INFO", "users", "; ".join(l for l in r.lines("drift:users") if l.startswith("admin:")) or "admin group unknown", "drift:users")
     tm = r.kv("backups", "time_machine_latest")
     if not tm or "none" in tm:
         r.add("WARN", "backups", "no Time Machine backup found", "backups")
@@ -355,6 +349,8 @@ def main(argv=None) -> int:
         check_debian(r)
         os_name = (re.search(r'PRETTY_NAME="(.+)"', r.text("meta")) or [None, "linux"])[1]
     check_common(r)
+    check_tools(r)
+    check_lynis_promoted(r)
 
     print(f"HOST {host} | {os_name} | {r.kv('meta', 'collected_utc')} | root: {r.kv('meta', 'root_access')}")
     rows = sorted(r.rows, key=lambda x: ORDER[x[0]])

@@ -4,6 +4,7 @@
 #
 #   update.sh --check   report what is outdated, install nothing (default; refreshes package metadata)
 #   update.sh --apply   install the stable updates, report what still needs a human
+#   update.sh --tools   only install/refresh the root-owned audit tools (Lynis), used by install_sudo.sh
 #
 # Needs root for OS packages (run via sudo, see install_sudo.sh). User-level
 # package managers (Homebrew, mas, pipx) always run as the invoking user.
@@ -18,7 +19,8 @@ MODE=check
 case "${1:-}" in
   ""|--check) MODE=check ;;
   --apply) MODE=apply ;;
-  *) echo "usage: $0 [--check|--apply]" >&2; exit 2 ;;
+  --tools) MODE=tools ;;
+  *) echo "usage: $0 [--check|--apply|--tools]" >&2; exit 2 ;;
 esac
 
 OS=$(uname -s)
@@ -53,6 +55,38 @@ as_user() {
 join() { tr '\n' ' ' | sed 's/ *$//; s/  */ /g'; }
 
 echo "UPDATE $HOST $(date -u +%FT%TZ) mode=$MODE root=$ROOT"
+
+# ---------------------------------------------------------------- root-owned audit tools
+# Lynis runs as root inside the collector, so it must be a root-owned copy: the official
+# release from GitHub, unpacked to /opt/device-security-audit/lynis (Homebrew's and old
+# distro packages are user-writable or outdated). Only when the sudo setup exists.
+TOOLS=/opt/device-security-audit
+lynis_refresh() {
+  [ "$ROOT" = yes ] && [ -d "$TOOLS" ] || return 0
+  tag=$(git ls-remote --tags --refs https://github.com/CISOfy/lynis.git 2>/dev/null | awk -F/ '{print $3}' | grep -E '^[0-9]+(\.[0-9]+)+$' | sort -V | tail -n 1)
+  [ -z "$tag" ] && tag=$(curl -fsS --max-time 15 https://api.github.com/repos/CISOfy/lynis/releases/latest 2>/dev/null | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -n 1)
+  [ -z "$tag" ] && { say FAIL lynis "cannot read the latest Lynis release from GitHub"; return 0; }
+  cur=$(cat "$TOOLS/lynis/.version" 2>/dev/null)
+  if [ "$cur" = "$tag" ]; then say INFO lynis "Lynis $tag (latest)"; return 0; fi
+  if [ "$MODE" = check ]; then say TODO lynis "Lynis ${cur:-not installed}, latest $tag"; return 0; fi
+  tmp=$(mktemp -d)
+  # Official tag via git (no API limits), tarball as fallback.
+  if git clone -q --depth 1 --branch "$tag" https://github.com/CISOfy/lynis.git "$tmp/lynis-$tag" 2>/dev/null; then
+    rm -rf "$tmp/lynis-$tag/.git"
+  else
+    curl -fsSL --max-time 120 "https://github.com/CISOfy/lynis/archive/refs/tags/$tag.tar.gz" -o "$tmp/l.tgz" \
+      && tar -xzf "$tmp/l.tgz" -C "$tmp"
+  fi
+  if [ -x "$tmp/lynis-$tag/lynis" ]; then
+    rm -rf "$TOOLS/lynis.new" && cp -R "$tmp/lynis-$tag" "$TOOLS/lynis.new" \
+      && chown -R root:0 "$TOOLS/lynis.new" && chmod -R go-w "$TOOLS/lynis.new" \
+      && echo "$tag" > "$TOOLS/lynis.new/.version" && rm -rf "$TOOLS/lynis" && mv "$TOOLS/lynis.new" "$TOOLS/lynis" \
+      && say DONE lynis "Lynis $tag installed in $TOOLS/lynis" || say FAIL lynis "could not install Lynis $tag"
+  else
+    say FAIL lynis "download of Lynis $tag failed"
+  fi
+  rm -rf "$tmp"
+}
 
 # ---------------------------------------------------------------- Debian
 debian() {
@@ -103,6 +137,26 @@ debian() {
   if have fwupdmgr; then
     fw=$(fwupdmgr get-updates --no-unreported-check --no-metadata-check 2>/dev/null | grep -E '^\S.*:$|New version' | head -n 10 | join)
     [ -n "$fw" ] && say TODO firmware "firmware updates available (need reboot, apply by hand: fwupdmgr update): $fw" || say INFO firmware "no firmware updates reported"
+  fi
+
+  # Services still running old libraries after the upgrade (list only, never restarts).
+  if have needrestart; then
+    nr=$(needrestart -b -r l 2>/dev/null)
+    svcs=$(echo "$nr" | awk -F': ' '/^NEEDRESTART-SVC/ {print $2}' | join)
+    ksta=$(echo "$nr" | awk -F': ' '/^NEEDRESTART-KSTA/ {print $2}')
+    [ -n "$svcs" ] && say TODO restart "services running old libraries, restart them: $svcs"
+    [ -n "$ksta" ] && [ "$ksta" -gt 1 ] && say TODO reboot "needrestart: a newer kernel is installed (status $ksta)"
+  else
+    say SKIP needrestart "not installed (apt install needrestart)"
+  fi
+  # Debian only: known CVEs whose fix is published but not installed here.
+  if [ "$(. /etc/os-release; echo "$ID")" = debian ]; then
+    if have debsecan; then
+      cves=$(debsecan --suite "$(. /etc/os-release; echo "$VERSION_CODENAME")" --only-fixed --format packages 2>/dev/null | join)
+      [ -n "$cves" ] && say TODO cve "packages with a published security fix not installed: $cves" || say INFO cve "no fixed CVE pending (debsecan)"
+    else
+      say SKIP debsecan "not installed (apt install debsecan)"
+    fi
   fi
 
   if [ -f /var/run/reboot-required ]; then
@@ -351,11 +405,13 @@ PY
   rm -f "$inv"
 }
 
+if [ "$MODE" = tools ]; then lynis_refresh; echo "LOG $LOG"; exit 0; fi
 case "$OS" in
   Darwin) macos ;;
   Linux) debian ;;
   *) echo "unsupported OS: $OS" >&2; exit 2 ;;
 esac
+lynis_refresh
 common
 runtimes
 eol

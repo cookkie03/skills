@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Read-only security snapshot of a Debian / Ubuntu host.
 # Output: plain text, one "=== name ===" header per section, on stdout.
+# Hardening checks (firewall, sshd config, kernel, encryption, AppArmor) come from Lynis;
+# updates from update.sh. This script only adds what those tools do not cover.
 # Sections prefixed "drift:" are compared against the baseline by report.py,
 # so they only contain stable lines (no PIDs, counters or timestamps).
 # Set AUDIT_SUDO=1 to use passwordless sudo for root-only sections.
@@ -27,29 +29,6 @@ grep -E '^(PRETTY_NAME|VERSION_CODENAME)=' /etc/os-release 2>/dev/null
 echo "kernel: $(uname -r) $(uname -m)"
 uptime 2>/dev/null
 
-section updates
-if have apt-get; then
-  for f in /var/lib/apt/periodic/update-success-stamp /var/cache/apt/pkgcache.bin; do
-    [ -e "$f" ] && echo "last_apt_update: $(date -u -r "$f" +%FT%TZ) ($f)" && break
-  done
-  up=$(apt list --upgradable 2>/dev/null | grep -v '^Listing')
-  echo "upgradable_count: $(printf '%s\n' "$up" | grep -c . )"
-  echo "security_upgradable_count: $(printf '%s\n' "$up" | grep -ci -- '-security')"
-  printf '%s\n' "$up" | head -n 40
-fi
-[ -f /var/run/reboot-required ] && echo "reboot_required: yes ($(tr '\n' ' ' < /var/run/reboot-required.pkgs 2>/dev/null))" || echo "reboot_required: no"
-echo "running_kernel: $(uname -r)"
-echo "newest_installed_kernel: $(ls -1 /boot/vmlinuz-* 2>/dev/null | sed 's|/boot/vmlinuz-||' | sort -V | tail -n 1)"
-
-section auto_updates
-dpkg -s unattended-upgrades >/dev/null 2>&1 && echo "unattended-upgrades: installed" || echo "unattended-upgrades: NOT installed"
-cat /etc/apt/apt.conf.d/20auto-upgrades 2>/dev/null
-grep -hE '^\s*"\$\{distro_id\}|Origins-Pattern|origin=' /etc/apt/apt.conf.d/50unattended-upgrades 2>/dev/null | grep -v '^\s*//' | head -n 10
-have systemctl && systemctl is-enabled apt-daily-upgrade.timer 2>/dev/null | sed 's/^/apt-daily-upgrade.timer: /'
-tail -n 5 /var/log/unattended-upgrades/unattended-upgrades.log 2>/dev/null
-have flatpak && echo "flatpak_apps: $(flatpak list --app 2>/dev/null | wc -l)"
-have snap && snap refresh --time 2>/dev/null | head -n 4
-
 section drift:listening
 # proto + local address only: stable across reboots.
 if have ss; then
@@ -62,13 +41,6 @@ fi
 
 section listening_processes
 if have ss; then as_root ss -tulpnH 2>/dev/null | awk '{print $1, $5, $7}' | sort -u; fi
-
-section firewall
-if have ufw; then as_root ufw status verbose 2>&1 | head -n 40; fi
-if have nft; then as_root nft list ruleset 2>&1 | head -n 80; fi
-if have iptables && ! have nft; then as_root iptables -S 2>&1 | head -n 60; fi
-have systemctl && systemctl is-active fail2ban 2>/dev/null | sed 's/^/fail2ban: /'
-have fail2ban-client && as_root fail2ban-client status 2>&1 | head -n 5
 
 section docker
 if have docker; then
@@ -85,19 +57,6 @@ if have tailscale; then
   echo "--- funnel"; tailscale funnel status 2>&1 | head -n 10
 else
   echo "tailscale: not installed"
-fi
-
-section ssh
-if [ -e /etc/ssh/sshd_config ]; then
-  have systemctl && systemctl is-active ssh sshd 2>/dev/null | head -n 1 | sed 's/^/sshd_active: /'
-  if [ -n "$SUDO" ] || [ "$(id -u)" = "0" ]; then
-    $SUDO sshd -T 2>/dev/null | grep -Ei '^(port|listenaddress|permitrootlogin|passwordauthentication|kbdinteractiveauthentication|pubkeyauthentication|permitemptypasswords|x11forwarding|allowusers|allowgroups|maxauthtries) '
-  else
-    echo "(effective config needs root; showing explicit settings)"
-    grep -hEi '^\s*(Port|ListenAddress|PermitRootLogin|PasswordAuthentication|KbdInteractiveAuthentication|PubkeyAuthentication|PermitEmptyPasswords|X11Forwarding|AllowUsers|AllowGroups|MaxAuthTries)\b' /etc/ssh/sshd_config /etc/ssh/sshd_config.d/*.conf 2>/dev/null
-  fi
-else
-  echo "sshd: not installed"
 fi
 
 section drift:users
@@ -131,9 +90,6 @@ crontab -l ${SUDO_USER:+-u "$SUDO_USER"} 2>/dev/null | grep -Ev '^\s*(#|$)' | se
 ls -1 /var/spool/cron/crontabs 2>/dev/null | sed 's/^/crontab-owner: /'
 grep -hv '^\s*#' /etc/ld.so.preload 2>/dev/null | sed 's/^/LD_PRELOAD: /'
 
-section failed_services
-have systemctl && systemctl --failed --no-legend 2>/dev/null
-
 section auth_log
 if have journalctl; then
   as_root journalctl -S -7d --no-pager -o short-iso _COMM=sshd 2>/dev/null \
@@ -158,15 +114,29 @@ if have journalctl; then
   as_root journalctl -p err -S -7d --no-pager -o cat 2>/dev/null | sed -E 's/[0-9]+/N/g' | sort | uniq -c | sort -rn | head -n 25
 fi
 
-section integrity
-have mokutil && mokutil --sb-state 2>&1 | head -n 1
-lsblk -o NAME,TYPE,FSTYPE,MOUNTPOINT 2>/dev/null | grep -Ei 'crypt|luks' || echo "disk_encryption: no LUKS/crypt device found"
-have aa-status && as_root aa-status 2>/dev/null | head -n 3
-have getenforce && getenforce
-for k in kernel.randomize_va_space net.ipv4.ip_forward net.ipv4.conf.all.accept_redirects net.ipv4.conf.all.rp_filter kernel.unprivileged_bpf_disabled fs.protected_symlinks; do
-  printf '%s = %s\n' "$k" "$(sysctl -n "$k" 2>/dev/null || echo n/a)"
-done
-have debsums && echo "debsums_changed: $(as_root debsums -c 2>/dev/null | head -n 20)"
+section lynis
+# Root-owned official copy when the sudo setup exists, else a packaged lynis (non-privileged if not root).
+RF=$(mktemp)
+L=/opt/device-security-audit/lynis
+if [ "$(id -u)" = "0" ] && [ -x "$L/lynis" ]; then
+  (cd "$L" && ./lynis audit system --cronjob --quiet --report-file "$RF" --logfile /dev/null >/dev/null 2>&1)
+elif have lynis; then
+  lynis audit system --cronjob --quiet --report-file "$RF" --logfile /dev/null >/dev/null 2>&1
+else
+  echo "lynis: not installed"
+fi
+grep -E '^(lynis_version|hardening_index|warning\[\]|suggestion\[\])=' "$RF" 2>/dev/null
+rm -f "$RF"
+
+section ssh_audit
+# Weak SSH algorithms of this machine's own server (one JSON line), only if something listens on 22.
+if have ssh-audit; then
+  if (ss -tlnH 2>/dev/null || netstat -tln 2>/dev/null) | grep -qE '[:.]22\s'; then
+    ssh-audit -j -p 22 127.0.0.1 2>/dev/null | tr -d '\n'; echo
+  else echo "ssh-audit: no SSH server listening on 22"; fi
+else
+  echo "ssh-audit: not installed"
+fi
 
 section backups
 ls -ld /var/backups 2>/dev/null

@@ -54,5 +54,8 @@ else
   rm -f "$tmp"; echo "sudoers rule failed validation, nothing installed" >&2; exit 1
 fi
 
+# Root-owned Lynis (official release), refreshed later by every update.sh --apply.
+SUDO_USER=$U "$DEST/update.sh" --tools | grep -v '^LOG ' || true
+
 echo "installed: $DEST/collect.sh, $DEST/update.sh; rule: $RULE (user $U)"
 echo "test: sudo -n $DEST/update.sh --check"

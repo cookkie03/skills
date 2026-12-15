@@ -4,12 +4,12 @@
 # Sections prefixed "drift:" are compared against the baseline by report.py,
 # so they only contain stable lines (no PIDs, counters or timestamps).
 # Set AUDIT_SUDO=1 to use passwordless sudo (run `sudo -v` first) for root-only sections.
-# Pass --slow (or AUDIT_SLOW=1) to also run `softwareupdate -l` (contacts Apple, can take a minute).
+# Pending updates come from update.sh, persistence details from KnockKnock, hardening
+# checks from Lynis; this script adds what those tools do not cover.
 # This script never changes system state.
 set -u
 export LC_ALL=C
 
-[ "${1:-}" = "--slow" ] && AUDIT_SLOW=1
 section() { printf '\n=== %s ===\n' "$1"; }
 have() { command -v "$1" >/dev/null 2>&1; }
 
@@ -33,7 +33,6 @@ as_user() {
   else env PATH="$USER_PATH" "$@"; fi
 }
 uhave() { as_user /bin/bash -c "command -v $1" >/dev/null 2>&1; }
-BREW=""; for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do [ -x "$b" ] && BREW=$b && break; done
 FW=/usr/libexec/ApplicationFirewall/socketfilterfw
 TS=tailscale
 uhave tailscale || TS=/Applications/Tailscale.app/Contents/MacOS/Tailscale
@@ -47,22 +46,11 @@ sw_vers 2>/dev/null
 echo "arch: $(uname -m)"
 uptime
 
-section updates
+section auto_updates
 for k in AutomaticCheckEnabled AutomaticDownload AutomaticallyInstallMacOSUpdates CriticalUpdateInstall ConfigDataInstall; do
   printf '%s = %s\n' "$k" "$(defaults read /Library/Preferences/com.apple.SoftwareUpdate "$k" 2>/dev/null || echo unset)"
 done
 printf 'AppStore AutoUpdate = %s\n' "$(defaults read /Library/Preferences/com.apple.commerce AutoUpdate 2>/dev/null || echo unset)"
-if [ "${AUDIT_SLOW:-0}" = "1" ]; then
-  softwareupdate -l 2>&1 | head -n 30
-else
-  echo "(softwareupdate -l skipped; set AUDIT_SLOW=1)"
-fi
-if [ -n "$BREW" ]; then
-  echo "--- brew outdated"
-  as_user "$BREW" outdated --verbose 2>/dev/null | head -n 60
-fi
-uhave mas && { echo "--- mas outdated"; as_user mas outdated 2>/dev/null | head -n 30; }
-have xprotect && xprotect version 2>/dev/null | head -n 3
 
 section integrity
 csrutil status 2>&1
@@ -132,10 +120,6 @@ ls -1 /Library/StartupItems 2>/dev/null | sed 's/^/StartupItem: /'
 osascript -e 'tell application "System Events" to get the name of every login item' 2>/dev/null | tr ',' '\n' | sed 's/^ */login-item: /'
 as_root profiles list 2>/dev/null | grep -i 'profileIdentifier' | sed 's/^.*profileIdentifier: */profile: /'
 
-section persistence_btm
-# Background Task Management database (all login/background items incl. third-party), root only.
-as_root sfltool dumpbtm 2>/dev/null | grep -E 'Name:|Developer Name:|Disposition:' | head -n 80
-
 section auth_log
 # 7-day window. Unified log queries are slow-ish (tens of seconds) but this is a weekly run.
 log show --last 7d --style compact --predicate '(process == "sshd") && (eventMessage CONTAINS "Accepted" OR eventMessage CONTAINS "Failed" OR eventMessage CONTAINS "Invalid")' 2>/dev/null | tail -n 100
@@ -153,11 +137,37 @@ log show --last 7d --style compact --predicate 'process == "dscl" OR process == 
 echo "--- last logins"
 last -30 2>/dev/null
 
-section unsigned_apps
-# Apps in /Applications that fail Gatekeeper assessment (slow-ish: capped at 60 apps).
-ls -1d /Applications/*.app 2>/dev/null | head -n 60 | while read -r app; do
-  spctl --assess --type execute "$app" >/dev/null 2>&1 || echo "rejected: $app"
-done
+section lynis
+RF=$(mktemp)
+L=/opt/device-security-audit/lynis
+if [ "$(id -u)" = "0" ] && [ -x "$L/lynis" ]; then
+  (cd "$L" && ./lynis audit system --cronjob --quiet --report-file "$RF" --logfile /dev/null >/dev/null 2>&1)
+elif uhave lynis; then
+  chmod 666 "$RF"; as_user lynis audit system --cronjob --quiet --report-file "$RF" --logfile /dev/null >/dev/null 2>&1
+else
+  echo "lynis: not installed"
+fi
+grep -E '^(lynis_version|hardening_index|warning\[\]|suggestion\[\])=' "$RF" 2>/dev/null
+rm -f "$RF"
+
+section ssh_audit
+if uhave ssh-audit; then
+  if lsof -nP -iTCP:22 -sTCP:LISTEN >/dev/null 2>&1; then
+    as_user ssh-audit -j -p 22 127.0.0.1 2>/dev/null | tr -d '\n'; echo
+  else echo "ssh-audit: no SSH server listening on 22"; fi
+else
+  echo "ssh-audit: not installed"
+fi
+
+section knockknock
+# Objective-See KnockKnock: every persistent item with signing info. Run as the user (the app
+# lives in admin-writable /Applications); -skipVT keeps hashes away from VirusTotal.
+KK=/Applications/KnockKnock.app/Contents/MacOS/KnockKnock
+if [ -x "$KK" ]; then
+  as_user "$KK" -whosthere -skipVT 2>/dev/null | tr -d '\n' | head -c 300000; echo
+else
+  echo "knockknock: not installed"
+fi
 
 section backups
 tmutil destinationinfo 2>/dev/null | grep -E 'Name|Kind' | head -n 6
