@@ -137,17 +137,26 @@ have systemctl && systemctl --failed --no-legend 2>/dev/null
 section auth_log
 if have journalctl; then
   as_root journalctl -S -7d --no-pager -o short-iso _COMM=sshd 2>/dev/null \
-    | grep -E 'Accepted|Failed password|Invalid user|authentication failure' | tail -n 40
+    | grep -E 'Accepted|Failed password|Invalid user|authentication failure' | tail -n 100
   echo "--- failed ssh attempts last 7d: $(as_root journalctl -S -7d --no-pager _COMM=sshd 2>/dev/null | grep -cE 'Failed password|Invalid user')"
   echo "--- sudo last 7d"
-  as_root journalctl -S -7d --no-pager -o short-iso _COMM=sudo 2>/dev/null | grep -E 'COMMAND|incorrect password|NOT in sudoers' | tail -n 20
+  as_root journalctl -S -7d --no-pager -o short-iso _COMM=sudo 2>/dev/null | grep -E 'COMMAND|incorrect password|NOT in sudoers' | tail -n 60
+  echo "--- local login failures last 7d (console, su, screen unlock)"
+  as_root journalctl -S -7d --no-pager -o short-iso 2>/dev/null | grep -E 'pam_unix\((login|su|su-l|gdm-password|lightdm):auth\): authentication failure|FAILED (LOGIN|SU)' | tail -n 30
+  echo "--- firewall blocks last 7d: $(as_root journalctl -k -S -7d --no-pager 2>/dev/null | grep -c 'UFW BLOCK')"
   echo "--- user/group changes last 30d"
   as_root journalctl -S -30d --no-pager -o short-iso 2>/dev/null | grep -E 'useradd|usermod|groupadd|new user|new group|passwd\[' | tail -n 20
 elif [ -r /var/log/auth.log ]; then
   grep -E 'Accepted|Failed password|Invalid user|sudo:' /var/log/auth.log | tail -n 60
 fi
 echo "--- last logins"
-last -n 15 -a 2>/dev/null | head -n 16
+last -n 30 -a 2>/dev/null | head -n 31
+
+section journal_errors
+# Top error messages of the last 7 days, grouped: failing services and hardware show up here.
+if have journalctl; then
+  as_root journalctl -p err -S -7d --no-pager -o cat 2>/dev/null | sed -E 's/[0-9]+/N/g' | sort | uniq -c | sort -rn | head -n 25
+fi
 
 section integrity
 have mokutil && mokutil --sb-state 2>&1 | head -n 1

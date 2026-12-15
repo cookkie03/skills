@@ -1,0 +1,223 @@
+#!/usr/bin/env bash
+# Update everything that can be updated safely and unattended; report the rest.
+# macOS and Debian/Ubuntu/Raspberry Pi OS. Deterministic: same input, same actions.
+#
+#   update.sh --check   report what is outdated, install nothing (default; refreshes package metadata)
+#   update.sh --apply   install the stable updates, report what still needs a human
+#
+# Needs root for OS packages (run via sudo, see install_sudo.sh). User-level
+# package managers (Homebrew, mas, pipx) always run as the invoking user.
+# Output: one line per item, "STATUS AREA message", STATUS in
+#   DONE (updated) | TODO (needs a human: restart, major upgrade, held back)
+#   FAIL (tried and failed) | INFO (context) | SKIP (tool not present / no root)
+# Full command output goes to the log named on the last line.
+set -u
+export LC_ALL=C
+
+MODE=check
+case "${1:-}" in
+  ""|--check) MODE=check ;;
+  --apply) MODE=apply ;;
+  *) echo "usage: $0 [--check|--apply]" >&2; exit 2 ;;
+esac
+
+OS=$(uname -s)
+ROOT=no; [ "$(id -u)" = "0" ] && ROOT=yes
+REAL_USER=${SUDO_USER:-$(id -un)}
+REAL_HOME=$(eval echo "~$REAL_USER")
+export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin:$REAL_HOME/.local/bin"
+HOST=$(hostname -s 2>/dev/null || hostname)
+LOGDIR="$REAL_HOME/.security-audit/$HOST"
+mkdir -p "$LOGDIR"
+LOG="$LOGDIR/update-$(date +%F).log"
+: > "$LOG"
+[ "$ROOT" = yes ] && [ "$REAL_USER" != root ] && chown -R "$REAL_USER" "$REAL_HOME/.security-audit" 2>/dev/null
+
+say() { printf '%-4s %-10s %s\n' "$1" "$2" "$3"; }
+have() { command -v "$1" >/dev/null 2>&1; }
+logrun() { echo "\$ $*" >> "$LOG"; "$@" >> "$LOG" 2>&1; }
+as_user() {
+  if [ "$ROOT" = yes ] && [ "$REAL_USER" != root ]; then
+    sudo -u "$REAL_USER" -H env PATH="$PATH" HOME="$REAL_HOME" "$@"
+  else
+    "$@"
+  fi
+}
+join() { tr '\n' ' ' | sed 's/ *$//; s/  */ /g'; }
+
+echo "UPDATE $HOST $(date -u +%FT%TZ) mode=$MODE root=$ROOT"
+
+# ---------------------------------------------------------------- Debian
+debian() {
+  export DEBIAN_FRONTEND=noninteractive
+  if have apt-get; then
+    if [ "$ROOT" = yes ]; then
+      logrun apt-get update -q || say FAIL apt "apt-get update failed (see log)"
+    else
+      say INFO apt "no root: package lists not refreshed, counts may be stale"
+    fi
+    before=$(apt list --upgradable 2>/dev/null | awk -F/ 'NR>1 {print $1}' | sort)
+    if [ -z "$before" ]; then
+      say INFO apt "all packages up to date"
+    elif [ "$MODE" = apply ] && [ "$ROOT" = yes ]; then
+      # --with-new-pkgs: also installs new dependencies (new kernels) but never removes packages.
+      logrun apt-get -y -q \
+        -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold \
+        --with-new-pkgs upgrade || say FAIL apt "apt-get upgrade failed (see log)"
+      after=$(apt list --upgradable 2>/dev/null | awk -F/ 'NR>1 {print $1}' | sort)
+      done_=$(comm -23 <(echo "$before") <(echo "$after"))
+      [ -n "$done_" ] && say DONE apt "$(echo "$done_" | grep -c .) upgraded: $(echo "$done_" | head -n 30 | join)"
+      [ -n "$after" ] && say TODO apt "held back, need 'apt full-upgrade' review: $(echo "$after" | join)"
+      logrun apt-get -y -q autoremove --purge || true
+    else
+      sec=$(apt list --upgradable 2>/dev/null | grep -c -- '-security')
+      say TODO apt "$(echo "$before" | grep -c .) upgradable ($sec security): $(echo "$before" | head -n 30 | join)"
+    fi
+  fi
+
+  if have snap; then
+    if [ "$MODE" = apply ] && [ "$ROOT" = yes ]; then
+      logrun snap refresh && say DONE snap "refreshed" || say FAIL snap "snap refresh failed"
+    else
+      n=$(snap refresh --list 2>/dev/null | awk 'NR>1' | wc -l); say INFO snap "$n snap(s) with updates (snap also auto-refreshes)"
+    fi
+  else say SKIP snap "not installed"; fi
+
+  if have flatpak; then
+    if [ "$MODE" = apply ]; then
+      if [ "$ROOT" = yes ]; then logrun flatpak update -y --noninteractive --system || say FAIL flatpak "system update failed"; fi
+      logrun as_user flatpak update -y --noninteractive --user || true
+      say DONE flatpak "system and user apps updated"
+    else
+      say INFO flatpak "$(flatpak remote-ls --updates 2>/dev/null | wc -l) update(s) available"
+    fi
+  else say SKIP flatpak "not installed"; fi
+
+  if have fwupdmgr; then
+    fw=$(fwupdmgr get-updates --no-unreported-check --no-metadata-check 2>/dev/null | grep -E '^\S.*:$|New version' | head -n 10 | join)
+    [ -n "$fw" ] && say TODO firmware "firmware updates available (need reboot, apply by hand: fwupdmgr update): $fw" || say INFO firmware "no firmware updates reported"
+  fi
+
+  if [ -f /var/run/reboot-required ]; then
+    say TODO reboot "reboot required by: $(sort -u /var/run/reboot-required.pkgs 2>/dev/null | join)"
+  fi
+  newest=$(ls -1 /boot/vmlinuz-* 2>/dev/null | sed 's|/boot/vmlinuz-||' | sort -V | tail -n 1)
+  [ -n "$newest" ] && [ "$newest" != "$(uname -r)" ] && say TODO reboot "running kernel $(uname -r), installed $newest"
+
+  if have docker; then
+    n=$(docker ps -q 2>/dev/null | wc -l)
+    [ "$n" -gt 0 ] && say TODO docker "$n running container(s): image updates not checked, update per stack with 'docker compose pull && docker compose up -d'"
+  fi
+}
+
+# ---------------------------------------------------------------- macOS
+macos() {
+  if [ "$ROOT" = yes ]; then
+    list=$(softwareupdate -l 2>&1); echo "$list" >> "$LOG"
+    # Each update: "* Label: X" followed by a details line that may contain "Action: restart".
+    echo "$list" | awk '
+      /^\* Label: / { if (lbl!="") print lbl "\t" det; lbl=substr($0, 10); det=""; next }
+      lbl!="" { det=det $0 }
+      END { if (lbl!="") print lbl "\t" det }' > "$LOGDIR/.su.tsv"
+    if [ ! -s "$LOGDIR/.su.tsv" ]; then
+      say INFO macos "no macOS / Apple updates"
+    fi
+    while IFS="$(printf '\t')" read -r label det; do
+      [ -z "$label" ] && continue
+      if echo "$det" | grep -q 'Action: restart'; then
+        if [ "$MODE" = apply ]; then
+          logrun softwareupdate -d "$label" && say TODO macos "$label: downloaded, restart to install (System Settings > General > Software Update)" \
+            || say FAIL macos "$label: download failed"
+        else
+          say TODO macos "$label: needs restart"
+        fi
+      elif [ "$MODE" = apply ]; then
+        logrun softwareupdate -i "$label" && say DONE macos "$label" || say FAIL macos "$label: install failed"
+      else
+        say TODO macos "$label: installable without restart"
+      fi
+    done < "$LOGDIR/.su.tsv"
+    rm -f "$LOGDIR/.su.tsv"
+  else
+    say SKIP macos "no root: macOS updates not checked (set up install_sudo.sh)"
+  fi
+
+  if have brew; then
+    logrun as_user brew update --quiet || say FAIL brew "brew update failed"
+    out=$(as_user brew outdated --quiet 2>/dev/null)
+    if [ -z "$out" ]; then
+      say INFO brew "formulae and casks up to date"
+    elif [ "$MODE" = apply ]; then
+      logrun as_user env HOMEBREW_NO_INSTALL_CLEANUP=0 brew upgrade
+      left=$(as_user brew outdated --quiet 2>/dev/null)
+      done_=$(comm -23 <(echo "$out" | sort) <(echo "$left" | sort))
+      [ -n "$done_" ] && say DONE brew "$(echo "$done_" | grep -c .) upgraded: $(echo "$done_" | join)"
+      [ -n "$left" ] && say FAIL brew "not upgraded (often casks needing a password): $(echo "$left" | join)"
+      logrun as_user brew cleanup --prune=30 || true
+    else
+      say TODO brew "$(echo "$out" | grep -c .) outdated: $(echo "$out" | join)"
+    fi
+    greedy=$(as_user brew outdated --cask --greedy-auto-updates --quiet 2>/dev/null)
+    [ -n "$greedy" ] && say INFO brew-apps "self-updating casks behind (they update on launch): $(echo "$greedy" | join)"
+  else
+    say SKIP brew "not installed"
+  fi
+
+  if have mas; then
+    out=$(as_user mas outdated 2>/dev/null)
+    if [ -z "$out" ]; then say INFO appstore "App Store apps up to date"
+    elif [ "$MODE" = apply ]; then
+      logrun as_user mas upgrade && say DONE appstore "$(echo "$out" | sed -E 's/^[0-9]+ +//; s/ +\(.*//' | join)" \
+        || say FAIL appstore "mas upgrade failed (signed in to the App Store?)"
+    else say TODO appstore "$(echo "$out" | wc -l | tr -d ' ') outdated"; fi
+  else
+    say SKIP appstore "mas not installed (brew install mas), relying on App Store auto-update"
+  fi
+
+  # Apps that neither Homebrew nor the App Store manage: their own updater is the only path.
+  casks=""
+  have brew && casks=$(as_user brew info --cask --installed --json=v2 2>/dev/null \
+    | /usr/bin/python3 -c 'import json,sys
+for c in json.load(sys.stdin)["casks"]:
+    for a in c.get("artifacts", []):
+        if isinstance(a, dict) and "app" in a:
+            for x in a["app"]:
+                print(x if isinstance(x, str) else x.get("target", ""))' 2>/dev/null)
+  unmanaged=""; selfup=""
+  for app in /Applications/*.app; do
+    name=$(basename "$app")
+    [ -d "$app/Contents/_MASReceipt" ] && continue
+    printf '%s\n' "$casks" | grep -qxF "$name" && continue
+    bid=$(defaults read "$app/Contents/Info" CFBundleIdentifier 2>/dev/null)
+    case "$bid" in com.apple.*) continue ;; esac
+    if [ -d "$app/Contents/Frameworks/Sparkle.framework" ] || [ -d "$app/Contents/Frameworks/Squirrel.framework" ]; then
+      selfup="$selfup ${name%.app},"
+    else
+      unmanaged="$unmanaged ${name%.app},"
+    fi
+  done
+  [ -n "$selfup" ] && say INFO apps "self-updating (Sparkle/Squirrel), not checked:${selfup%,}"
+  [ -n "$unmanaged" ] && say TODO apps "no updater known, check by hand or move to Homebrew:${unmanaged%,}"
+}
+
+# ---------------------------------------------------------------- both
+common() {
+  if have pipx; then
+    if [ "$MODE" = apply ]; then
+      logrun as_user pipx upgrade-all && say DONE pipx "all pipx apps upgraded" || say FAIL pipx "pipx upgrade-all failed"
+    else say INFO pipx "$(as_user pipx list --short 2>/dev/null | wc -l | tr -d ' ') pipx app(s), checked on --apply"; fi
+  fi
+  if have npm; then
+    out=$(as_user npm outdated -g --parseable 2>/dev/null | awk -F: '{print $4}' | sed 's/@[^@]*$//')
+    [ -n "$out" ] && say TODO npm "global packages outdated (major bumps can break, update by hand: npm update -g): $(echo "$out" | join)"
+  fi
+}
+
+case "$OS" in
+  Darwin) macos ;;
+  Linux) debian ;;
+  *) echo "unsupported OS: $OS" >&2; exit 2 ;;
+esac
+common
+[ "$ROOT" = yes ] && [ "$REAL_USER" != root ] && chown "$REAL_USER" "$LOG" 2>/dev/null
+echo "LOG $LOG"

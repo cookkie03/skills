@@ -4,11 +4,12 @@
 # Sections prefixed "drift:" are compared against the baseline by report.py,
 # so they only contain stable lines (no PIDs, counters or timestamps).
 # Set AUDIT_SUDO=1 to use passwordless sudo (run `sudo -v` first) for root-only sections.
-# Set AUDIT_SLOW=1 to also run `softwareupdate -l` (contacts Apple, can take a minute).
+# Pass --slow (or AUDIT_SLOW=1) to also run `softwareupdate -l` (contacts Apple, can take a minute).
 # This script never changes system state.
 set -u
 export LC_ALL=C
 
+[ "${1:-}" = "--slow" ] && AUDIT_SLOW=1
 section() { printf '\n=== %s ===\n' "$1"; }
 have() { command -v "$1" >/dev/null 2>&1; }
 
@@ -21,6 +22,9 @@ as_root() { if [ -n "$SUDO" ] || [ "$(id -u)" = "0" ]; then $SUDO "$@"; else ech
 
 # When run with sudo, still inspect the invoking user's home.
 USER_HOME=$(eval echo "~${SUDO_USER:-$(id -un)}")
+# Homebrew and mas refuse to run as root: run them as the invoking user.
+as_user() { if [ "$(id -u)" = "0" ] && [ -n "${SUDO_USER:-}" ]; then sudo -u "$SUDO_USER" -H "$@"; else "$@"; fi; }
+BREW=$(command -v brew || ls /opt/homebrew/bin/brew /usr/local/bin/brew 2>/dev/null | head -n 1)
 FW=/usr/libexec/ApplicationFirewall/socketfilterfw
 TS=tailscale
 have tailscale || TS=/Applications/Tailscale.app/Contents/MacOS/Tailscale
@@ -44,12 +48,11 @@ if [ "${AUDIT_SLOW:-0}" = "1" ]; then
 else
   echo "(softwareupdate -l skipped; set AUDIT_SLOW=1)"
 fi
-if have brew; then
+if [ -n "$BREW" ]; then
   echo "--- brew outdated"
-  brew outdated --verbose 2>/dev/null | head -n 40
-  echo "brew_autoupdate: $(brew tap 2>/dev/null | grep -q homebrew/autoupdate && echo tapped || echo not-configured)"
+  as_user "$BREW" outdated --verbose 2>/dev/null | head -n 60
 fi
-have mas && { echo "--- mas outdated"; mas outdated 2>/dev/null | head -n 20; }
+have mas && { echo "--- mas outdated"; as_user mas outdated 2>/dev/null | head -n 30; }
 have xprotect && xprotect version 2>/dev/null | head -n 3
 
 section integrity
@@ -125,11 +128,21 @@ section persistence_btm
 as_root sfltool dumpbtm 2>/dev/null | grep -E 'Name:|Developer Name:|Disposition:' | head -n 80
 
 section auth_log
-log show --last 3d --style compact --predicate '(process == "sshd") && (eventMessage CONTAINS "Accepted" OR eventMessage CONTAINS "Failed" OR eventMessage CONTAINS "Invalid")' 2>/dev/null | tail -n 30
-echo "--- sudo last 3d"
-log show --last 3d --style compact --predicate 'process == "sudo"' 2>/dev/null | grep -E 'COMMAND|incorrect' | tail -n 20
+# 7-day window. Unified log queries are slow-ish (tens of seconds) but this is a weekly run.
+log show --last 7d --style compact --predicate '(process == "sshd") && (eventMessage CONTAINS "Accepted" OR eventMessage CONTAINS "Failed" OR eventMessage CONTAINS "Invalid")' 2>/dev/null | tail -n 100
+echo "--- failed ssh attempts last 7d: $(log show --last 7d --style compact --predicate 'process == "sshd" AND (eventMessage CONTAINS "Failed" OR eventMessage CONTAINS "Invalid")' 2>/dev/null | grep -c 'sshd')"
+echo "--- sudo last 7d"
+log show --last 7d --style compact --predicate 'process == "sudo"' 2>/dev/null | grep -E 'COMMAND|incorrect|NOT in sudoers' | tail -n 60
+echo "--- authentication failures last 7d (login window, screen unlock, admin prompts)"
+log show --last 7d --style compact --predicate '(process == "authd" OR process == "loginwindow" OR process == "opendirectoryd") AND eventMessage CONTAINS[c] "fail"' 2>/dev/null | tail -n 40
+echo "--- screen sharing / remote management last 7d"
+log show --last 7d --style compact --predicate 'process == "screensharingd" OR process == "ARDAgent"' 2>/dev/null | grep -Ei 'authenticat|connect' | tail -n 30
+echo "--- XProtect / malware remediation last 7d"
+log show --last 7d --style compact --predicate 'subsystem BEGINSWITH "com.apple.XProtect" OR process BEGINSWITH "XProtect"' 2>/dev/null | grep -Ei 'detect|remediat|malware|blocked' | tail -n 30
+echo "--- user/group changes last 7d"
+log show --last 7d --style compact --predicate 'process == "dscl" OR process == "sysadminctl" OR (process == "opendirectoryd" AND eventMessage CONTAINS[c] "created")' 2>/dev/null | tail -n 20
 echo "--- last logins"
-last -15 2>/dev/null
+last -30 2>/dev/null
 
 section unsigned_apps
 # Apps in /Applications that fail Gatekeeper assessment (slow-ish: capped at 60 apps).

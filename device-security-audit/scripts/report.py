@@ -146,6 +146,12 @@ def check_common(r: Report):
         r.add("WARN", "logins", f"{m.group(1)} failed SSH attempts in 7d: SSH is reachable by scanners", "auth_log")
     if r.gap("auth_log"):
         r.add("GAP", "logins", "auth logs need root", "auth_log")
+    xp = [l for l in r.lines("auth_log") if re.search(r"remediat|malware", l, re.I)]
+    if xp:
+        r.add("WARN", "malware", f"{len(xp)} XProtect detection/remediation line(s) in 7d", "auth_log")
+    je = r.lines("journal_errors")
+    if je:
+        r.add("INFO", "errors", "top journal errors 7d: " + " | ".join(l.strip()[:80] for l in je[:3]), "journal_errors")
     if r.lines("drift:authorized_keys"):
         r.add("INFO", "keys", f"{len(r.lines('drift:authorized_keys'))} authorized SSH key(s): user must recognise each", "drift:authorized_keys")
 
