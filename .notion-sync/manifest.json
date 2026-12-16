@@ -1076,9 +1076,9 @@
     },
     "github-skills:third_party:emilkowalski/skills:break-ui": {
       "page_id": "4332e441-b0e5-819c-adeb-cb8a1a6a4f4b",
-      "fingerprint": "3f95658d9d184a29ce109acb25325a2750cc1910cd84a9b29574f03c1e07b6ef",
-      "files_hash": "97425c0491a61b7f28454797b087c479841a1fc88484448e0c13444be74ed270",
-      "notion_last_edited_time": "2026-12-13T21:38:00.000Z",
+      "fingerprint": "bca5f866da6f1d3b9371cd80f7c5580acd6f5cd74b64694412d0e6a9e19c61df",
+      "files_hash": "3b64e8e5321f2fe801b47241771a8fb435d3d26daf23e2a23b28f96ae53369ba",
+      "notion_last_edited_time": "2026-12-16T23:04:00.000Z",
       "repository_path": "third_party/emilkowalski/skills/break-ui/SKILL.md"
     },
     "github-skills:third_party:emilkowalski/skills:choreograph": {
@@ -1118,9 +1118,9 @@
     },
     "github-skills:third_party:emilkowalski/skills:improve-animations": {
       "page_id": "4332e441-b0e5-817b-91ee-fffa2e9ab504",
-      "fingerprint": "6480bbeaa26d3c48bff623488c1f8a2b72dd258f974fdd5e6bc4dcd42f90a5d5",
-      "files_hash": "d9ac67f97b99c4855ba76eee475dae4cb537becb607486ee4852cd4ae24a9298",
-      "notion_last_edited_time": "2026-12-13T21:38:00.000Z",
+      "fingerprint": "61e59447f196fe7c021ed8e8d09658599eb7930ab4598165e22c5b244538e5ea",
+      "files_hash": "11bc6f92ee67ed15dce1036ad65ad2f2c25ba68bd174527e8e28498aba8cb959",
+      "notion_last_edited_time": "2026-12-16T23:04:00.000Z",
       "repository_path": "third_party/emilkowalski/skills/improve-animations/SKILL.md"
     },
     "github-skills:third_party:emilkowalski/skills:interrupt-ui": {
@@ -1180,5 +1180,5 @@
       "repository_path": "third_party/emilkowalski/skills/write-swift/SKILL.md"
     }
   },
-  "last_sync_utc": "2026-12-16T15:24:30Z"
+  "last_sync_utc": "2026-12-16T23:04:18Z"
 }
