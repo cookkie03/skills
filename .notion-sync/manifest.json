@@ -668,12 +668,124 @@
       "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
       "repository_path": "third_party/anthropics/skills/template/SKILL.md"
     },
+    "github-skills:third_party:Leonxlnx/taste-skill:taste-copywriting": {
+      "page_id": "4392e441-b0e5-81f5-abac-f092ac73a976",
+      "fingerprint": "f6f9c1e3d738d1481f6830f6323de5f55a3dc5a90954cd39c4f0291195a3eca5",
+      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "notion_last_edited_time": "2026-12-17T21:14:00.000Z",
+      "repository_path": "third_party/Leonxlnx/taste-skill/taste-copywriting/SKILL.md"
+    },
     "github-skills:third_party:Leonxlnx/taste-skill:taste-skill": {
       "page_id": "4332e441-b0e5-81ba-8299-e79224f2a939",
-      "fingerprint": "55a255eaed1a9c4c062f95c55f7129bb270393fbee7a839fcdcdcf48b3066389",
-      "files_hash": "a1427f329dcee41bde1b95530eba3d25afc6c93efb8ca917ef2bdb4926091fcb",
-      "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
+      "fingerprint": "174dadbee46fbb78c85aae6516243338a20478fce8d8ff705947e825dbc1fb63",
+      "files_hash": "baba77abb5f7cff2d305f9c58022a0b2c1f96f34220c791f9cf05f3fa5808c03",
+      "notion_last_edited_time": "2026-12-17T21:14:00.000Z",
       "repository_path": "third_party/Leonxlnx/taste-skill/taste-skill/SKILL.md"
+    },
+    "github-skills:third_party:Leonxlnx/taste-skill:brand-mark": {
+      "page_id": "4392e441-b0e5-81fe-ab23-cb1c23b80146",
+      "fingerprint": "c762d0c79ae3db4fcab964269f156f7d242e2deeaa81a883fc03ae39d0020ba0",
+      "files_hash": "2b4051dbf36f03c913ba6f33248ab8d730259a554808e9eed3f78244c4204b08",
+      "notion_last_edited_time": "2026-12-17T21:14:00.000Z",
+      "repository_path": "third_party/Leonxlnx/taste-skill/taste-skill/subskills/brand-mark/SKILL.md"
+    },
+    "github-skills:third_party:Leonxlnx/taste-skill:character": {
+      "page_id": "4392e441-b0e5-81d8-85ec-ef0996e866dd",
+      "fingerprint": "580580368cab373780c98890b4aee6bde3fc37c7222b9f15093e265e4d09e497",
+      "files_hash": "c8ec20aad3eaf5ae5a6ea3b5d7b37960573f7412c25a22d0220e1c814734204e",
+      "notion_last_edited_time": "2026-12-17T21:14:00.000Z",
+      "repository_path": "third_party/Leonxlnx/taste-skill/taste-skill/subskills/character/SKILL.md"
+    },
+    "github-skills:third_party:Leonxlnx/taste-skill:data-picture": {
+      "page_id": "4392e441-b0e5-8188-b7de-c40898017641",
+      "fingerprint": "8f81e159cf0752a6fd36c3f9d561f0b1bb0ae97604378c475823942dadcadaae",
+      "files_hash": "cf3af157700a86c3fac53a00f0c80febb033ffab0b4562f2ed4cac04be5603b0",
+      "notion_last_edited_time": "2026-12-17T21:14:00.000Z",
+      "repository_path": "third_party/Leonxlnx/taste-skill/taste-skill/subskills/data-picture/SKILL.md"
+    },
+    "github-skills:third_party:Leonxlnx/taste-skill:illustrate": {
+      "page_id": "4392e441-b0e5-8194-90b6-f31da3b97890",
+      "fingerprint": "c3973122da5e86aa0cad2d54e3416c09905f5af47c2500428542133c27a0a650",
+      "files_hash": "26ed883fb612c82349a1e2d83208a941257e6ca935643eec398e6a8802ace0f4",
+      "notion_last_edited_time": "2026-12-17T21:14:00.000Z",
+      "repository_path": "third_party/Leonxlnx/taste-skill/taste-skill/subskills/illustrate/SKILL.md"
+    },
+    "github-skills:third_party:Leonxlnx/taste-skill:image-direction": {
+      "page_id": "4392e441-b0e5-8116-8ec1-c5e128304abe",
+      "fingerprint": "ef21b7957ac77cf9f534119f3451573ed959ef27a69c8cfb705d9a31651c26ed",
+      "files_hash": "5d44825fb43225b5b57bf23881e792480c2d996c8d7933c5ee2e612f76403128",
+      "notion_last_edited_time": "2026-12-17T21:15:00.000Z",
+      "repository_path": "third_party/Leonxlnx/taste-skill/taste-skill/subskills/image-direction/SKILL.md"
+    },
+    "github-skills:third_party:Leonxlnx/taste-skill:index": {
+      "page_id": "4392e441-b0e5-81c6-a9a8-d8c68786a200",
+      "fingerprint": "7f484db656ab2ef6c49d700df3bde616a1e04d2395ed8d7325430ae46a4284e2",
+      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "notion_last_edited_time": "2026-12-17T21:15:00.000Z",
+      "repository_path": "third_party/Leonxlnx/taste-skill/taste-skill/subskills/index/SKILL.md"
+    },
+    "github-skills:third_party:Leonxlnx/taste-skill:mascot": {
+      "page_id": "4392e441-b0e5-8190-892d-c5e0ae06ca6c",
+      "fingerprint": "a430b17438ec1e569d01c8584b57eb5c36db92afd810ee3fb5691e3cc5a5d127",
+      "files_hash": "905daab1ce9608fa8c4d35df9ad3fdf0114caa92b9d1d9d43609c46154f1580c",
+      "notion_last_edited_time": "2026-12-17T21:15:00.000Z",
+      "repository_path": "third_party/Leonxlnx/taste-skill/taste-skill/subskills/mascot/SKILL.md"
+    },
+    "github-skills:third_party:Leonxlnx/taste-skill:objects": {
+      "page_id": "4392e441-b0e5-8154-ad23-f64123051c49",
+      "fingerprint": "210ebe44993fdb981aee3833d9e24570964a4b3999b6d878e40c569c3b63787c",
+      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "notion_last_edited_time": "2026-12-17T21:15:00.000Z",
+      "repository_path": "third_party/Leonxlnx/taste-skill/taste-skill/subskills/objects/SKILL.md"
+    },
+    "github-skills:third_party:Leonxlnx/taste-skill:operations": {
+      "page_id": "4392e441-b0e5-81ef-872b-ee150af3ece3",
+      "fingerprint": "0b2f799884d7b9634fa16b7d477c8a60b6b854e4b0fa3ae402c3878cef243e36",
+      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "notion_last_edited_time": "2026-12-17T21:15:00.000Z",
+      "repository_path": "third_party/Leonxlnx/taste-skill/taste-skill/subskills/operations/SKILL.md"
+    },
+    "github-skills:third_party:Leonxlnx/taste-skill:photographic": {
+      "page_id": "4392e441-b0e5-813b-b8d4-e6b15872da4b",
+      "fingerprint": "680188b4031782ccbd6b18ba2e6ac7b1ddbe706336829ab4e86050de5d55d941",
+      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "notion_last_edited_time": "2026-12-17T21:15:00.000Z",
+      "repository_path": "third_party/Leonxlnx/taste-skill/taste-skill/subskills/photographic/SKILL.md"
+    },
+    "github-skills:third_party:Leonxlnx/taste-skill:print": {
+      "page_id": "4392e441-b0e5-8146-9302-ebd911e810f4",
+      "fingerprint": "7caa2f3c1ac842bea8e520b1a23aba07c574579839e17fa90aff916c58c46914",
+      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "notion_last_edited_time": "2026-12-17T21:15:00.000Z",
+      "repository_path": "third_party/Leonxlnx/taste-skill/taste-skill/subskills/print/SKILL.md"
+    },
+    "github-skills:third_party:Leonxlnx/taste-skill:signal": {
+      "page_id": "4392e441-b0e5-8130-b2af-d76747582bb4",
+      "fingerprint": "146c819938d918de86b0e4c2acfa47efcdf6e968cc8d2fc948ca6e73e73ffb1e",
+      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "notion_last_edited_time": "2026-12-17T21:15:00.000Z",
+      "repository_path": "third_party/Leonxlnx/taste-skill/taste-skill/subskills/signal/SKILL.md"
+    },
+    "github-skills:third_party:Leonxlnx/taste-skill:space": {
+      "page_id": "4392e441-b0e5-8104-a309-eef33b081308",
+      "fingerprint": "4189c9e1ee5de5f665c69b1478098bd6c7778d7d1893a798af5fa2a4b2c9acbe",
+      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "notion_last_edited_time": "2026-12-17T21:15:00.000Z",
+      "repository_path": "third_party/Leonxlnx/taste-skill/taste-skill/subskills/space/SKILL.md"
+    },
+    "github-skills:third_party:Leonxlnx/taste-skill:type": {
+      "page_id": "4392e441-b0e5-81b6-9939-f519f878ea08",
+      "fingerprint": "87d28fff3294692562385c925488c4fb7d57b6944610ccadfa6bee2c12415fa2",
+      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "notion_last_edited_time": "2026-12-17T21:15:00.000Z",
+      "repository_path": "third_party/Leonxlnx/taste-skill/taste-skill/subskills/type/SKILL.md"
+    },
+    "github-skills:third_party:Leonxlnx/taste-skill:workspace": {
+      "page_id": "4392e441-b0e5-811f-a4d0-fcef226398e9",
+      "fingerprint": "c57b84ccfedbbdabfdca571a16170ae409b499a83aa265e7df025de70723c6cb",
+      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "notion_last_edited_time": "2026-12-17T21:15:00.000Z",
+      "repository_path": "third_party/Leonxlnx/taste-skill/taste-skill/subskills/workspace/SKILL.md"
     },
     "github-skills:third_party:obra/superpowers:brainstorming": {
       "page_id": "4152e441-b0e5-81ee-994a-e985a6adccea",
@@ -1187,5 +1299,5 @@
       "repository_path": "third_party/emilkowalski/skills/write-swift/SKILL.md"
     }
   },
-  "last_sync_utc": "2026-12-17T16:36:12Z"
+  "last_sync_utc": "2026-12-17T21:15:19Z"
 }
