@@ -1062,9 +1062,9 @@
     },
     "github-skills:third_party:emilkowalski/skills:ask-emil": {
       "page_id": "4332e441-b0e5-8105-a1e5-f7a35de6f205",
-      "fingerprint": "64809eaea6284d0156e0e7182793bd7ef5ce7af6c5eb33bebae39cfc0177d54c",
+      "fingerprint": "f1b94ad0ec52fc6b908c89e298f35be798d0798cfb163a2eeb7d022c4c851e89",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-12-13T21:38:00.000Z",
+      "notion_last_edited_time": "2026-12-17T16:36:00.000Z",
       "repository_path": "third_party/emilkowalski/skills/ask-emil/SKILL.md"
     },
     "github-skills:third_party:emilkowalski/skills:ask-sonner": {
@@ -1172,6 +1172,13 @@
       "notion_last_edited_time": "2026-12-13T21:38:00.000Z",
       "repository_path": "third_party/emilkowalski/skills/review-animations/SKILL.md"
     },
+    "github-skills:third_party:emilkowalski/skills:ui-research": {
+      "page_id": "4392e441-b0e5-8135-9c7a-d12cbe3fc6a3",
+      "fingerprint": "3e632bf2f139fa2cd3e19182a416846154cc2df09bad8379bdafa55a5aa3e3df",
+      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "notion_last_edited_time": "2026-12-17T16:36:00.000Z",
+      "repository_path": "third_party/emilkowalski/skills/ui-research/SKILL.md"
+    },
     "github-skills:third_party:emilkowalski/skills:write-swift": {
       "page_id": "4332e441-b0e5-8122-895a-d6b743e494b6",
       "fingerprint": "adc7e62c20116564d9efe23a5c523b19f881e91921d51e077051fec9ccbc895b",
@@ -1180,5 +1187,5 @@
       "repository_path": "third_party/emilkowalski/skills/write-swift/SKILL.md"
     }
   },
-  "last_sync_utc": "2026-12-17T10:00:06Z"
+  "last_sync_utc": "2026-12-17T16:36:12Z"
 }
