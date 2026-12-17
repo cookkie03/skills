@@ -362,9 +362,9 @@
     },
     "github-skills:third_party:mattpocock/skills:wayfinder": {
       "page_id": "4152e441-b0e5-8138-af29-e3e5e65922f5",
-      "fingerprint": "e456fc240b3037416e81e1804c283ae728ce253c9ad54ccb267007fbf784b995",
+      "fingerprint": "de7880673584514b8cae2ed135ef2cbad24f18eb1bec6f8822ecde5845844001",
       "files_hash": "2513cb37d2a84ed35253157f031a96812d683c17bb4a027d970f88933e8ecbed",
-      "notion_last_edited_time": "2026-12-12T14:49:00.000Z",
+      "notion_last_edited_time": "2026-12-17T10:00:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/wayfinder/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:wizard": {
@@ -1180,5 +1180,5 @@
       "repository_path": "third_party/emilkowalski/skills/write-swift/SKILL.md"
     }
   },
-  "last_sync_utc": "2026-12-17T03:16:03Z"
+  "last_sync_utc": "2026-12-17T10:00:06Z"
 }
