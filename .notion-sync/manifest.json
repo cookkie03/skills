@@ -670,16 +670,16 @@
     },
     "github-skills:third_party:Leonxlnx/taste-skill:taste-copywriting": {
       "page_id": "4392e441-b0e5-81f5-abac-f092ac73a976",
-      "fingerprint": "f6f9c1e3d738d1481f6830f6323de5f55a3dc5a90954cd39c4f0291195a3eca5",
+      "fingerprint": "8cbafe1c3aa8bdf16a6ce758437c3c443f3041a7b57edd8c978b11a0b5c18ecc",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-12-17T21:14:00.000Z",
+      "notion_last_edited_time": "2026-12-18T00:39:00.000Z",
       "repository_path": "third_party/Leonxlnx/taste-skill/taste-copywriting/SKILL.md"
     },
     "github-skills:third_party:Leonxlnx/taste-skill:taste-skill": {
       "page_id": "4332e441-b0e5-81ba-8299-e79224f2a939",
-      "fingerprint": "174dadbee46fbb78c85aae6516243338a20478fce8d8ff705947e825dbc1fb63",
-      "files_hash": "baba77abb5f7cff2d305f9c58022a0b2c1f96f34220c791f9cf05f3fa5808c03",
-      "notion_last_edited_time": "2026-12-17T21:14:00.000Z",
+      "fingerprint": "e5af0fdcf6a669f40d4bf93ba2c1b0df8bc99c057ca2a063e28cb2a5b1292c90",
+      "files_hash": "3e5965d94e47f9b362dd33bc6afe9b6088e6759d016b454c4bc591364435bd19",
+      "notion_last_edited_time": "2026-12-18T00:39:00.000Z",
       "repository_path": "third_party/Leonxlnx/taste-skill/taste-skill/SKILL.md"
     },
     "github-skills:third_party:Leonxlnx/taste-skill:brand-mark": {
@@ -1299,5 +1299,5 @@
       "repository_path": "third_party/emilkowalski/skills/write-swift/SKILL.md"
     }
   },
-  "last_sync_utc": "2026-12-17T21:15:19Z"
+  "last_sync_utc": "2026-12-18T00:39:54Z"
 }
