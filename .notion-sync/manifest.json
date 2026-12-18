@@ -369,9 +369,9 @@
     },
     "github-skills:third_party:mattpocock/skills:wizard": {
       "page_id": "4152e441-b0e5-8129-8d53-d579dec8fa0a",
-      "fingerprint": "38b9419b2cd35ae92eae90c9ad505209ab9be560c20ba9db2ff197521ff967d3",
-      "files_hash": "2eb8ba63b0e5098e08448ca9250b0e998e9c3ab857697b2dec0dbc1e000b4ff5",
-      "notion_last_edited_time": "2026-12-11T23:45:00.000Z",
+      "fingerprint": "57d56d76643dd9cad8c034ba20b1b87d03da4dccceeaf705ea35d58ff1fcb497",
+      "files_hash": "15928d3b18c94cdd0805aa72160f90aeef218579254d53aa50b4738d868c90ee",
+      "notion_last_edited_time": "2026-12-18T18:55:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/wizard/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:claude-handoff": {
@@ -1299,5 +1299,5 @@
       "repository_path": "third_party/emilkowalski/skills/write-swift/SKILL.md"
     }
   },
-  "last_sync_utc": "2026-12-18T13:54:11Z"
+  "last_sync_utc": "2026-12-18T18:55:41Z"
 }
