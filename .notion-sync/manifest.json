@@ -327,9 +327,9 @@
     },
     "github-skills:third_party:mattpocock/skills:setup-matt-pocock-skills": {
       "page_id": "4152e441-b0e5-814f-8724-cd76d741b848",
-      "fingerprint": "8d87e782cdac0cc908863df996b913022da08a80b230ec3ed85c18d96edf6c01",
-      "files_hash": "63957ed6209247921f5f0780f8b995b6532f4a2ec645be516b23fef49b6656cf",
-      "notion_last_edited_time": "2026-12-16T15:24:00.000Z",
+      "fingerprint": "5a5b3fbc4984ba114ff1cc5c826c1b286f616a146fe0d58635837c33cd5b2549",
+      "files_hash": "94759ee9d435817f4e95a78aa36ff8670df24d119f30a2f5721e102effc8b79d",
+      "notion_last_edited_time": "2026-12-19T14:11:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/setup-matt-pocock-skills/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:tdd": {
@@ -1299,5 +1299,5 @@
       "repository_path": "third_party/emilkowalski/skills/write-swift/SKILL.md"
     }
   },
-  "last_sync_utc": "2026-12-19T07:56:10Z"
+  "last_sync_utc": "2026-12-19T14:11:50Z"
 }
