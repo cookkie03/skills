@@ -509,9 +509,9 @@
     },
     "github-skills:third_party:vercel-labs/skills:find-skills": {
       "page_id": "4152e441-b0e5-815e-a6fd-ccf8a0aff86d",
-      "fingerprint": "c5b8e8770adb403c4f2c8ff228c5d5a68318d8e3659b4fcbe29ffa831d41c80a",
+      "fingerprint": "985ee73c7ad3c8ad61154396fcd8ba6be48f38162a52933df6786ba09274f9a6",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-12-15T07:41:00.000Z",
+      "notion_last_edited_time": "2026-12-21T02:05:00.000Z",
       "repository_path": "third_party/vercel-labs/skills/find-skills/SKILL.md"
     },
     "github-skills:third_party:vercel-labs/agent-browser:agent-browser": {
@@ -1299,5 +1299,5 @@
       "repository_path": "third_party/emilkowalski/skills/write-swift/SKILL.md"
     }
   },
-  "last_sync_utc": "2026-12-20T22:24:54Z"
+  "last_sync_utc": "2026-12-21T02:05:34Z"
 }
