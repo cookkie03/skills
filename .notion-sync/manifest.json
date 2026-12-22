@@ -558,9 +558,9 @@
     },
     "github-skills:third_party:anthropics/skills:claude-api": {
       "page_id": "4162e441-b0e5-819d-ab76-c2d370b0b115",
-      "fingerprint": "f020646b1ddf83981122efc32236bc41cc26d0fb5fade19681607fff21a9e392",
-      "files_hash": "a6dc6b35380dd0b4c9b06e769b9a2d5c464fc7bf1d07f492221f0f255bb5e1e4",
-      "notion_last_edited_time": "2026-12-11T23:46:00.000Z",
+      "fingerprint": "0cf7108a6e70030543ee87f7b5d3069f13356afbb772565ea5b86762c4ccb846",
+      "files_hash": "dec4a89e2cb3ee57c6de651777fc851bfd52f5fb9f20fbe88498978df95b8c60",
+      "notion_last_edited_time": "2026-12-22T21:58:00.000Z",
       "repository_path": "third_party/anthropics/skills/skills/claude-api/SKILL.md"
     },
     "github-skills:third_party:anthropics/skills:discernment-nudge": {
@@ -1299,5 +1299,5 @@
       "repository_path": "third_party/emilkowalski/skills/write-swift/SKILL.md"
     }
   },
-  "last_sync_utc": "2026-12-22T16:47:27Z"
+  "last_sync_utc": "2026-12-22T21:58:30Z"
 }
