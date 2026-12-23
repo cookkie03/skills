@@ -264,9 +264,9 @@
     },
     "github-skills:third_party:mattpocock/skills:domain-modeling": {
       "page_id": "4152e441-b0e5-814c-a77e-c69697db5133",
-      "fingerprint": "a58e7eb6a82d9f091277f726ae06a07e61154272dd381c8b20056da3903bfb69",
+      "fingerprint": "65ffa7c86c0276fe119e0906d4c4a2f632178775affb4faa485f97276753f97d",
       "files_hash": "25a40cac89a60abf532ce279f7c77ee709b9b5501aab4f9fa9ffd33e3f4fe8e8",
-      "notion_last_edited_time": "2026-12-11T23:44:00.000Z",
+      "notion_last_edited_time": "2026-12-23T17:18:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/domain-modeling/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:grill-with-docs": {
@@ -915,9 +915,9 @@
     },
     "github-skills:third_party:mvanhorn/cli-printing-press:printing-press": {
       "page_id": "4162e441-b0e5-811a-a0af-cd4b7b1cb177",
-      "fingerprint": "4bcac4610934bbd15aa9dafeb3ef37b93f939a061b67c5a7ecd0f679f6383272",
-      "files_hash": "28333b5a2b81bf67867242a7e37f903805bed99fcfad67bd6948b9ab7e0e625f",
-      "notion_last_edited_time": "2026-12-21T18:58:00.000Z",
+      "fingerprint": "8821d0f67a4e1be68e988856ad03267f91172a1835c7ebc314c0316f38675520",
+      "files_hash": "dee2498630cd333f683de31c713eef3e8bd8813f2166deffdf06635f47e8c913",
+      "notion_last_edited_time": "2026-12-23T17:18:00.000Z",
       "repository_path": "third_party/mvanhorn/cli-printing-press/skills/printing-press/SKILL.md"
     },
     "github-skills:third_party:mvanhorn/cli-printing-press:printing-press-amend": {
@@ -1299,5 +1299,5 @@
       "repository_path": "third_party/emilkowalski/skills/write-swift/SKILL.md"
     }
   },
-  "last_sync_utc": "2026-12-23T10:00:11Z"
+  "last_sync_utc": "2026-12-23T17:18:16Z"
 }
