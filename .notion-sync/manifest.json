@@ -1011,6 +1011,13 @@
       "notion_last_edited_time": "2026-12-11T23:47:00.000Z",
       "repository_path": "third_party/amelnagdy/delegate-skills/cline-delegate/SKILL.md"
     },
+    "github-skills:third_party:amelnagdy/delegate-skills:codeneter-delegate": {
+      "page_id": "43f2e441-b0e5-81da-880c-fa700f759580",
+      "fingerprint": "d1bf5bf688263c2f34855484c74fdf588222c5b7ec646652a294000046a570e7",
+      "files_hash": "2c80fec3fdab3b5616a0234fecea6def4464f272f77bfa1f6246e6081852f4c8",
+      "notion_last_edited_time": "2026-12-23T22:57:00.000Z",
+      "repository_path": "third_party/amelnagdy/delegate-skills/codeneter-delegate/SKILL.md"
+    },
     "github-skills:third_party:amelnagdy/delegate-skills:codex-delegate": {
       "page_id": "4332e441-b0e5-8124-a5a3-fab756099962",
       "fingerprint": "4dc0ad00ea12f911034622091fc87f6eac702a56bd01728fd9ebe24b154e7201",
@@ -1041,9 +1048,9 @@
     },
     "github-skills:third_party:amelnagdy/delegate-skills:delegate-setup": {
       "page_id": "4332e441-b0e5-8123-a4bc-c1dd03a2e10d",
-      "fingerprint": "fbadb85abc3149c533ed0de2153a750a711caec215a135876315cd4d0764dacd",
-      "files_hash": "2a9f32c10a32d6afef4ee4fd4b6bd7adf9a8e02a5f69cddac2582598633e8cc6",
-      "notion_last_edited_time": "2026-12-11T23:48:00.000Z",
+      "fingerprint": "faaf9eed92b1141a9e9b078bbc1d9954548119780ad83c796c7cc3b51304e072",
+      "files_hash": "750b6ca1518c2be485dde105af4d95faca95cd90fcb5bcc928b1007f4175e30d",
+      "notion_last_edited_time": "2026-12-23T22:57:00.000Z",
       "repository_path": "third_party/amelnagdy/delegate-skills/delegate-setup/SKILL.md"
     },
     "github-skills:third_party:amelnagdy/delegate-skills:devin-delegate": {
@@ -1299,5 +1306,5 @@
       "repository_path": "third_party/emilkowalski/skills/write-swift/SKILL.md"
     }
   },
-  "last_sync_utc": "2026-12-23T17:18:16Z"
+  "last_sync_utc": "2026-12-23T22:57:05Z"
 }
