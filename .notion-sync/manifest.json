@@ -894,9 +894,9 @@
     },
     "github-skills:third_party:safishamsi/graphify:graphify": {
       "page_id": "4332e441-b0e5-81b3-ba3d-c77f36ea413e",
-      "fingerprint": "4e88e36087587a5e0f80399e0ac74d1636f6589aaee0cc4bebea1d7692183b8e",
-      "files_hash": "2c2d95c8a83d512160cbceee598f8864e493f5cdeebe9328d11d0d4a5db7a646",
-      "notion_last_edited_time": "2026-12-26T20:54:00.000Z",
+      "fingerprint": "987bfffe814adeecb491f9e7f2e34586429c5eddbf1d2cfaf154610fcec7b4df",
+      "files_hash": "3e66aee2453d12aa2f6ea5aaadfc12886bf922f460d480a6d5aacf4ecbc19414",
+      "notion_last_edited_time": "2026-12-27T19:47:00.000Z",
       "repository_path": "third_party/safishamsi/graphify/graphify/skill.md"
     },
     "github-skills:third_party:safishamsi/graphify:skills/graphify": {
@@ -915,9 +915,9 @@
     },
     "github-skills:third_party:mvanhorn/cli-printing-press:printing-press": {
       "page_id": "4162e441-b0e5-811a-a0af-cd4b7b1cb177",
-      "fingerprint": "346bf16fd4dd9d4c751eb89355fd24aed5f6cc01350fac42ed756b3a0ea11c92",
-      "files_hash": "43fe122c432497fc9a10fe8ec0aaf71d1c7cbb0b6d81e29537380afc18ec9d92",
-      "notion_last_edited_time": "2026-12-25T10:33:00.000Z",
+      "fingerprint": "3a7784afac6859c2922229d14aaf1ece0b26a53063b24913632e47ed06cb31fb",
+      "files_hash": "0050764b5dbeef54a0e79ae9dbe2b487af296c07081f8f23ed76a674c212c5f8",
+      "notion_last_edited_time": "2026-12-27T19:47:00.000Z",
       "repository_path": "third_party/mvanhorn/cli-printing-press/skills/printing-press/SKILL.md"
     },
     "github-skills:third_party:mvanhorn/cli-printing-press:printing-press-amend": {
@@ -957,9 +957,9 @@
     },
     "github-skills:third_party:mvanhorn/cli-printing-press:printing-press-reprint": {
       "page_id": "4162e441-b0e5-815e-b365-d0523123b820",
-      "fingerprint": "06d9456b84657feca2650c5d1e3ef2ebc535be6e961c2d67dbc191bf355778c1",
+      "fingerprint": "f0e64868ca6761d72199c17858cbb454b65aef6d56dfbe1924caacbad922658f",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-12-13T21:38:00.000Z",
+      "notion_last_edited_time": "2026-12-27T19:47:00.000Z",
       "repository_path": "third_party/mvanhorn/cli-printing-press/skills/printing-press-reprint/SKILL.md"
     },
     "github-skills:third_party:mvanhorn/cli-printing-press:printing-press-retro": {
@@ -1264,5 +1264,5 @@
       "repository_path": "third_party/emilkowalski/skills/write-swift/SKILL.md"
     }
   },
-  "last_sync_utc": "2026-12-27T14:39:09Z"
+  "last_sync_utc": "2026-12-27T19:47:58Z"
 }
