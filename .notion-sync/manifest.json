@@ -278,9 +278,9 @@
     },
     "github-skills:third_party:mattpocock/skills:implement": {
       "page_id": "4152e441-b0e5-81c3-96d0-f77ff0ba4e2b",
-      "fingerprint": "4356c4f9e292204a87a08841ce34d054b19d31addc949fa9483a1220a62d58cd",
+      "fingerprint": "8e2bff6ba350462b80794215cadf23294d241ae153638515dfab6425c7eb5382",
       "files_hash": "f884b5781230d83241150326b8f354bc3a7d16680f903bf5bd885bebb0ca7292",
-      "notion_last_edited_time": "2026-12-15T15:33:00.000Z",
+      "notion_last_edited_time": "2026-12-27T23:55:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/implement/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:implement-spec": {
@@ -292,9 +292,9 @@
     },
     "github-skills:third_party:mattpocock/skills:improve-codebase-architecture": {
       "page_id": "4152e441-b0e5-8172-97ac-daa434f2c9ed",
-      "fingerprint": "876ceb5a18b58070304c1b4db2992b4e12367aa7ffbf23efdc2532e6cfbf2ffa",
-      "files_hash": "3ed5d6c3cc5811470d4edaef5e5b1214662777232d8178d55e2f0ff6bdd5280e",
-      "notion_last_edited_time": "2026-12-15T07:41:00.000Z",
+      "fingerprint": "af175907bb50fbf61e994daeedb791222b7a430748823414cdd67b57814133ec",
+      "files_hash": "e510c18f9ffe34993c4c64636292b75fdb07b965be7e90e127568ff9f0b0b3a8",
+      "notion_last_edited_time": "2026-12-27T23:55:00.000Z",
       "repository_path": "third_party/mattpocock/skills/engineering/improve-codebase-architecture/SKILL.md"
     },
     "github-skills:third_party:mattpocock/skills:pr": {
@@ -894,9 +894,9 @@
     },
     "github-skills:third_party:safishamsi/graphify:graphify": {
       "page_id": "4332e441-b0e5-81b3-ba3d-c77f36ea413e",
-      "fingerprint": "987bfffe814adeecb491f9e7f2e34586429c5eddbf1d2cfaf154610fcec7b4df",
-      "files_hash": "3e66aee2453d12aa2f6ea5aaadfc12886bf922f460d480a6d5aacf4ecbc19414",
-      "notion_last_edited_time": "2026-12-27T19:47:00.000Z",
+      "fingerprint": "201378bc249d7726fe2b9f1f53dc0baae820f7694084381ce912f2d34dfa1a2a",
+      "files_hash": "26eee41694c2d6791951f1eb7f6b95bf79ca28642b7e3aa9dd4869eef5b879c5",
+      "notion_last_edited_time": "2026-12-27T23:55:00.000Z",
       "repository_path": "third_party/safishamsi/graphify/graphify/skill.md"
     },
     "github-skills:third_party:safishamsi/graphify:skills/graphify": {
@@ -1264,5 +1264,5 @@
       "repository_path": "third_party/emilkowalski/skills/write-swift/SKILL.md"
     }
   },
-  "last_sync_utc": "2026-12-27T19:47:58Z"
+  "last_sync_utc": "2026-12-27T23:55:56Z"
 }
