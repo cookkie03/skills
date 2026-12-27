@@ -1144,46 +1144,32 @@
       "notion_last_edited_time": "2026-12-11T23:48:00.000Z",
       "repository_path": "third_party/amelnagdy/delegate-skills/zcode-delegate/SKILL.md"
     },
-    "github-skills:third_party:emilkowalski/skills:animate": {
-      "page_id": "4332e441-b0e5-818c-b099-c8cfd903beea",
-      "fingerprint": "d41cd05e7c8af2efca5c2a1c7c68f60e55312dc1672426aa3611cddc8a8082c1",
-      "files_hash": "a335e50d9c3bc85b6fe04e8ddb43e9456627a63d1b50c82042b89003ed4531cd",
-      "notion_last_edited_time": "2026-12-13T21:38:00.000Z",
-      "repository_path": "third_party/emilkowalski/skills/animate/SKILL.md"
-    },
     "github-skills:third_party:emilkowalski/skills:animate-expo": {
       "page_id": "4332e441-b0e5-81ae-ba8c-f7203c9a6991",
-      "fingerprint": "f7a4da544cf3f95a246a1ebc94b3778e463e17cbf8c2dfc9eecb0aff9cce1483",
-      "files_hash": "041caa67dd7f477c2752df07aa741145da38ee4a2647a4100cd26c485762abec",
-      "notion_last_edited_time": "2026-12-13T21:38:00.000Z",
+      "fingerprint": "f4d9e4129ecbb67c1f3cdd0a7bc058a1b2371d649ebeaece825d1123d35ef153",
+      "files_hash": "a9628c81fd9f087072a8e37fe8997600559325671b7312c160e673aa5c861ec8",
+      "notion_last_edited_time": "2026-12-27T00:50:00.000Z",
       "repository_path": "third_party/emilkowalski/skills/animate-expo/SKILL.md"
-    },
-    "github-skills:third_party:emilkowalski/skills:animation-performance": {
-      "page_id": "4332e441-b0e5-81b1-810a-c31128fbe2ed",
-      "fingerprint": "a8a657cd993de690273a3d242644bbc2b8262359def1efa4156463f28e0e6608",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-12-13T21:38:00.000Z",
-      "repository_path": "third_party/emilkowalski/skills/animation-performance/SKILL.md"
     },
     "github-skills:third_party:emilkowalski/skills:animation-vocabulary": {
       "page_id": "4332e441-b0e5-8157-945c-c262e3f9890e",
-      "fingerprint": "bed9aa6f8b5246d967caff93c5f6b095d1cffac90031967e3bcacfa0685c3717",
+      "fingerprint": "a9b112dfded1461e21f9a832d191ae4fe036660ccc20791a7b261ebff89b3a11",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-12-13T21:38:00.000Z",
+      "notion_last_edited_time": "2026-12-27T00:50:00.000Z",
       "repository_path": "third_party/emilkowalski/skills/animation-vocabulary/SKILL.md"
     },
     "github-skills:third_party:emilkowalski/skills:apple-design": {
       "page_id": "4332e441-b0e5-816e-a14d-f181cddf2b19",
-      "fingerprint": "1422af9a0757910f2b7d857d414eec692accfe3604e141e37a429ac125d5d87a",
+      "fingerprint": "961a174ea7a1443ff819279776cafb922458518eaadb3096845c2864cfa849f5",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-12-13T21:38:00.000Z",
+      "notion_last_edited_time": "2026-12-27T00:50:00.000Z",
       "repository_path": "third_party/emilkowalski/skills/apple-design/SKILL.md"
     },
     "github-skills:third_party:emilkowalski/skills:ask-emil": {
       "page_id": "4332e441-b0e5-8105-a1e5-f7a35de6f205",
-      "fingerprint": "f1b94ad0ec52fc6b908c89e298f35be798d0798cfb163a2eeb7d022c4c851e89",
+      "fingerprint": "433b9d71b78c694b59acf347a8a6b1fe4dd8858dd05485a6302993b13b4300e4",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-12-17T16:36:00.000Z",
+      "notion_last_edited_time": "2026-12-27T00:50:00.000Z",
       "repository_path": "third_party/emilkowalski/skills/ask-emil/SKILL.md"
     },
     "github-skills:third_party:emilkowalski/skills:ask-sonner": {
@@ -1195,59 +1181,45 @@
     },
     "github-skills:third_party:emilkowalski/skills:break-ui": {
       "page_id": "4332e441-b0e5-819c-adeb-cb8a1a6a4f4b",
-      "fingerprint": "bca5f866da6f1d3b9371cd80f7c5580acd6f5cd74b64694412d0e6a9e19c61df",
+      "fingerprint": "b1a881737442ad5901a9447bea82b7387e3662f831ba28456cfe29cb6c5f1c77",
       "files_hash": "3b64e8e5321f2fe801b47241771a8fb435d3d26daf23e2a23b28f96ae53369ba",
-      "notion_last_edited_time": "2026-12-16T23:04:00.000Z",
+      "notion_last_edited_time": "2026-12-27T00:50:00.000Z",
       "repository_path": "third_party/emilkowalski/skills/break-ui/SKILL.md"
     },
     "github-skills:third_party:emilkowalski/skills:choreograph": {
       "page_id": "4332e441-b0e5-8130-a5b5-c7140f273593",
-      "fingerprint": "9b3d7be2ca6326af4cbe6a050d8541b83a8f60a4e0858e54d79e1adb7a81d762",
+      "fingerprint": "e3f6bc4ba9ec5c8cee95b317de331ce70609ef8763627750bc7cca5a167704d6",
       "files_hash": "0d6de50a0e7f7f17bf3edaa8be20f7cabac0f505995e34a24e789300a9fef837",
-      "notion_last_edited_time": "2026-12-13T21:38:00.000Z",
+      "notion_last_edited_time": "2026-12-27T00:50:00.000Z",
       "repository_path": "third_party/emilkowalski/skills/choreograph/SKILL.md"
     },
     "github-skills:third_party:emilkowalski/skills:emil-design-eng": {
       "page_id": "4332e441-b0e5-819c-9b60-ed946cff85ce",
-      "fingerprint": "7c2e475f2d38cd4f235ff1e44e79524b3206aae6e333ceff0385a397ed3321c9",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-12-13T21:38:00.000Z",
+      "fingerprint": "3bd64a779545b7c48aeb404604579b78a43e286870bd3ccc672acfdadf350561",
+      "files_hash": "7b08f18966694752d7c6af6c82243fe434bf0ce919a09014cfc9e7fac4930c2e",
+      "notion_last_edited_time": "2026-12-27T00:50:00.000Z",
       "repository_path": "third_party/emilkowalski/skills/emil-design-eng/SKILL.md"
-    },
-    "github-skills:third_party:emilkowalski/skills:find-animation-opportunities": {
-      "page_id": "4332e441-b0e5-8181-b21b-fdf2aca4a745",
-      "fingerprint": "7711ef7dc7954ae4641ab5bb1c6533d457d58bc59148f3da585ed4875c7548db",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-12-13T21:38:00.000Z",
-      "repository_path": "third_party/emilkowalski/skills/find-animation-opportunities/SKILL.md"
     },
     "github-skills:third_party:emilkowalski/skills:fix-layout-shift": {
       "page_id": "4332e441-b0e5-81a2-ba6d-ddf750701dbf",
-      "fingerprint": "18c7aa6c9dd24bf5d53fcc97b7f95b81c0f710ce5487b762e0c6d9e74e848b8a",
-      "files_hash": "4bafd8d6d16deea0e0ea95faefa973a20a555183c4a2282101033035a28be48d",
-      "notion_last_edited_time": "2026-12-13T21:38:00.000Z",
+      "fingerprint": "86c697b2a994418179d5c66b87dae330d3af4c4c3e9626a1b4923c9c905aafcc",
+      "files_hash": "d5fccdb54d56ca7943d2f0efa9623ee5633c2d07b5195b5030d689077d8b8313",
+      "notion_last_edited_time": "2026-12-27T00:50:00.000Z",
       "repository_path": "third_party/emilkowalski/skills/fix-layout-shift/SKILL.md"
     },
     "github-skills:third_party:emilkowalski/skills:gestures": {
       "page_id": "4332e441-b0e5-811d-bc2d-e3b073f4bb3b",
-      "fingerprint": "2c628ac519327b6b8076721a0860d1d01057131737984abc7c7727d7e143708d",
+      "fingerprint": "0ad8c5c42050a549ee4e82cd27da6fecd118d7b03183f451b67a81d99f54f165",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-12-13T21:38:00.000Z",
+      "notion_last_edited_time": "2026-12-27T00:50:00.000Z",
       "repository_path": "third_party/emilkowalski/skills/gestures/SKILL.md"
     },
     "github-skills:third_party:emilkowalski/skills:improve-animations": {
       "page_id": "4332e441-b0e5-817b-91ee-fffa2e9ab504",
-      "fingerprint": "61e59447f196fe7c021ed8e8d09658599eb7930ab4598165e22c5b244538e5ea",
-      "files_hash": "11bc6f92ee67ed15dce1036ad65ad2f2c25ba68bd174527e8e28498aba8cb959",
-      "notion_last_edited_time": "2026-12-16T23:04:00.000Z",
+      "fingerprint": "95fc3b3bf48a1e6cb8dfb164ab220d7f1d13bc322e19d278aa6d06f6da80f7d0",
+      "files_hash": "002df9c8950d9d590cf8fa6bff1eb0dcfc1496685f17ddce43212164426aeaa1",
+      "notion_last_edited_time": "2026-12-27T00:50:00.000Z",
       "repository_path": "third_party/emilkowalski/skills/improve-animations/SKILL.md"
-    },
-    "github-skills:third_party:emilkowalski/skills:interrupt-ui": {
-      "page_id": "4332e441-b0e5-8174-a445-d3017d8a8e8e",
-      "fingerprint": "8ddb668e52fc056ef02d2652bdb0f99722ac60fe96bdf30a00958a211de52c81",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-12-13T21:38:00.000Z",
-      "repository_path": "third_party/emilkowalski/skills/interrupt-ui/SKILL.md"
     },
     "github-skills:third_party:emilkowalski/skills:learn-taste": {
       "page_id": "4332e441-b0e5-81bd-9a57-fa4823940d32",
@@ -1258,9 +1230,9 @@
     },
     "github-skills:third_party:emilkowalski/skills:mobile-native": {
       "page_id": "4332e441-b0e5-818a-8d68-c9c0a2135976",
-      "fingerprint": "17dfa733897c3e59a2f537810685b63fad2020c786ee535231bc3a1f1ca0b0c5",
+      "fingerprint": "8e75e9ba5d3a1096d924eeb240b3094d3c595ce580c2caac14369ecb225059d5",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-12-13T21:38:00.000Z",
+      "notion_last_edited_time": "2026-12-27T00:50:00.000Z",
       "repository_path": "third_party/emilkowalski/skills/mobile-native/SKILL.md"
     },
     "github-skills:third_party:emilkowalski/skills:pick-ui-library": {
@@ -1272,24 +1244,10 @@
     },
     "github-skills:third_party:emilkowalski/skills:prototype": {
       "page_id": "4332e441-b0e5-81c5-98b9-d1685d350af0",
-      "fingerprint": "fe8d90168d8179d6acbc98f28e2776c3950fc1f1e322b322b494212ce6ea82f4",
+      "fingerprint": "aa4d8be0c37d16fdde0239b54e6c736be6bfd9d796985d16acca909080b077d4",
       "files_hash": "d134907c238f0b3bcee11551d5a970c4093dad2e5b54c63349a7fe953d7c93cc",
-      "notion_last_edited_time": "2026-12-13T21:38:00.000Z",
+      "notion_last_edited_time": "2026-12-27T00:50:00.000Z",
       "repository_path": "third_party/emilkowalski/skills/prototype/SKILL.md"
-    },
-    "github-skills:third_party:emilkowalski/skills:remove-animations": {
-      "page_id": "4332e441-b0e5-819a-8409-c940c00733b2",
-      "fingerprint": "bbf35dc76bd02c2682bb702e9c4304be65255c9f871d3031dd3827bf68c2d33d",
-      "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-12-13T21:38:00.000Z",
-      "repository_path": "third_party/emilkowalski/skills/remove-animations/SKILL.md"
-    },
-    "github-skills:third_party:emilkowalski/skills:review-animations": {
-      "page_id": "4332e441-b0e5-812e-a6c2-f7e1c7fde00e",
-      "fingerprint": "31c24639f5539e814675bfca091bc52a92e715784b1c2ec3344b5d97d9dc9d6f",
-      "files_hash": "914283d1966e85fedf4ba929acdfe73a55943f18c84de1bfcbc11ab83862c0ee",
-      "notion_last_edited_time": "2026-12-13T21:38:00.000Z",
-      "repository_path": "third_party/emilkowalski/skills/review-animations/SKILL.md"
     },
     "github-skills:third_party:emilkowalski/skills:ui-research": {
       "page_id": "4392e441-b0e5-8135-9c7a-d12cbe3fc6a3",
@@ -1306,5 +1264,5 @@
       "repository_path": "third_party/emilkowalski/skills/write-swift/SKILL.md"
     }
   },
-  "last_sync_utc": "2026-12-26T20:54:44Z"
+  "last_sync_utc": "2026-12-27T00:50:34Z"
 }
