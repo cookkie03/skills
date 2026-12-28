@@ -915,9 +915,9 @@
     },
     "github-skills:third_party:mvanhorn/cli-printing-press:printing-press": {
       "page_id": "4162e441-b0e5-811a-a0af-cd4b7b1cb177",
-      "fingerprint": "3a7784afac6859c2922229d14aaf1ece0b26a53063b24913632e47ed06cb31fb",
-      "files_hash": "0050764b5dbeef54a0e79ae9dbe2b487af296c07081f8f23ed76a674c212c5f8",
-      "notion_last_edited_time": "2026-12-27T19:47:00.000Z",
+      "fingerprint": "f98bc542b44b962320e5ab0195e85e5a95a1a67dfd6503657376e822f420b0c6",
+      "files_hash": "103a6e7920b550abfd1e71c0986b9fe5590a47eabbb1ff1c2445bbd20a2568d2",
+      "notion_last_edited_time": "2026-12-28T17:50:00.000Z",
       "repository_path": "third_party/mvanhorn/cli-printing-press/skills/printing-press/SKILL.md"
     },
     "github-skills:third_party:mvanhorn/cli-printing-press:printing-press-amend": {
@@ -1264,5 +1264,5 @@
       "repository_path": "third_party/emilkowalski/skills/write-swift/SKILL.md"
     }
   },
-  "last_sync_utc": "2026-12-28T06:34:22Z"
+  "last_sync_utc": "2026-12-28T17:50:14Z"
 }
