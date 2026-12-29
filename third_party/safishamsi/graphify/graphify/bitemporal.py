@@ -51,6 +51,7 @@ import subprocess
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import cast
 
 SCHEMA = "bitemporal-1"
 
@@ -173,6 +174,35 @@ def _material(attrs: dict, drop: frozenset) -> dict:
     return {k: v for k, v in attrs.items() if k not in drop}
 
 
+def _timestamp_key(value: "str | None") -> str:
+    """Return a UTC-normalized key for a parseable ISO timestamp."""
+    if value is None:
+        return ""
+    return _timestamp_storage(value) or ""
+
+
+def _timestamp_storage(value: "str | None") -> "str | None":
+    """Normalize parseable ISO timestamps to UTC for stable lexical storage."""
+    if value is None:
+        return None
+    try:
+        parsed = datetime.fromisoformat(value)
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        utc = parsed.astimezone(timezone.utc)
+    except (ValueError, OverflowError):
+        return value
+    # datetime stores only microseconds. Keep any additional fractional digits
+    # from the input so two valid sub-microsecond instants remain distinguishable.
+    fraction = re.search(r"[Tt ]\d\d:\d\d:\d\d[.,](\d+)", value)
+    if fraction:
+        extra = fraction.group(1)[6:].rstrip("0")
+        if extra:
+            whole = utc.isoformat(timespec="microseconds").removesuffix("+00:00")
+            return f"{whole}{extra}+00:00"
+    return utc.isoformat()
+
+
 def _is_open(version: dict) -> bool:
     """A version whose belief is still current (transaction time not closed)."""
     return version.get("tx_to") is None
@@ -188,7 +218,7 @@ def _current(versions: list[dict]) -> dict | None:
     live = [v for v in versions if _is_open(v)]
     if not live:
         return None
-    return max(live, key=lambda v: v.get("tx_from") or "")
+    return max(live, key=lambda v: _timestamp_key(v.get("tx_from")))
 
 
 def _live(versions: list[dict]) -> dict | None:
@@ -212,7 +242,7 @@ def _live(versions: list[dict]) -> dict | None:
 # ---------------------------------------------------------------------------
 
 def _rank(attrs: dict) -> tuple[int, float]:
-    conf = _CONFIDENCE_RANK.get(attrs.get("confidence"), 0)
+    conf = _CONFIDENCE_RANK.get(cast(str, attrs.get("confidence")), 0)
     try:
         weight = float(attrs.get("weight", 0.0))
     except (TypeError, ValueError):
@@ -233,8 +263,8 @@ def incoming_wins(current_attrs: dict, incoming_attrs: dict, policy: str) -> boo
     if policy == ConflictPolicy.CONFIDENCE:
         return _rank(incoming_attrs) >= _rank(current_attrs)
     if policy == ConflictPolicy.VALID_LATEST:
-        return (incoming_attrs.get("_valid_from") or "") >= (
-            current_attrs.get("_valid_from") or "")
+        return _timestamp_key(incoming_attrs.get("_valid_from")) >= (
+            _timestamp_key(current_attrs.get("_valid_from")))
     # TX_LATEST and any unknown policy: newest write wins.
     return True
 
@@ -323,14 +353,14 @@ def _ingest_bucket(
         if not incoming_wins(cur_decide, inc_decide, policy):
             report.kept_existing += 1
             continue
-        if valid_time > (cur.get("valid_from") or ""):
+        if _timestamp_key(valid_time) > _timestamp_key(cur.get("valid_from")):
             # Valid-time succession: the code changed between snapshots, so the
             # old value was genuinely true until this one. Close its valid
             # interval (not its belief -- we still correctly believe it for that
             # window) and open a new valid interval for the new value. This keeps
             # the valid axis gap-free so an as-of query at any past commit returns
             # the value that was true then.
-            cur["valid_to"] = valid_time
+            cur["valid_to"] = _timestamp_storage(valid_time) or valid_time
             _close_commit(cur, commit_seq)
             versions.append(_new_version(attrs, valid_time, tx_time, commit_seq))
             report.revised += 1
@@ -361,8 +391,10 @@ def _ingest_bucket(
 def _new_version(attrs: dict, valid_time: str, tx_time: str,
                  commit_seq: "int | None" = None) -> dict:
     v = {
-        "valid_from": valid_time, "valid_to": None,
-        "tx_from": tx_time, "tx_to": None,
+        "valid_from": _timestamp_storage(valid_time) or valid_time,
+        "valid_to": None,
+        "tx_from": _timestamp_storage(tx_time) or tx_time,
+        "tx_to": None,
         "attrs": attrs,
     }
     if commit_seq is not None:
@@ -402,8 +434,8 @@ def ingest(
     this snapshot on the commit-ordinal axis so :func:`at_commit` can reconstruct
     it exactly, independent of commit dates.
     """
-    tx_time = tx_time or now_iso()
-    valid_time = valid_time or tx_time
+    tx_time = _timestamp_storage(tx_time or now_iso()) or ""
+    valid_time = _timestamp_storage(valid_time or tx_time) or tx_time
     report = IngestReport()
 
     commit_seq: int | None = None
@@ -433,11 +465,8 @@ def ingest(
 
 def _contains(start: str | None, end: str | None, instant: str) -> bool:
     """Is ``instant`` inside the half-open interval ``[start, end)``?"""
-    if start is not None and instant < start:
-        return False
-    if end is not None and instant >= end:
-        return False
-    return True
+    return (_timestamp_key(start) <= _timestamp_key(instant)
+            and (end is None or _timestamp_key(instant) < _timestamp_key(end)))
 
 
 def _visible(version: dict, valid_at: str, tx_at: str) -> bool:
@@ -452,16 +481,16 @@ def as_of(history: dict, *, valid_at: str | None = None,
     Both instants default to now, yielding the current view. The result is a
     plain graph dict (``nodes`` + ``links``) that the rest of graphify can load.
     """
-    at = now_iso()
-    valid_at = valid_at or at
-    tx_at = tx_at or at
+    at = _timestamp_storage(now_iso()) or ""
+    valid_at = (_timestamp_storage(valid_at) or at) if valid_at is not None else at
+    tx_at = (_timestamp_storage(tx_at) or at) if tx_at is not None else at
 
     nodes: list[dict] = []
     for versions in history.get("nodes", {}).values():
         hits = [v for v in versions if _visible(v, valid_at, tx_at)]
         if not hits:
             continue
-        chosen = max(hits, key=lambda v: v.get("tx_from") or "")
+        chosen = max(hits, key=lambda v: _timestamp_key(v.get("tx_from")))
         nodes.append(dict(chosen["attrs"]))
 
     links: list[dict] = []
@@ -469,7 +498,7 @@ def as_of(history: dict, *, valid_at: str | None = None,
         hits = [v for v in versions if _visible(v, valid_at, tx_at)]
         if not hits:
             continue
-        chosen = max(hits, key=lambda v: v.get("tx_from") or "")
+        chosen = max(hits, key=lambda v: _timestamp_key(v.get("tx_from")))
         links.append(dict(chosen["attrs"]))
 
     return {"nodes": nodes, "links": links, "directed": True, "multigraph": False}
@@ -585,9 +614,13 @@ def _cite_version(versions: list[dict], *, sha_seq: "int | None",
         return None
     if valid_at is not None or tx_at is not None:
         at = now_iso()
-        hits = [v for v in versions if _visible(v, valid_at or at, tx_at or at)]
+        query_valid = valid_at if valid_at is not None else at
+        query_tx = tx_at if tx_at is not None else at
+        query_valid_key = _timestamp_key(query_valid or at)
+        query_tx_key = _timestamp_key(query_tx or at)
+        hits = [v for v in versions if _visible(v, query_valid_key, query_tx_key)]
         if hits:
-            return max(hits, key=lambda v: v.get("tx_from") or "")
+            return max(hits, key=lambda v: _timestamp_key(v.get("tx_from")))
         return None
     return _live(versions)
 
@@ -690,7 +723,7 @@ def timeline(history: dict, selector: str) -> list[dict]:
         if selector in key:
             for v in versions:
                 rows.append(_timeline_row("edge", key.replace(_SEP, " -> "), v))
-    rows.sort(key=lambda r: (r["entity"], r["tx_from"] or ""))
+    rows.sort(key=lambda r: (r["entity"], _timestamp_key(r["tx_from"])))
     return rows
 
 
@@ -755,7 +788,8 @@ def export_sqlite(history: dict, db_path: "str | Path") -> dict:
         con.executemany(
             "INSERT INTO commits VALUES (?,?,?,?,?)",
             [(c.get("seq"), c.get("sha"), c.get("short"),
-              c.get("valid_time"), c.get("tx_time"))
+              _timestamp_storage(c.get("valid_time")),
+              _timestamp_storage(c.get("tx_time")))
              for c in history.get("commits", [])],
         )
         rows = 0
@@ -771,10 +805,16 @@ def export_sqlite(history: dict, db_path: "str | Path") -> dict:
                 else:
                     src = tgt = None
                 for v in versions:
+                    # Normalize the version-row boundaries to UTC on the way in, the
+                    # same as the commits table above, so a legacy history whose rows
+                    # still carry non-UTC offsets is compared correctly by the raw
+                    # string range queries in _vis_sql / as_of_sqlite (the query side
+                    # is already normalized). Without this the JSON and SQLite paths
+                    # disagree for offset instants, which is the whole point of #6404.
                     batch.append((
                         kind, entity, src, tgt,
-                        v.get("valid_from"), v.get("valid_to"),
-                        v.get("tx_from"), v.get("tx_to"),
+                        _timestamp_storage(v.get("valid_from")), _timestamp_storage(v.get("valid_to")),
+                        _timestamp_storage(v.get("tx_from")), _timestamp_storage(v.get("tx_to")),
                         v.get("commit_from"), v.get("commit_to"),
                         json.dumps(v["attrs"], separators=(",", ":")),
                     ))
@@ -808,10 +848,10 @@ def _resolve_commit_seq_sqlite(con, sha: str) -> int:
 def _materialize_sqlite(rows) -> list[dict]:
     """Collapse ordered ``(entity, attrs, rank)`` rows to one chosen attrs per
     entity -- the highest-rank row wins (rows arrive ascending by rank)."""
-    chosen: dict[str, dict] = {}
+    chosen: dict[str, str] = {}
     for entity, attrs_json, _rank in rows:
         chosen[entity] = attrs_json  # later (higher rank) overwrites
-    return [json.loads(a) for a in chosen.values()]
+    return [json.loads(cast(str, a)) for a in chosen.values()]
 
 
 def at_commit_sqlite(db_path: "str | Path", sha: str) -> dict:
@@ -848,14 +888,16 @@ def _vis_sql(sha_seq: "int | None", valid_at: "str | None",
                 "AND (commit_to IS NULL OR ? < commit_to)",
                 [sha_seq, sha_seq], "commit_from")
     if valid_at is not None or tx_at is not None:
-        at = now_iso()
-        v = valid_at or at
-        t = tx_at or at
+        at = _timestamp_storage(now_iso()) or ""
+        valid_at_key = _timestamp_storage(valid_at) if valid_at is not None else None
+        tx_at_key = _timestamp_storage(tx_at) if tx_at is not None else None
+        valid_at_key = valid_at_key or at
+        tx_at_key = tx_at_key or at
         return ("(valid_from IS NULL OR valid_from <= ?) "
                 "AND (valid_to IS NULL OR ? < valid_to) "
                 "AND (tx_from IS NULL OR tx_from <= ?) "
                 "AND (tx_to IS NULL OR ? < tx_to)",
-                [v, v, t, t], "tx_from")
+                [valid_at_key, valid_at_key, tx_at_key, tx_at_key], "tx_from")
     # current/live view: both intervals open.
     return ("valid_to IS NULL AND tx_to IS NULL", [], "tx_from")
 
@@ -956,9 +998,9 @@ def as_of_sqlite(db_path: "str | Path", *, valid_at: "str | None" = None,
     :func:`as_of`."""
     import sqlite3
 
-    at = now_iso()
-    valid_at = valid_at or at
-    tx_at = tx_at or at
+    at = _timestamp_storage(now_iso()) or ""
+    valid_at = (_timestamp_storage(valid_at) or at) if valid_at is not None else at
+    tx_at = (_timestamp_storage(tx_at) or at) if tx_at is not None else at
     con = sqlite3.connect(str(db_path))
     try:
         def materialize(kind: str) -> list[dict]:
