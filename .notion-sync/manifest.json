@@ -894,9 +894,9 @@
     },
     "github-skills:third_party:safishamsi/graphify:graphify": {
       "page_id": "4332e441-b0e5-81b3-ba3d-c77f36ea413e",
-      "fingerprint": "ee76916e759683d6138a25f35990e980129ad3132b37a8365fd234168233bf9b",
-      "files_hash": "6c16535a355d837429bf8c2a81834f6c6ff06c56cc58c36894aeeab65fe5d9db",
-      "notion_last_edited_time": "2026-12-29T23:39:00.000Z",
+      "fingerprint": "0df20cef471971bf41802128a6a676953629ef801b0390a783184511c741dc1a",
+      "files_hash": "2128f5f0cff14b54fd647761836ff601c3e3614cf5589708d41f8df73ade6820",
+      "notion_last_edited_time": "2026-12-30T06:28:00.000Z",
       "repository_path": "third_party/safishamsi/graphify/graphify/skill.md"
     },
     "github-skills:third_party:safishamsi/graphify:skills/graphify": {
@@ -1264,5 +1264,5 @@
       "repository_path": "third_party/emilkowalski/skills/write-swift/SKILL.md"
     }
   },
-  "last_sync_utc": "2026-12-29T23:41:00Z"
+  "last_sync_utc": "2026-12-30T06:28:16Z"
 }
