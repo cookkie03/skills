@@ -978,9 +978,9 @@
     },
     "github-skills:third_party:teng-lin/notebooklm-py:notebooklm-py": {
       "page_id": "4162e441-b0e5-81a5-accf-cde194b65e8a",
-      "fingerprint": "2df9b10d25ac2f3962a864eec2e63119333e7c7e50c8ee1d43392648477b4ae3",
-      "files_hash": "f65df047c14d51e0f25c267be999cbf0819db2def3aa6c4dbfc7f8286072f88c",
-      "notion_last_edited_time": "2026-12-31T02:43:00.000Z",
+      "fingerprint": "ca7aa468a188e780b6bbc5eb5397910ecb5fc3ebd194deaedf94dac9713810d9",
+      "files_hash": "5ae01481e28a45a6a9bec2027d76a74e929455ec9173f66679a4d79d422e576b",
+      "notion_last_edited_time": "2026-12-31T10:56:00.000Z",
       "repository_path": "third_party/teng-lin/notebooklm-py/notebooklm-py/SKILL.md"
     },
     "github-skills:third_party:amelnagdy/delegate-skills:agy-delegate": {
@@ -1264,5 +1264,5 @@
       "repository_path": "third_party/emilkowalski/skills/write-swift/SKILL.md"
     }
   },
-  "last_sync_utc": "2026-12-31T02:43:07Z"
+  "last_sync_utc": "2026-12-31T10:56:09Z"
 }
