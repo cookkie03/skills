@@ -894,9 +894,9 @@
     },
     "github-skills:third_party:safishamsi/graphify:graphify": {
       "page_id": "4332e441-b0e5-81b3-ba3d-c77f36ea413e",
-      "fingerprint": "ec4276697945524c17aefa2a860cd00bfbac728b534a80d45b664366d5dea8ae",
-      "files_hash": "013d109d0b3ca05c07b203261789090294fb205ef8f02031639803bcd8e0e86d",
-      "notion_last_edited_time": "2026-12-30T21:25:00.000Z",
+      "fingerprint": "b2d93a4eff5023dcfc3182bc760556a39a44d74c12b6db3a7fe917b0a8b11eac",
+      "files_hash": "e65530a3323eec6f08a10c1566a4507723ac226513a7648972003c8a6edd7cf8",
+      "notion_last_edited_time": "2027-01-01T17:25:00.000Z",
       "repository_path": "third_party/safishamsi/graphify/graphify/skill.md"
     },
     "github-skills:third_party:safishamsi/graphify:skills/graphify": {
@@ -1167,9 +1167,9 @@
     },
     "github-skills:third_party:emilkowalski/skills:ask-emil": {
       "page_id": "4332e441-b0e5-8105-a1e5-f7a35de6f205",
-      "fingerprint": "433b9d71b78c694b59acf347a8a6b1fe4dd8858dd05485a6302993b13b4300e4",
+      "fingerprint": "eb9a04685e942fedc4b565982f3eda931351aca35f8430110e2b0dd1f7ffeaea",
       "files_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "notion_last_edited_time": "2026-12-27T00:50:00.000Z",
+      "notion_last_edited_time": "2027-01-01T17:25:00.000Z",
       "repository_path": "third_party/emilkowalski/skills/ask-emil/SKILL.md"
     },
     "github-skills:third_party:emilkowalski/skills:ask-sonner": {
@@ -1199,6 +1199,13 @@
       "files_hash": "7b08f18966694752d7c6af6c82243fe434bf0ce919a09014cfc9e7fac4930c2e",
       "notion_last_edited_time": "2026-12-27T00:50:00.000Z",
       "repository_path": "third_party/emilkowalski/skills/emil-design-eng/SKILL.md"
+    },
+    "github-skills:third_party:emilkowalski/skills:find-me-a-prompt": {
+      "page_id": "4482e441-b0e5-815c-9492-f0a9b505de35",
+      "fingerprint": "c5e5ee5edfbd3a100a3489a29d1fda62dfc3c7efd8548e6dabeff54c43b53991",
+      "files_hash": "b3fab112fb84586328a25b27427b567b17294eceb46e0efa40861c19adedf080",
+      "notion_last_edited_time": "2027-01-01T17:25:00.000Z",
+      "repository_path": "third_party/emilkowalski/skills/find-me-a-prompt/SKILL.md"
     },
     "github-skills:third_party:emilkowalski/skills:fix-layout-shift": {
       "page_id": "4332e441-b0e5-81a2-ba6d-ddf750701dbf",
@@ -1264,5 +1271,5 @@
       "repository_path": "third_party/emilkowalski/skills/write-swift/SKILL.md"
     }
   },
-  "last_sync_utc": "2027-01-01T08:20:36Z"
+  "last_sync_utc": "2027-01-01T17:25:49Z"
 }
